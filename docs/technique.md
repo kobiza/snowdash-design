@@ -1,0 +1,134 @@
+# Swish Run: Technique Guide (crouch, extend, air)
+
+What a skilled player does on each kind of terrain, and what they should expect to happen. This is the **shared reference** for three things:
+1. **The player** (and the user when playtesting): what to try, and what "doing it right" looks like.
+2. **The bots**: the level 3 (human-like) bot and the level 2 (expert) bot follow these rules, so a bot run shows what a skilled player gets (§4).
+3. **Tuning**: when a ride follows this guide and the outcome doesn't match "Expect", that's a finding (a physics, map or feedback gap), not a player mistake.
+
+Values are from the built-in defaults at build phase-1k.2 (config keys in brackets). Items marked ⚠️ are where the game today differs from the intended feel. Items marked ❓ are estimates still to verify against run logs.
+
+Related: GDD §10 (Tuck) and §12 (Air and landing), `test-maps.md` §3 (Rollers) and §4 (Jumps and landings), tuning log #30.
+
+---
+
+## 1. The one rule
+
+**Crouch before the feature. Where you release decides what happens.**
+
+| Where you release (extend) | Result |
+|---|---|
+| On the top of a crest or at a lip | **Pop**: you get extra vertical speed and fly |
+| Just after the top, as the ground starts to fall away (backside) | **Terrain pump**: a push along the snow, you stay on the ground |
+| Nowhere: keep holding until the feature is behind you | **Absorb**: you stay low, with no takeoff |
+| On flat or a uniform slope | Nothing. Spam gives no gain |
+
+- The crouch charges in **0.4 s** (`popChargeTime`). Any hold longer than that gives full strength.
+- Holding the crouch by itself is the **tuck**: less air drag, much weaker steering (§2.5).
+- This is how real skiing works too. You absorb (knees up) over the top and extend (push the feet down) into the backside. The common beginner mistake is the reverse: crouching on the way down and standing up at the top, which launches you (tuning log #30).
+
+---
+
+## 2. Situations
+
+### 2.1 Roller or small hill: stay on the snow and gain speed
+| Phase | Do |
+|---|---|
+| Up face | **Crouch in the second half of the up face**, at least 0.4 s before the crest |
+| Crest | **Keep holding.** The legs absorb the crest |
+| Backside | **Release 1–3 m after the crest** ❓, as the ground starts to drop (`terrain` class 2; best moment `terrainPumpBest` 0.12 s, window `terrainPumpWindow` 0.16 s) |
+| Trough | Stand. Get ready to crouch on the next up face |
+
+- **Expect:** no takeoff, and a small forward push on every roller. On Rollers v12-h2.5 the timed script gets about +1 m/s per roller: 12 → 15.4 m/s over 5 rollers, against 12.5 with no input. The rhythm is **down on the way up, up on the way down**, like a pump.
+- **Mistakes:**
+  - Releasing on the crest gives a pop. The flight (~15 m at 11 m/s) lands on the next roller's up face, and you lose about half your speed (13.4 → 7.1 m/s in #30).
+  - Releasing in the trough is too late: nothing happens.
+  - Holding through the backside gives no push.
+
+### 2.2 A crest you just don't want to fly off
+- **Do:** crouch before the crest and **don't release** until you're past it.
+- **Expect:** you stay on the ground. A crouch raises the takeoff speed ×3.5 (`absorbTakeoffMult`), so on v12-h2.5 the takeoff speed goes from 10.1 to 18.9 m/s. An `absorbCrest` event is logged.
+
+### 2.3 Ramp or kicker: fly
+| Phase | Do |
+|---|---|
+| Approach | Stand, or tuck if you need speed |
+| End of the ramp | **Crouch about 0.5 s before the lip** |
+| Lip | **Release exactly at the lip** |
+
+- **Expect:** extra height on top of what the ramp gives by itself.
+  - Too early (still on the ramp): little or nothing happens, and you fly on the ramp alone.
+  - Too late (already in the air): nothing happens.
+- Only pop where there is a **landing slope** ahead. On rollers there isn't one.
+- ⚠️ **Today the pop is always full.** Every pop in #30 scored timing 1, so precision doesn't matter yet. The GDD wants "timing at the lip sets the height".
+- ⚠️ **The pop is big.** `popMax` 4.2 m/s adds ~0.9 m of height on any feature, while a real ski ollie is ~0.3–0.5 m. On small rollers the pop, not the hill, decides the jump. Test candidate: `popMax` ~2.5.
+- ⚠️ **No map has a real kicker yet.** Map C (Jumps and landings) is still "coming soon".
+
+### 2.4 Landing
+| Phase | Do |
+|---|---|
+| In the air | **Crouch at least 0.15 s before touchdown** (`absorbHold`). The simplest cue: from the top of the arc |
+| Touchdown | Keep holding |
+| After touchdown, on a downslope | **Release just after touchdown** (land and pump, only if the landing slope is ≥ 8°, `landPumpMinPitch`) |
+
+- **Expect:**
+  - A crouched landing survives a ×1.45 harder impact (`absorbBonus`): the crash threshold goes from 8.5 to 12.3.
+  - Landing on a downslope keeps your speed. Landing on flat or on an up face loses a lot (`landingLoss`, plus the impact component).
+  - Land and pump turns the landing into speed.
+- **Mistake:** standing at touchdown. A hard landing crashes you above 8.5.
+
+### 2.5 Long or straight descent: tuck for speed
+- **Do:** hold the crouch while you don't need to turn.
+- **Expect:** 40% less air drag (`tuckDragMult` 0.6). You only feel it at speed, because drag grows with v²:
+
+  | Speed | Drag saved by the tuck |
+  |---|---|
+  | 10 m/s | ~0.17 m/s² (almost nothing) |
+  | 15 m/s | ~0.38 m/s² |
+  | 20 m/s | ~0.67 m/s² (≈ +3 m/s over 5 s) |
+- **Cost:** steering ×0.45 (`tuckSteerMult`). Releasing on a straight does nothing.
+- ⚠️ No test map isolates the tuck yet.
+
+---
+
+## 3. Cheat sheet
+
+| Situation | Crouch | Release | Expect |
+|---|---|---|---|
+| Roller | 2nd half of the up face | 1–3 m after the crest | On the snow, a push forward |
+| Crest (no flight) | Before the crest | After it's behind you | Stay low |
+| Kicker | ~0.5 s before the lip | At the lip | Extra height |
+| Landing | ≥ 0.15 s before touchdown | After touchdown, on a downslope | Absorb, then a push |
+| Straight descent | All the time | When you need to turn | Speed, at high speed only |
+
+---
+
+## 4. Bots follow this guide
+
+The bots act only through player input (`turn`, `crouch`), so a bot run is an ordinary run log. To compare a human with "a skilled player", the level 2 and level 3 bots use exactly the technique above. Each rule has its own timing values in the **Rules** layer (bot technique config), so the runner can vary them as variants.
+
+| Situation | Bot rule (what it sees, what it does) |
+|---|---|
+| Roller | Crouch when the next crest is ≤ `charge + reaction + margin` away in time; hold over the crest; release when the terrain ahead turns to backside, aiming at the best moment of the pump window |
+| Crest, no landing ahead | Same crouch, never release on the top (absorb) |
+| Kicker with a landing | Crouch ~0.5 s before the lip, release at the lip |
+| In the air | Crouch ≥ `absorbHold` + reaction before the predicted touchdown; land and pump if the landing slope allows |
+| Straight with no turn needed for ≥ ~1 s | Tuck, if speed is above a threshold where it pays |
+
+- **Level 3 (human-like):** the same rules with human limits (reaction ~0.15 s, minimum press, input grid). It answers "can a skilled human do this?".
+- **Level 2 (expert):** the same rules with exact timing. It answers "what's the best case?".
+- **The bot tells a kicker from a roller by geometry, not graphics.** It reads the terrain ahead (heightfield, within the distance a player can see): how sharp the lip is, and whether a landing slope follows. It never reads a hidden label like "this is a kicker". The same geometric rule is the design rule for map makers, and the visual language must make it visible to the player, so all three share one definition.
+- **A bot can't test readability.** A bot passing a map shows the technique works when the feature is known. Whether a player can *see* which feature it is gets tested by humans (e.g. a mixed map: did the player pick the right technique?).
+- **Expectations the runner can check (pass/fail):**
+  - On rollers, timed technique is faster than no input, and no input is faster than holding the crouch all the way (`test-maps.md` §3).
+  - With the roller technique, the time on snow on G\* cells is ≥ 95%.
+  - Every bot landing after a pop is absorbed, and none crashes on a map's intended landing.
+  - Tuck vs. no tuck on a straight shows the drag gain from §2.5.
+- **Report per extend:** situation (roller / crest / kicker / landing), intended result vs. actual result (`pop` / `terrainPump` / `none`), timing. A mismatch on a bot run points at the game, not at the bot.
+
+---
+
+## 5. Open questions
+- ❓ The release point on a roller backside, in metres or time after the crest: verify against `terrainPumpBest` / `terrainPumpWindow` from a level 2 run log.
+- How the player tells a roller from a kicker (feature language, readability): to design next.
+- Pop strength vs. timing and size (`popMax`, a timing curve at the lip).
+- A test map for the tuck, and Map C for kickers and landings.

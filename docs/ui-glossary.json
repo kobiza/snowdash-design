@@ -1,0 +1,2939 @@
+{
+ "format": "swish-run.glossary/v1",
+ "context": {
+  "summary": "UI glossary · Tempo ladder t20-1.3 · Green · Packed (map default) · My current tuning: steerRamp 0.5, steerCarveCap 1.2 · build phase-1k.2",
+  "build": "phase-1k.2",
+  "simCode": "64703529",
+  "exportedAt": "2026-12-03T07:14:33Z",
+  "map": {
+   "id": "tempo-ladder",
+   "name": "Tempo ladder",
+   "hash": "035b781f",
+   "frozen": true
+  },
+  "segment": {
+   "id": "t20-1.3",
+   "label": "20 m/s · gate every 1.3 s"
+  },
+  "character": {
+   "id": "green",
+   "name": "Green",
+   "builtIn": true
+  },
+  "environment": {
+   "id": "packed",
+   "name": "Packed",
+   "source": "map default"
+  },
+  "tuning": {
+   "source": "My current tuning",
+   "differsFromDefaults": {
+    "steerRamp": {
+     "default": 0.1,
+     "value": 0.5
+    },
+    "steerCarveCap": {
+     "default": 0,
+     "value": 1.2
+    }
+   }
+  },
+  "liveTuningDiffers": null,
+  "configHash": "8cfb9149",
+  "machine": {
+   "mathFingerprint": "6d935606"
+  }
+ },
+ "build": "phase-1k.2",
+ "note": "label = exact text on screen (match = pattern for labels with live parts); where = path; exportKey = the JSON key it writes or reads; aliases = other names that mean this label.",
+ "renames": [
+  {
+   "from": "\"current\" (bot report variant name, runner texts)",
+   "to": "\"Built-in defaults\" / \"My current tuning\" (the Config choice)",
+   "where": "Test runner, bot report"
+  },
+  {
+   "from": "spec.reference.config: \"built-in defaults\" / \"current tuning\"",
+   "to": "spec.config and context.tuning.source: \"Built-in defaults\" / \"My current tuning\"",
+   "where": "bot report"
+  },
+  {
+   "from": "Copy run log",
+   "to": "Copy cell run log",
+   "where": "Test runner › Results › cell"
+  },
+  {
+   "from": "Tuning (panel title)",
+   "to": "Tune",
+   "where": "Tune panel (matches the HUD button Tune (P))"
+  },
+  {
+   "from": "Snow (selector)",
+   "to": "Environment",
+   "where": "Tune header, Test runner (matches the Environment tab and the exports' environment)"
+  },
+  {
+   "from": "Every snow",
+   "to": "Every environment",
+   "where": "Test runner › Environment"
+  },
+  {
+   "from": "Save as new snow / New snow name",
+   "to": "Save as new environment / New environment name",
+   "where": "Tune › Environment"
+  },
+  {
+   "from": "Key (column)",
+   "to": "Setting",
+   "where": "Tune › Character / Environment (the column shows labels; keys are in the tooltip and the exports)"
+  },
+  {
+   "from": "test (map badge)",
+   "to": "active",
+   "where": "Map screen (matches map.status in the map export)"
+  },
+  {
+   "from": "preset.differsFromDefault",
+   "to": "preset.differsFromDefaults",
+   "where": "run log (same spelling as context.tuning.differsFromDefaults)"
+  },
+  {
+   "from": "Recalibrate: built-in default config, Base, the map's default snow",
+   "to": "Recalibrate: Built-in defaults, Base, the map's default environment",
+   "where": "Map screen › Recalibrate"
+  }
+ ],
+ "entries": [
+  {
+   "label": "HUD",
+   "where": "Game",
+   "what": "Speed and edge readouts, segment arrows and the action buttons over the game.",
+   "kind": "screen",
+   "exportKey": null,
+   "shortcut": null
+  },
+  {
+   "label": "Speed",
+   "where": "Game › HUD",
+   "what": "Speed along the snow, m/s.",
+   "kind": "readout",
+   "exportKey": "timeline.samples speed",
+   "shortcut": null
+  },
+  {
+   "label": "Accel",
+   "where": "Game › HUD",
+   "what": "Change of speed, m/s².",
+   "kind": "readout",
+   "exportKey": null,
+   "shortcut": null
+  },
+  {
+   "label": "Fall line",
+   "where": "Game › HUD",
+   "what": "Angle between the skis and the fall line.",
+   "kind": "readout",
+   "exportKey": "timeline.samples fallAngle",
+   "shortcut": null
+  },
+  {
+   "label": "Carve",
+   "where": "Game › HUD",
+   "what": "Carve quality: 1 clean carve, 0 full skid.",
+   "kind": "readout",
+   "exportKey": "timeline.samples carve",
+   "shortcut": null
+  },
+  {
+   "label": "Edge",
+   "where": "Game › HUD",
+   "what": "Full-press ski rotation available now · effective clean-carve grip now · edge-switch window.",
+   "kind": "readout",
+   "exportKey": "timeline.samples steerNow / gripNow / edgeSwitch",
+   "shortcut": null
+  },
+  {
+   "label": "Air",
+   "where": "Game › HUD",
+   "what": "Time in the air.",
+   "kind": "readout",
+   "exportKey": "timeline.samples air",
+   "shortcut": null
+  },
+  {
+   "label": "Impact",
+   "where": "Game › HUD",
+   "what": "Last landing impact.",
+   "kind": "readout",
+   "exportKey": "timeline.events landed.impact",
+   "shortcut": null
+  },
+  {
+   "label": "Time",
+   "where": "Game › HUD",
+   "what": "Run or segment time since the first input.",
+   "kind": "readout",
+   "exportKey": "summary.duration / segments[].time",
+   "shortcut": null
+  },
+  {
+   "label": "FPS",
+   "where": "Game › HUD",
+   "what": "Frames per second (rendering only).",
+   "kind": "readout",
+   "exportKey": null,
+   "shortcut": null
+  },
+  {
+   "label": "◀",
+   "where": "Game › HUD",
+   "what": "Previous segment of a test map.",
+   "kind": "button",
+   "exportKey": null,
+   "shortcut": null,
+   "aliases": [
+    "Previous segment"
+   ]
+  },
+  {
+   "label": "▶",
+   "where": "Game › HUD",
+   "what": "Next segment of a test map.",
+   "kind": "button",
+   "exportKey": null,
+   "shortcut": "N",
+   "aliases": [
+    "Next segment"
+   ]
+  },
+  {
+   "label": "❚❚",
+   "where": "Game › HUD",
+   "what": "Pauses and opens the Pause menu.",
+   "kind": "button",
+   "exportKey": null,
+   "shortcut": "Esc",
+   "aliases": [
+    "Pause"
+   ]
+  },
+  {
+   "label": "Maps (M)",
+   "where": "Game › HUD",
+   "what": "Opens the Map screen (pauses).",
+   "kind": "button",
+   "exportKey": null,
+   "shortcut": "M",
+   "match": "^Maps( \\(M\\))?$"
+  },
+  {
+   "label": "Restart (R)",
+   "where": "Game › HUD",
+   "what": "Restarts the run at the current spawn.",
+   "kind": "button",
+   "exportKey": null,
+   "shortcut": "R",
+   "match": "^Restart( \\(R\\))?$"
+  },
+  {
+   "label": "Tune (P)",
+   "where": "Game › HUD",
+   "what": "Opens the Tune panel (pauses).",
+   "kind": "button",
+   "exportKey": null,
+   "shortcut": "P",
+   "match": "^Tune( \\(P\\))?$",
+   "aliases": [
+    "Tuning",
+    "Tuning panel",
+    "dev panel",
+    "dev menu"
+   ]
+  },
+  {
+   "label": "Fun?",
+   "where": "Game › HUD",
+   "what": "Rate the segment just finished, 1–5.",
+   "kind": "field",
+   "exportKey": "segments[].fun",
+   "shortcut": "Shift+1–5"
+  },
+  {
+   "label": "1–5",
+   "where": "Game › HUD › Fun?",
+   "what": "Fun rating of the segment just finished.",
+   "kind": "button",
+   "exportKey": "segments[].fun",
+   "shortcut": "Shift+1–5",
+   "match": "^[1-5]$"
+  },
+  {
+   "label": "Result card",
+   "where": "Game",
+   "what": "After a test-map segment: the prediction, the result and the actions.",
+   "kind": "panel",
+   "exportKey": null,
+   "shortcut": null
+  },
+  {
+   "label": "Played:",
+   "where": "Game › Result card",
+   "what": "Which way the segment was played (Rollers): the guess, correctable.",
+   "kind": "field",
+   "exportKey": "segments[].way",
+   "shortcut": null
+  },
+  {
+   "label": "none",
+   "where": "Game › Result card › Played:",
+   "what": "Corrects which way the segment was played (the guess is marked).",
+   "kind": "button",
+   "exportKey": "segments[].way",
+   "shortcut": null
+  },
+  {
+   "label": "held",
+   "where": "Game › Result card › Played:",
+   "what": "Corrects which way the segment was played (the guess is marked).",
+   "kind": "button",
+   "exportKey": "segments[].way",
+   "shortcut": null
+  },
+  {
+   "label": "timed",
+   "where": "Game › Result card › Played:",
+   "what": "Corrects which way the segment was played (the guess is marked).",
+   "kind": "button",
+   "exportKey": "segments[].way",
+   "shortcut": null
+  },
+  {
+   "label": "Retry (R)",
+   "where": "Game › Result card",
+   "what": "Rides the same segment again.",
+   "kind": "button",
+   "exportKey": null,
+   "shortcut": "R",
+   "match": "^Retry( \\(R\\))?$"
+  },
+  {
+   "label": "Next segment (N)",
+   "where": "Game › Result card",
+   "what": "Goes to the next segment.",
+   "kind": "button",
+   "exportKey": null,
+   "shortcut": "N",
+   "match": "^Next segment( \\(N\\))?$"
+  },
+  {
+   "label": "Paused",
+   "where": "Game",
+   "what": "The Pause menu: every menu pauses the sim, sound and timers.",
+   "kind": "panel",
+   "exportKey": null,
+   "shortcut": "Esc",
+   "aliases": [
+    "Pause menu"
+   ]
+  },
+  {
+   "label": "Resume (Esc)",
+   "where": "Pause menu",
+   "what": "Closes the menu; the run waits for the first input.",
+   "kind": "button",
+   "exportKey": null,
+   "shortcut": "Esc",
+   "match": "^Resume( \\(Esc\\))?$"
+  },
+  {
+   "label": "Restart (R)",
+   "where": "Pause menu",
+   "what": "Restarts the run at the current spawn.",
+   "kind": "button",
+   "exportKey": null,
+   "shortcut": "R",
+   "match": "^Restart( \\(R\\))?$"
+  },
+  {
+   "label": "Maps (M)",
+   "where": "Pause menu",
+   "what": "Opens the Map screen.",
+   "kind": "button",
+   "exportKey": null,
+   "shortcut": "M",
+   "match": "^Maps( \\(M\\))?$"
+  },
+  {
+   "label": "Sound: on",
+   "where": "Pause menu",
+   "what": "Mutes or unmutes all sound.",
+   "kind": "button",
+   "exportKey": null,
+   "shortcut": null,
+   "match": "^Sound: (on|off)$"
+  },
+  {
+   "label": "Tune",
+   "where": "Game",
+   "what": "The dev panel: Character, Environment, Rules, Display and Data tabs.",
+   "kind": "panel",
+   "exportKey": "context.tuning",
+   "shortcut": "P",
+   "aliases": [
+    "Tuning",
+    "Tuning panel",
+    "Tune panel",
+    "dev panel",
+    "dev menu",
+    "panel"
+   ],
+   "note": "Its base values are \"My current tuning\" in every export (context.tuning.source)."
+  },
+  {
+   "label": "Overlays (O)",
+   "where": "Tune",
+   "what": "Shows the debug lines (line, velocity, gates) in the game.",
+   "kind": "checkbox",
+   "exportKey": null,
+   "shortcut": "O"
+  },
+  {
+   "label": "Close (P)",
+   "where": "Tune",
+   "what": "Closes the panel.",
+   "kind": "button",
+   "exportKey": null,
+   "shortcut": "P"
+  },
+  {
+   "label": "Character (C)",
+   "where": "Tune",
+   "what": "Picks the character (skier and gear modifiers).",
+   "kind": "selector",
+   "exportKey": "context.character",
+   "shortcut": "C",
+   "aliases": [
+    "character selector"
+   ]
+  },
+  {
+   "label": "Environment",
+   "where": "Tune",
+   "what": "Picks the environment (snow and air modifiers); \"Map default (…)\" follows the map.",
+   "kind": "selector",
+   "exportKey": "context.environment",
+   "shortcut": null,
+   "aliases": [
+    "Snow",
+    "snow selector"
+   ]
+  },
+  {
+   "label": "Map default (…)",
+   "where": "Tune › Environment",
+   "what": "Uses the map's default environment.",
+   "kind": "option",
+   "exportKey": "context.environment.source",
+   "shortcut": null,
+   "exportValue": "map default",
+   "note": "Exports write source \"map default\"; any other pick is source \"override\".",
+   "match": "^Map default \\(.+\\)$"
+  },
+  {
+   "label": "Character",
+   "where": "Tune",
+   "what": "The Character tab.",
+   "kind": "tab",
+   "exportKey": null,
+   "shortcut": null,
+   "aliases": [
+    "Character tab",
+    "Tune › Character"
+   ]
+  },
+  {
+   "label": "Environment",
+   "where": "Tune",
+   "what": "The Environment tab.",
+   "kind": "tab",
+   "exportKey": null,
+   "shortcut": null,
+   "aliases": [
+    "Environment tab",
+    "Tune › Environment"
+   ]
+  },
+  {
+   "label": "Rules",
+   "where": "Tune",
+   "what": "The Rules tab.",
+   "kind": "tab",
+   "exportKey": null,
+   "shortcut": null,
+   "aliases": [
+    "Rules tab",
+    "Tune › Rules"
+   ]
+  },
+  {
+   "label": "Display",
+   "where": "Tune",
+   "what": "The Display tab.",
+   "kind": "tab",
+   "exportKey": null,
+   "shortcut": null,
+   "aliases": [
+    "Display tab",
+    "Tune › Display"
+   ]
+  },
+  {
+   "label": "Data",
+   "where": "Tune",
+   "what": "The Data tab.",
+   "kind": "tab",
+   "exportKey": null,
+   "shortcut": null,
+   "aliases": [
+    "Data tab",
+    "Tune › Data"
+   ]
+  },
+  {
+   "label": "Character (…)",
+   "where": "Tune › Character",
+   "what": "The selected character's modifier table: Base, Modifier, Effective per key.",
+   "kind": "section",
+   "exportKey": "character",
+   "shortcut": null,
+   "match": "^Character \\(.+\\)$",
+   "aliases": [
+    "Character tab"
+   ]
+  },
+  {
+   "label": "Environment (…)",
+   "where": "Tune › Environment",
+   "what": "The selected environment's modifier table.",
+   "kind": "section",
+   "exportKey": "environment",
+   "shortcut": null,
+   "match": "^Environment \\(.+\\)$",
+   "aliases": [
+    "Environment tab",
+    "Snow tab"
+   ]
+  },
+  {
+   "label": "Save as new character",
+   "where": "Tune › Character",
+   "what": "Stores the working copy as a custom character and selects it.",
+   "kind": "button",
+   "exportKey": "character",
+   "shortcut": null
+  },
+  {
+   "label": "Save as new environment",
+   "where": "Tune › Environment",
+   "what": "Stores the working copy as a custom environment and selects it.",
+   "kind": "button",
+   "exportKey": "environment",
+   "shortcut": null,
+   "aliases": [
+    "Save as new snow"
+   ]
+  },
+  {
+   "label": "Revert",
+   "where": "Tune › Character",
+   "what": "Back to the stored modifiers.",
+   "kind": "button",
+   "exportKey": null,
+   "shortcut": null
+  },
+  {
+   "label": "Revert",
+   "where": "Tune › Environment",
+   "what": "Back to the stored modifiers.",
+   "kind": "button",
+   "exportKey": null,
+   "shortcut": null
+  },
+  {
+   "label": "Delete",
+   "where": "Tune › Character",
+   "what": "Deletes a custom character.",
+   "kind": "button",
+   "exportKey": null,
+   "shortcut": null
+  },
+  {
+   "label": "Delete",
+   "where": "Tune › Environment",
+   "what": "Deletes a custom environment.",
+   "kind": "button",
+   "exportKey": null,
+   "shortcut": null
+  },
+  {
+   "label": "Setting",
+   "where": "Tune › Character",
+   "what": "The setting's label (the schema key is in its tooltip).",
+   "kind": "column",
+   "exportKey": "valueSources[].key",
+   "shortcut": null,
+   "aliases": [
+    "Key"
+   ]
+  },
+  {
+   "label": "Base",
+   "where": "Tune › Character",
+   "what": "The base value (the Tune values; editable).",
+   "kind": "column",
+   "exportKey": "valueSources[].base",
+   "shortcut": null
+  },
+  {
+   "label": "Modifier",
+   "where": "Tune › Character",
+   "what": "×n multiplies, =n sets, empty = none.",
+   "kind": "column",
+   "exportKey": "valueSources[].characterMod",
+   "shortcut": null
+  },
+  {
+   "label": "Effective",
+   "where": "Tune › Character",
+   "what": "The value the sim uses (base × environment × character).",
+   "kind": "column",
+   "exportKey": "effective",
+   "shortcut": null
+  },
+  {
+   "label": "Unit",
+   "where": "Tune › Character",
+   "what": "The unit.",
+   "kind": "column",
+   "exportKey": null,
+   "shortcut": null
+  },
+  {
+   "label": "↺",
+   "where": "Tune › Character",
+   "what": "Back to the stored modifier.",
+   "kind": "button",
+   "exportKey": null,
+   "shortcut": null
+  },
+  {
+   "label": "Setting",
+   "where": "Tune › Environment",
+   "what": "The setting's label (the schema key is in its tooltip).",
+   "kind": "column",
+   "exportKey": "valueSources[].key",
+   "shortcut": null,
+   "aliases": [
+    "Key"
+   ]
+  },
+  {
+   "label": "Base",
+   "where": "Tune › Environment",
+   "what": "The base value (the Tune values; editable).",
+   "kind": "column",
+   "exportKey": "valueSources[].base",
+   "shortcut": null
+  },
+  {
+   "label": "Modifier",
+   "where": "Tune › Environment",
+   "what": "×n multiplies, =n sets, empty = none.",
+   "kind": "column",
+   "exportKey": "valueSources[].environmentMod",
+   "shortcut": null
+  },
+  {
+   "label": "Effective",
+   "where": "Tune › Environment",
+   "what": "The value the sim uses (base × environment × character).",
+   "kind": "column",
+   "exportKey": "effective",
+   "shortcut": null
+  },
+  {
+   "label": "Unit",
+   "where": "Tune › Environment",
+   "what": "The unit.",
+   "kind": "column",
+   "exportKey": null,
+   "shortcut": null
+  },
+  {
+   "label": "↺",
+   "where": "Tune › Environment",
+   "what": "Back to the stored modifier.",
+   "kind": "button",
+   "exportKey": null,
+   "shortcut": null
+  },
+  {
+   "label": "Rules",
+   "where": "Tune › Rules",
+   "what": "Keys equal for everyone (physics rules, crash rules, input timing, bots).",
+   "kind": "section",
+   "exportKey": "config",
+   "shortcut": null
+  },
+  {
+   "label": "Unlock (equal for everyone)",
+   "where": "Tune › Rules",
+   "what": "Allows editing the Rules keys.",
+   "kind": "checkbox",
+   "exportKey": null,
+   "shortcut": null
+  },
+  {
+   "label": "Reset section",
+   "where": "Tune › Rules",
+   "what": "Every Rules key back to its default.",
+   "kind": "button",
+   "exportKey": null,
+   "shortcut": null
+  },
+  {
+   "label": "↺",
+   "where": "Tune › Rules",
+   "what": "That key back to its default.",
+   "kind": "button",
+   "exportKey": null,
+   "shortcut": null
+  },
+  {
+   "label": "Camera",
+   "where": "Tune › Display",
+   "what": "Display keys of the Camera group (cosmetic: never change a run).",
+   "kind": "section",
+   "exportKey": "effectiveCosmetic",
+   "shortcut": null
+  },
+  {
+   "label": "Visuals",
+   "where": "Tune › Display",
+   "what": "Display keys of the Visuals group (cosmetic: never change a run).",
+   "kind": "section",
+   "exportKey": "effectiveCosmetic",
+   "shortcut": null
+  },
+  {
+   "label": "Audio",
+   "where": "Tune › Display",
+   "what": "Display keys of the Audio group (cosmetic: never change a run).",
+   "kind": "section",
+   "exportKey": "effectiveCosmetic",
+   "shortcut": null
+  },
+  {
+   "label": "Reset section",
+   "where": "Tune › Display",
+   "what": "Every key of that group back to its default.",
+   "kind": "button",
+   "exportKey": null,
+   "shortcut": null
+  },
+  {
+   "label": "↺",
+   "where": "Tune › Display",
+   "what": "That key back to its default.",
+   "kind": "button",
+   "exportKey": null,
+   "shortcut": null
+  },
+  {
+   "label": "Steer rate",
+   "where": "Tune › Character",
+   "what": "Ski heading rotation speed at full ramp (rad/s, default 2.2).",
+   "kind": "field",
+   "exportKey": "steerRate",
+   "shortcut": null,
+   "note": "Rows show the label; exports and pastes use the schema key \"steerRate\"."
+  },
+  {
+   "label": "Ramp time",
+   "where": "Tune › Character",
+   "what": "Time for steering to reach full rate (s, default 0.1).",
+   "kind": "field",
+   "exportKey": "steerRamp",
+   "shortcut": null,
+   "note": "Rows show the label; exports and pastes use the schema key \"steerRamp\"."
+  },
+  {
+   "label": "Reverse ramp ×",
+   "where": "Tune › Character",
+   "what": "Ramp speed-up when reversing or releasing (×, default 2).",
+   "kind": "field",
+   "exportKey": "steerReverseMult",
+   "shortcut": null,
+   "note": "Rows show the label; exports and pastes use the schema key \"steerReverseMult\"."
+  },
+  {
+   "label": "Tuck steer ×",
+   "where": "Tune › Character",
+   "what": "Steer rate while crouched (×, default 0.45).",
+   "kind": "field",
+   "exportKey": "tuckSteerMult",
+   "shortcut": null,
+   "note": "Rows show the label; exports and pastes use the schema key \"tuckSteerMult\"."
+  },
+  {
+   "label": "Air steer ×",
+   "where": "Tune › Character",
+   "what": "Steer rate while airborne (×, default 0.6).",
+   "kind": "field",
+   "exportKey": "airSteerMult",
+   "shortcut": null,
+   "note": "Rows show the label; exports and pastes use the schema key \"airSteerMult\"."
+  },
+  {
+   "label": "Air drag",
+   "where": "Tune › Character",
+   "what": "Quadratic drag, sets terminal speed (1/m, default 0.0042).",
+   "kind": "field",
+   "exportKey": "airDrag",
+   "shortcut": null,
+   "note": "Rows show the label; exports and pastes use the schema key \"airDrag\"."
+  },
+  {
+   "label": "Tuck drag ×",
+   "where": "Tune › Character",
+   "what": "Drag multiplier while crouched (×, default 0.6).",
+   "kind": "field",
+   "exportKey": "tuckDragMult",
+   "shortcut": null,
+   "note": "Rows show the label; exports and pastes use the schema key \"tuckDragMult\"."
+  },
+  {
+   "label": "Backslide brake",
+   "where": "Tune › Character",
+   "what": "Resistance to sliding backwards (m/s², default 6).",
+   "kind": "field",
+   "exportKey": "backBrake",
+   "shortcut": null,
+   "note": "Rows show the label; exports and pastes use the schema key \"backBrake\"."
+  },
+  {
+   "label": "Carve grip",
+   "where": "Tune › Character",
+   "what": "Edge grip in a clean carve; sets minimum radius v²/grip (m/s², default 20).",
+   "kind": "field",
+   "exportKey": "carveGrip",
+   "shortcut": null,
+   "note": "Rows show the label; exports and pastes use the schema key \"carveGrip\"."
+  },
+  {
+   "label": "Skid grip",
+   "where": "Tune › Character",
+   "what": "Edge grip while skidding; scrubs speed (m/s², default 20).",
+   "kind": "field",
+   "exportKey": "skidGrip",
+   "shortcut": null,
+   "note": "Rows show the label; exports and pastes use the schema key \"skidGrip\"."
+  },
+  {
+   "label": "Carve slip limit",
+   "where": "Tune › Character",
+   "what": "Slip angle below which a turn is a full carve (°, default 8).",
+   "kind": "field",
+   "exportKey": "slipLo",
+   "shortcut": null,
+   "note": "Rows show the label; exports and pastes use the schema key \"slipLo\"."
+  },
+  {
+   "label": "Skid slip angle",
+   "where": "Tune › Character",
+   "what": "Slip angle at which a turn is a full skid (°, default 30).",
+   "kind": "field",
+   "exportKey": "slipHi",
+   "shortcut": null,
+   "note": "Rows show the label; exports and pastes use the schema key \"slipHi\"."
+  },
+  {
+   "label": "Carve retention",
+   "where": "Tune › Character",
+   "what": "Speed kept when a carve redirects momentum (×, default 0.9).",
+   "kind": "field",
+   "exportKey": "carveRetention",
+   "shortcut": null,
+   "note": "Rows show the label; exports and pastes use the schema key \"carveRetention\"."
+  },
+  {
+   "label": "Impulse",
+   "where": "Tune › Character",
+   "what": "Forward push of a perfect pump (m/s, default 1.6).",
+   "kind": "field",
+   "exportKey": "pumpImpulse",
+   "shortcut": null,
+   "note": "Rows show the label; exports and pastes use the schema key \"pumpImpulse\"."
+  },
+  {
+   "label": "Fall-line power",
+   "where": "Tune › Character",
+   "what": "How sharply pump strength favours pointing downhill (exp, default 1.5).",
+   "kind": "field",
+   "exportKey": "pumpAlignPower",
+   "shortcut": null,
+   "note": "Rows show the label; exports and pastes use the schema key \"pumpAlignPower\"."
+  },
+  {
+   "label": "Pop min",
+   "where": "Tune › Character",
+   "what": "Pop from an instant crouch tap (m/s, default 0.6).",
+   "kind": "field",
+   "exportKey": "popMin",
+   "shortcut": null,
+   "note": "Rows show the label; exports and pastes use the schema key \"popMin\"."
+  },
+  {
+   "label": "Pop max",
+   "where": "Tune › Character",
+   "what": "Pop from a fully charged crouch (m/s, default 4.2).",
+   "kind": "field",
+   "exportKey": "popMax",
+   "shortcut": null,
+   "note": "Rows show the label; exports and pastes use the schema key \"popMax\"."
+  },
+  {
+   "label": "Charge time",
+   "where": "Tune › Character",
+   "what": "Crouch hold for a full pop (s, default 0.4).",
+   "kind": "field",
+   "exportKey": "popChargeTime",
+   "shortcut": null,
+   "note": "Rows show the label; exports and pastes use the schema key \"popChargeTime\"."
+  },
+  {
+   "label": "Absorb takeoff ×",
+   "where": "Tune › Character",
+   "what": "Takeoff threshold multiplier while crouched: crouch over a crest to stay on the snow (×, default 3.5).",
+   "kind": "field",
+   "exportKey": "absorbTakeoffMult",
+   "shortcut": null,
+   "note": "Rows show the label; exports and pastes use the schema key \"absorbTakeoffMult\"."
+  },
+  {
+   "label": "Absorb ×",
+   "where": "Tune › Character",
+   "what": "Impact tolerance multiplier when absorbing (×, default 1.45).",
+   "kind": "field",
+   "exportKey": "absorbBonus",
+   "shortcut": null,
+   "note": "Rows show the label; exports and pastes use the schema key \"absorbBonus\"."
+  },
+  {
+   "label": "Terrain pump",
+   "where": "Tune › Character",
+   "what": "Push along the snow from a fully charged, perfectly timed extend (m/s, default 1).",
+   "kind": "field",
+   "exportKey": "terrainPumpImpulse",
+   "shortcut": null,
+   "note": "Rows show the label; exports and pastes use the schema key \"terrainPumpImpulse\"."
+  },
+  {
+   "label": "Carve cap",
+   "where": "Tune › Character",
+   "what": "Caps ski rotation at this multiple of the clean-carve rate at the current speed (carveGrip ÷ v). At 1.2 a long hold carves a round arc just past the limit instead of a corner. Only applies when it lowers the rate; 0 = off (× carve rate, default 0).",
+   "kind": "field",
+   "exportKey": "steerCarveCap",
+   "shortcut": null,
+   "note": "Rows show the label; exports and pastes use the schema key \"steerCarveCap\"."
+  },
+  {
+   "label": "Steer at high speed ×",
+   "where": "Tune › Character",
+   "what": "Steering rate multiplier at steerHiSpeed, blended linearly from steerLoSpeed (1 = same rate at every speed) (×, default 1).",
+   "kind": "field",
+   "exportKey": "steerRateHiMult",
+   "shortcut": null,
+   "note": "Rows show the label; exports and pastes use the schema key \"steerRateHiMult\"."
+  },
+  {
+   "label": "Grip at high speed ×",
+   "where": "Tune › Character",
+   "what": "carveGrip and skidGrip multiplier at steerHiSpeed, blended linearly from steerLoSpeed (1 = same grip at every speed) (×, default 1).",
+   "kind": "field",
+   "exportKey": "carveGripHiMult",
+   "shortcut": null,
+   "note": "Rows show the label; exports and pastes use the schema key \"carveGripHiMult\"."
+  },
+  {
+   "label": "Steer carry",
+   "where": "Tune › Character",
+   "what": "After release the rotation rate decays to 0 over this time instead of stopping (deterministic). 0 = off (s, default 0).",
+   "kind": "field",
+   "exportKey": "steerCarry",
+   "shortcut": null,
+   "note": "Rows show the label; exports and pastes use the schema key \"steerCarry\"."
+  },
+  {
+   "label": "Steer side bias",
+   "where": "Tune › Character",
+   "what": "Right turns rotate ×(1 + bias), left turns ×(1 − bias). Positive = right turns stronger (×, default 0).",
+   "kind": "field",
+   "exportKey": "steerSideBias",
+   "shortcut": null,
+   "note": "Rows show the label; exports and pastes use the schema key \"steerSideBias\"."
+  },
+  {
+   "label": "Grip side bias",
+   "where": "Tune › Character",
+   "what": "Carve and skid grip are ×(1 + bias) in right turns and ×(1 − bias) in left turns. Positive = right turns grip more (×, default 0).",
+   "kind": "field",
+   "exportKey": "carveGripSideBias",
+   "shortcut": null,
+   "note": "Rows show the label; exports and pastes use the schema key \"carveGripSideBias\"."
+  },
+  {
+   "label": "Edge switch time",
+   "where": "Tune › Character",
+   "what": "After each side switch on the snow, grip is multiplied by edgeSwitchGrip for this long (a flat-base moment). 0 = off (s, default 0).",
+   "kind": "field",
+   "exportKey": "edgeSwitchTime",
+   "shortcut": null,
+   "note": "Rows show the label; exports and pastes use the schema key \"edgeSwitchTime\"."
+  },
+  {
+   "label": "Skid loss ×",
+   "where": "Tune › Character",
+   "what": "Scales the extra speed a skid loses compared with a clean carve (1 = today, 0.5 = skids cost half, 0 = skids cost no more than carving) (×, default 1).",
+   "kind": "field",
+   "exportKey": "skidLossMult",
+   "shortcut": null,
+   "note": "Rows show the label; exports and pastes use the schema key \"skidLossMult\"."
+  },
+  {
+   "label": "Crash toughness",
+   "where": "Tune › Character",
+   "what": "Character: multiplies crashImpact (higher = survives harder landings) (×, default 1).",
+   "kind": "field",
+   "exportKey": "crashToughness",
+   "shortcut": null,
+   "note": "Rows show the label; exports and pastes use the schema key \"crashToughness\"."
+  },
+  {
+   "label": "Snow friction",
+   "where": "Tune › Environment",
+   "what": "Glide friction coefficient (μ, default 0.035).",
+   "kind": "field",
+   "exportKey": "snowFriction",
+   "shortcut": null,
+   "note": "Rows show the label; exports and pastes use the schema key \"snowFriction\"."
+  },
+  {
+   "label": "Landing loss",
+   "where": "Tune › Environment",
+   "what": "Slope speed lost per m/s of impact (×, default 0.2).",
+   "kind": "field",
+   "exportKey": "landingLoss",
+   "shortcut": null,
+   "note": "Rows show the label; exports and pastes use the schema key \"landingLoss\"."
+  },
+  {
+   "label": "Surface grip",
+   "where": "Tune › Environment",
+   "what": "Snow: multiplies carveGrip and skidGrip (ice < 1) (×, default 1).",
+   "kind": "field",
+   "exportKey": "surfaceGrip",
+   "shortcut": null,
+   "note": "Rows show the label; exports and pastes use the schema key \"surfaceGrip\"."
+  },
+  {
+   "label": "Surface drag",
+   "where": "Tune › Environment",
+   "what": "Snow: extra drag ∝ v² while on the snow, on top of airDrag (powder > 0) (1/m, default 0).",
+   "kind": "field",
+   "exportKey": "surfaceDrag",
+   "shortcut": null,
+   "note": "Rows show the label; exports and pastes use the schema key \"surfaceDrag\"."
+  },
+  {
+   "label": "Gravity",
+   "where": "Tune › Rules",
+   "what": "Downward acceleration (m/s², default 9.81).",
+   "kind": "field",
+   "exportKey": "gravity",
+   "shortcut": null,
+   "note": "Rows show the label; exports and pastes use the schema key \"gravity\"."
+  },
+  {
+   "label": "Min arc",
+   "where": "Tune › Rules",
+   "what": "Distance a turn must travel before a switch can pump (m, default 20).",
+   "kind": "field",
+   "exportKey": "pumpMinArc",
+   "shortcut": null,
+   "note": "Rows show the label; exports and pastes use the schema key \"pumpMinArc\"."
+  },
+  {
+   "label": "Full arc",
+   "where": "Tune › Rules",
+   "what": "Arc distance for full pump strength (m, default 35).",
+   "kind": "field",
+   "exportKey": "pumpFullArc",
+   "shortcut": null,
+   "note": "Rows show the label; exports and pastes use the schema key \"pumpFullArc\"."
+  },
+  {
+   "label": "Min speed",
+   "where": "Tune › Rules",
+   "what": "No pump below this speed (m/s, default 3).",
+   "kind": "field",
+   "exportKey": "pumpMinSpeed",
+   "shortcut": null,
+   "note": "Rows show the label; exports and pastes use the schema key \"pumpMinSpeed\"."
+  },
+  {
+   "label": "Takeoff threshold",
+   "where": "Tune › Rules",
+   "what": "How fast terrain must fall away to launch (g, default 1).",
+   "kind": "field",
+   "exportKey": "takeoffG",
+   "shortcut": null,
+   "note": "Rows show the label; exports and pastes use the schema key \"takeoffG\"."
+  },
+  {
+   "label": "Terrain extend",
+   "where": "Tune › Rules",
+   "what": "On: extend pops at crests, pumps on backsides, does nothing on flat. Off: every extend pops (old model) (on/off, default 1).",
+   "kind": "field",
+   "exportKey": "terrainExtend",
+   "shortcut": null,
+   "note": "Rows show the label; exports and pastes use the schema key \"terrainExtend\"."
+  },
+  {
+   "label": "Min air time",
+   "where": "Tune › Rules",
+   "what": "Air time before a hop counts as a jump (s, default 0.12).",
+   "kind": "field",
+   "exportKey": "minAirEvent",
+   "shortcut": null,
+   "note": "Rows show the label; exports and pastes use the schema key \"minAirEvent\"."
+  },
+  {
+   "label": "Terrain look-ahead",
+   "where": "Tune › Rules",
+   "what": "Terrain is compared this far ahead and behind (seconds of travel) (s, default 0.15).",
+   "kind": "field",
+   "exportKey": "terrainLookAhead",
+   "shortcut": null,
+   "note": "Rows show the label; exports and pastes use the schema key \"terrainLookAhead\"."
+  },
+  {
+   "label": "Look-ahead min",
+   "where": "Tune › Rules",
+   "what": "Minimum look-ahead distance at low speed (m, default 2).",
+   "kind": "field",
+   "exportKey": "terrainLookMin",
+   "shortcut": null,
+   "note": "Rows show the label; exports and pastes use the schema key \"terrainLookMin\"."
+  },
+  {
+   "label": "Crest threshold",
+   "where": "Tune › Rules",
+   "what": "Ground ahead steeper than here by this much = crest or lip (extend pops) (°, default 4).",
+   "kind": "field",
+   "exportKey": "crestThreshold",
+   "shortcut": null,
+   "note": "Rows show the label; exports and pastes use the schema key \"crestThreshold\"."
+  },
+  {
+   "label": "Backside threshold",
+   "where": "Tune › Rules",
+   "what": "Ground here steeper than behind by this much = backside (opens the pump window) (°, default 4).",
+   "kind": "field",
+   "exportKey": "backsideThreshold",
+   "shortcut": null,
+   "note": "Rows show the label; exports and pastes use the schema key \"backsideThreshold\"."
+  },
+  {
+   "label": "Pump best time",
+   "where": "Tune › Rules",
+   "what": "Best moment to extend, after the backside (or a downslope landing) begins (s, default 0.12).",
+   "kind": "field",
+   "exportKey": "terrainPumpBest",
+   "shortcut": null,
+   "note": "Rows show the label; exports and pastes use the schema key \"terrainPumpBest\"."
+  },
+  {
+   "label": "Pump window",
+   "where": "Tune › Rules",
+   "what": "Half-width of the timing window around the best moment (s, default 0.16).",
+   "kind": "field",
+   "exportKey": "terrainPumpWindow",
+   "shortcut": null,
+   "note": "Rows show the label; exports and pastes use the schema key \"terrainPumpWindow\"."
+  },
+  {
+   "label": "Landing pump pitch",
+   "where": "Tune › Rules",
+   "what": "Landing on ground at least this steep opens the pump window (°, default 8).",
+   "kind": "field",
+   "exportKey": "landPumpMinPitch",
+   "shortcut": null,
+   "note": "Rows show the label; exports and pastes use the schema key \"landPumpMinPitch\"."
+  },
+  {
+   "label": "Absorb hold",
+   "where": "Tune › Rules",
+   "what": "Crouch time needed to absorb a landing (s, default 0.15).",
+   "kind": "field",
+   "exportKey": "absorbHold",
+   "shortcut": null,
+   "note": "Rows show the label; exports and pastes use the schema key \"absorbHold\"."
+  },
+  {
+   "label": "Crash impact",
+   "where": "Tune › Rules",
+   "what": "Landing impact that causes a crash (m/s, default 8.5).",
+   "kind": "field",
+   "exportKey": "crashImpact",
+   "shortcut": null,
+   "note": "Rows show the label; exports and pastes use the schema key \"crashImpact\"."
+  },
+  {
+   "label": "Crash time",
+   "where": "Tune › Rules",
+   "what": "Time down before recovery (s, default 1.1).",
+   "kind": "field",
+   "exportKey": "crashDuration",
+   "shortcut": null,
+   "note": "Rows show the label; exports and pastes use the schema key \"crashDuration\"."
+  },
+  {
+   "label": "Recover speed",
+   "where": "Tune › Rules",
+   "what": "Downhill speed after recovery (m/s, default 2).",
+   "kind": "field",
+   "exportKey": "recoverSpeed",
+   "shortcut": null,
+   "note": "Rows show the label; exports and pastes use the schema key \"recoverSpeed\"."
+  },
+  {
+   "label": "Tree crash speed",
+   "where": "Tune › Rules",
+   "what": "Direct hits above this speed crash (m/s, default 6).",
+   "kind": "field",
+   "exportKey": "treeCrashSpeed",
+   "shortcut": null,
+   "note": "Rows show the label; exports and pastes use the schema key \"treeCrashSpeed\"."
+  },
+  {
+   "label": "Graze loss",
+   "where": "Tune › Rules",
+   "what": "Speed fraction lost on a graze (×, default 0.3).",
+   "kind": "field",
+   "exportKey": "grazeLoss",
+   "shortcut": null,
+   "note": "Rows show the label; exports and pastes use the schema key \"grazeLoss\"."
+  },
+  {
+   "label": "Skier radius",
+   "where": "Tune › Rules",
+   "what": "Direct-hit collision radius (m, default 0.35).",
+   "kind": "field",
+   "exportKey": "skierRadius",
+   "shortcut": null,
+   "note": "Rows show the label; exports and pastes use the schema key \"skierRadius\"."
+  },
+  {
+   "label": "Graze margin",
+   "where": "Tune › Rules",
+   "what": "Extra radius that only grazes (m, default 0.55).",
+   "kind": "field",
+   "exportKey": "grazeMargin",
+   "shortcut": null,
+   "note": "Rows show the label; exports and pastes use the schema key \"grazeMargin\"."
+  },
+  {
+   "label": "Blend from speed",
+   "where": "Tune › Rules",
+   "what": "Below this speed the high-speed steering and grip multipliers have no effect (equal for everyone) (m/s, default 8).",
+   "kind": "field",
+   "exportKey": "steerLoSpeed",
+   "shortcut": null,
+   "note": "Rows show the label; exports and pastes use the schema key \"steerLoSpeed\"."
+  },
+  {
+   "label": "Blend full at speed",
+   "where": "Tune › Rules",
+   "what": "At and above this speed the high-speed steering and grip multipliers apply fully (equal for everyone) (m/s, default 22).",
+   "kind": "field",
+   "exportKey": "steerHiSpeed",
+   "shortcut": null,
+   "note": "Rows show the label; exports and pastes use the schema key \"steerHiSpeed\"."
+  },
+  {
+   "label": "Edge switch grip",
+   "where": "Tune › Rules",
+   "what": "Grip multiplier during the edge switch window (equal for everyone) (×, default 0.5).",
+   "kind": "field",
+   "exportKey": "edgeSwitchGrip",
+   "shortcut": null,
+   "note": "Rows show the label; exports and pastes use the schema key \"edgeSwitchGrip\"."
+  },
+  {
+   "label": "Reaction delay",
+   "where": "Tune › Rules",
+   "what": "Level 3 (human-like) bot: time from seeing the course to its input taking effect. It predicts its own position this far ahead, like a player does (s, default 0.15).",
+   "kind": "field",
+   "exportKey": "botReaction",
+   "shortcut": null,
+   "note": "Rows show the label; exports and pastes use the schema key \"botReaction\"."
+  },
+  {
+   "label": "Minimum press",
+   "where": "Tune › Rules",
+   "what": "Level 3 bot: a turn press is held at least this long (s, default 0.06).",
+   "kind": "field",
+   "exportKey": "botMinPress",
+   "shortcut": null,
+   "note": "Rows show the label; exports and pastes use the schema key \"botMinPress\"."
+  },
+  {
+   "label": "Max side switches",
+   "where": "Tune › Rules",
+   "what": "Level 3 bot: at most this many left↔right switches in any 1 s window (1/s, default 4).",
+   "kind": "field",
+   "exportKey": "botMaxSwitches",
+   "shortcut": null,
+   "note": "Rows show the label; exports and pastes use the schema key \"botMaxSwitches\"."
+  },
+  {
+   "label": "Input step",
+   "where": "Tune › Rules",
+   "what": "Level 3 bot: inputs change only on this time grid (no frame-perfect timing). 1/30 s = every 4 ticks (s, default 0.03333333333333333).",
+   "kind": "field",
+   "exportKey": "botInputStep",
+   "shortcut": null,
+   "note": "Rows show the label; exports and pastes use the schema key \"botInputStep\"."
+  },
+  {
+   "label": "Expert budget",
+   "where": "Tune › Rules",
+   "what": "Level 2 (expert search) compute per segment, in thousands of simulated ticks (≈ 1 s of compute per 1000 k on a desktop). Sets the beam width; deterministic, unlike a wall-clock budget (k ticks, default 2000).",
+   "kind": "field",
+   "exportKey": "botExpertBudget",
+   "shortcut": null,
+   "note": "Rows show the label; exports and pastes use the schema key \"botExpertBudget\"."
+  },
+  {
+   "label": "Expert decision step",
+   "where": "Tune › Rules",
+   "what": "Level 2 bot: it chooses a new input this often (snapped to the input step, at least the minimum press). Smaller = finer control, narrower beam (s, default 0.06666666666666667).",
+   "kind": "field",
+   "exportKey": "botExpertStep",
+   "shortcut": null,
+   "note": "Rows show the label; exports and pastes use the schema key \"botExpertStep\"."
+  },
+  {
+   "label": "Look-ahead time",
+   "where": "Tune › Rules",
+   "what": "Level 3 technique: the bot aims at the line this many seconds of travel ahead (s, default 0.22).",
+   "kind": "field",
+   "exportKey": "botLookTime",
+   "shortcut": null,
+   "note": "Rows show the label; exports and pastes use the schema key \"botLookTime\"."
+  },
+  {
+   "label": "Look-ahead min",
+   "where": "Tune › Rules",
+   "what": "Level 3 technique: shortest aim distance, at low speed (m, default 3.5).",
+   "kind": "field",
+   "exportKey": "botLookMin",
+   "shortcut": null,
+   "note": "Rows show the label; exports and pastes use the schema key \"botLookMin\"."
+  },
+  {
+   "label": "Heading deadband",
+   "where": "Tune › Rules",
+   "what": "Level 3 technique: heading error it ignores before pressing (0.035 rad ≈ 2°) (rad, default 0.035).",
+   "kind": "field",
+   "exportKey": "botDeadband",
+   "shortcut": null,
+   "note": "Rows show the label; exports and pastes use the schema key \"botDeadband\"."
+  },
+  {
+   "label": "Edge feel",
+   "where": "Tune › Rules",
+   "what": "Level 3 technique: it stops pressing when the skis will lead the track by more than this share of the character's carve slip limit (slipLo). Lower = gentler, more carving; 0 = never presses past the track (× slip limit, default 0.75).",
+   "kind": "field",
+   "exportKey": "botEdgeFeel",
+   "shortcut": null,
+   "note": "Rows show the label; exports and pastes use the schema key \"botEdgeFeel\"."
+  },
+  {
+   "label": "Carry anticipation",
+   "where": "Tune › Rules",
+   "what": "Level 3 technique: how much of the rotation still to come from steerCarry it counts in the edge feel (0 = it doesn't anticipate the carry) (×, default 0).",
+   "kind": "field",
+   "exportKey": "botCarryReact",
+   "shortcut": null,
+   "note": "Rows show the label; exports and pastes use the schema key \"botCarryReact\"."
+  },
+  {
+   "label": "Tree clearance",
+   "where": "Tune › Rules",
+   "what": "Level 3 technique: gap it keeps from a tree trunk when the line runs close (m, default 1.6).",
+   "kind": "field",
+   "exportKey": "botTreeClearance",
+   "shortcut": null,
+   "note": "Rows show the label; exports and pastes use the schema key \"botTreeClearance\"."
+  },
+  {
+   "label": "Crouch timeout",
+   "where": "Tune › Rules",
+   "what": "Level 3 technique: a crouch with no backside to extend into is released after this long (s, default 1.6).",
+   "kind": "field",
+   "exportKey": "botCrouchTimeout",
+   "shortcut": null,
+   "note": "Rows show the label; exports and pastes use the schema key \"botCrouchTimeout\"."
+  },
+  {
+   "label": "Distance",
+   "where": "Tune › Display › Camera",
+   "what": "Chase distance at rest (m, default 7.5).",
+   "kind": "field",
+   "exportKey": "camDist",
+   "shortcut": null,
+   "note": "Rows show the label; exports and pastes use the schema key \"camDist\"."
+  },
+  {
+   "label": "Height",
+   "where": "Tune › Display › Camera",
+   "what": "Chase height at rest (m, default 3.6).",
+   "kind": "field",
+   "exportKey": "camHeight",
+   "shortcut": null,
+   "note": "Rows show the label; exports and pastes use the schema key \"camHeight\"."
+  },
+  {
+   "label": "Field of view",
+   "where": "Tune › Display › Camera",
+   "what": "Vertical field of view at rest (°, default 55).",
+   "kind": "field",
+   "exportKey": "camFov",
+   "shortcut": null,
+   "note": "Rows show the label; exports and pastes use the schema key \"camFov\"."
+  },
+  {
+   "label": "Speed → distance",
+   "where": "Tune › Display › Camera",
+   "what": "Distance change with speed (negative: closer when fast) (m per m/s, default -0.07).",
+   "kind": "field",
+   "exportKey": "camSpeedDist",
+   "shortcut": null,
+   "note": "Rows show the label; exports and pastes use the schema key \"camSpeedDist\"."
+  },
+  {
+   "label": "Speed → height",
+   "where": "Tune › Display › Camera",
+   "what": "Height change with speed (negative: lower when fast) (m per m/s, default -0.04).",
+   "kind": "field",
+   "exportKey": "camSpeedHeight",
+   "shortcut": null,
+   "note": "Rows show the label; exports and pastes use the schema key \"camSpeedHeight\"."
+  },
+  {
+   "label": "Min distance",
+   "where": "Tune › Display › Camera",
+   "what": "Closest chase distance at any speed (m, default 4.5).",
+   "kind": "field",
+   "exportKey": "camMinDist",
+   "shortcut": null,
+   "note": "Rows show the label; exports and pastes use the schema key \"camMinDist\"."
+  },
+  {
+   "label": "Min height",
+   "where": "Tune › Display › Camera",
+   "what": "Lowest chase height at any speed (m, default 2.2).",
+   "kind": "field",
+   "exportKey": "camMinHeight",
+   "shortcut": null,
+   "note": "Rows show the label; exports and pastes use the schema key \"camMinHeight\"."
+  },
+  {
+   "label": "Speed → FOV",
+   "where": "Tune › Display › Camera",
+   "what": "FOV gained with speed (° per m/s, default 0.8).",
+   "kind": "field",
+   "exportKey": "camSpeedFov",
+   "shortcut": null,
+   "note": "Rows show the label; exports and pastes use the schema key \"camSpeedFov\"."
+  },
+  {
+   "label": "Max FOV gain",
+   "where": "Tune › Display › Camera",
+   "what": "Cap on the FOV gained with speed (°, default 20).",
+   "kind": "field",
+   "exportKey": "camFovMaxAdd",
+   "shortcut": null,
+   "note": "Rows show the label; exports and pastes use the schema key \"camFovMaxAdd\"."
+  },
+  {
+   "label": "Look-ahead",
+   "where": "Tune › Display › Camera",
+   "what": "Seconds of travel the camera looks ahead (s, default 1.7).",
+   "kind": "field",
+   "exportKey": "camLookTime",
+   "shortcut": null,
+   "note": "Rows show the label; exports and pastes use the schema key \"camLookTime\"."
+  },
+  {
+   "label": "Direction damping",
+   "where": "Tune › Display › Camera",
+   "what": "How fast the camera swings to the travel direction (1/s, default 3.5).",
+   "kind": "field",
+   "exportKey": "camDirDamp",
+   "shortcut": null,
+   "note": "Rows show the label; exports and pastes use the schema key \"camDirDamp\"."
+  },
+  {
+   "label": "Height damping",
+   "where": "Tune › Display › Camera",
+   "what": "How fast the camera follows height changes (1/s, default 8).",
+   "kind": "field",
+   "exportKey": "camPosDamp",
+   "shortcut": null,
+   "note": "Rows show the label; exports and pastes use the schema key \"camPosDamp\"."
+  },
+  {
+   "label": "Vibration",
+   "where": "Tune › Display › Camera",
+   "what": "Camera vibration at high speed (edge/skid shake is separate) (on/off, default 1).",
+   "kind": "field",
+   "exportKey": "camShake",
+   "shortcut": null,
+   "note": "Rows show the label; exports and pastes use the schema key \"camShake\"."
+  },
+  {
+   "label": "Vibration amount",
+   "where": "Tune › Display › Camera",
+   "what": "Strength of the speed vibration (×, default 0.6).",
+   "kind": "field",
+   "exportKey": "camShakeAmount",
+   "shortcut": null,
+   "note": "Rows show the label; exports and pastes use the schema key \"camShakeAmount\"."
+  },
+  {
+   "label": "Vibration from",
+   "where": "Tune › Display › Camera",
+   "what": "Speed where speed vibration starts; full at 10 m/s above (m/s, default 14).",
+   "kind": "field",
+   "exportKey": "camShakeSpeed",
+   "shortcut": null,
+   "note": "Rows show the label; exports and pastes use the schema key \"camShakeSpeed\"."
+  },
+  {
+   "label": "Turn roll",
+   "where": "Tune › Display › Camera",
+   "what": "Camera rolls slightly into turns with the skier's lean (on/off, default 1).",
+   "kind": "field",
+   "exportKey": "camRoll",
+   "shortcut": null,
+   "note": "Rows show the label; exports and pastes use the schema key \"camRoll\"."
+  },
+  {
+   "label": "Turn roll amount",
+   "where": "Tune › Display › Camera",
+   "what": "Camera roll as a share of the body lean (× lean, default 0.12).",
+   "kind": "field",
+   "exportKey": "camRollAmount",
+   "shortcut": null,
+   "note": "Rows show the label; exports and pastes use the schema key \"camRollAmount\"."
+  },
+  {
+   "label": "Turn roll max",
+   "where": "Tune › Display › Camera",
+   "what": "Largest camera roll (°, default 4).",
+   "kind": "field",
+   "exportKey": "camRollMax",
+   "shortcut": null,
+   "note": "Rows show the label; exports and pastes use the schema key \"camRollMax\"."
+  },
+  {
+   "label": "Edge cam shake from",
+   "where": "Tune › Display › Camera",
+   "what": "Edge load where the camera shakes (real skids only); needs the edge cue on (× slip limit, default 1.5).",
+   "kind": "field",
+   "exportKey": "edgeCamShakeStart",
+   "shortcut": null,
+   "note": "Rows show the label; exports and pastes use the schema key \"edgeCamShakeStart\"."
+  },
+  {
+   "label": "Edge cam shake",
+   "where": "Tune › Display › Camera",
+   "what": "Strength of the camera shake in a real skid (×, default 0.5).",
+   "kind": "field",
+   "exportKey": "edgeCamShakeAmount",
+   "shortcut": null,
+   "note": "Rows show the label; exports and pastes use the schema key \"edgeCamShakeAmount\"."
+  },
+  {
+   "label": "Graphics quality",
+   "where": "Tune › Display › Visuals",
+   "what": "High: sun shadows, snow sparkle, particles and screen effects. Low: all of those off (key G) (low/high, default 1).",
+   "kind": "field",
+   "exportKey": "gfxQuality",
+   "shortcut": null,
+   "note": "Rows show the label; exports and pastes use the schema key \"gfxQuality\"."
+  },
+  {
+   "label": "Sun strength",
+   "where": "Tune › Display › Visuals",
+   "what": "Warm sun light; slopes facing it are bright, slopes facing away fall into blue shade (×, default 1.3).",
+   "kind": "field",
+   "exportKey": "sunStrength",
+   "shortcut": null,
+   "note": "Rows show the label; exports and pastes use the schema key \"sunStrength\"."
+  },
+  {
+   "label": "Sun height",
+   "where": "Tune › Display › Visuals",
+   "what": "Sun angle above the horizon; lower = stronger slope shading and longer shadows (°, default 32).",
+   "kind": "field",
+   "exportKey": "sunElevation",
+   "shortcut": null,
+   "note": "Rows show the label; exports and pastes use the schema key \"sunElevation\"."
+  },
+  {
+   "label": "Sun direction",
+   "where": "Tune › Display › Visuals",
+   "what": "Where the sun stands: 0 = downhill, 90 = the +x side (skier's left), 180 = uphill (°, default 70).",
+   "kind": "field",
+   "exportKey": "sunAzimuth",
+   "shortcut": null,
+   "note": "Rows show the label; exports and pastes use the schema key \"sunAzimuth\"."
+  },
+  {
+   "label": "Sky light",
+   "where": "Tune › Display › Visuals",
+   "what": "Blue sky fill from above; it gives shaded snow its blue-lavender tint (×, default 0.7).",
+   "kind": "field",
+   "exportKey": "skyLight",
+   "shortcut": null,
+   "note": "Rows show the label; exports and pastes use the schema key \"skyLight\"."
+  },
+  {
+   "label": "Snow bounce",
+   "where": "Tune › Display › Visuals",
+   "what": "Light bounced up from the snow onto undersides (×, default 0.5).",
+   "kind": "field",
+   "exportKey": "snowBounce",
+   "shortcut": null,
+   "note": "Rows show the label; exports and pastes use the schema key \"snowBounce\"."
+  },
+  {
+   "label": "Shadow area",
+   "where": "Tune › Display › Visuals",
+   "what": "Half size of the sun-shadow area that follows the skier; smaller = sharper shadows (m, default 40).",
+   "kind": "field",
+   "exportKey": "shadowRange",
+   "shortcut": null,
+   "note": "Rows show the label; exports and pastes use the schema key \"shadowRange\"."
+  },
+  {
+   "label": "Fog start",
+   "where": "Tune › Display › Visuals",
+   "what": "Distance where the horizon haze begins (m, default 140).",
+   "kind": "field",
+   "exportKey": "fogNear",
+   "shortcut": null,
+   "note": "Rows show the label; exports and pastes use the schema key \"fogNear\"."
+  },
+  {
+   "label": "Fog end",
+   "where": "Tune › Display › Visuals",
+   "what": "Distance where the haze fully takes the sky colour (m, default 1500).",
+   "kind": "field",
+   "exportKey": "fogFar",
+   "shortcut": null,
+   "note": "Rows show the label; exports and pastes use the schema key \"fogFar\"."
+  },
+  {
+   "label": "Vignette",
+   "where": "Tune › Display › Visuals",
+   "what": "Cool darkening at the screen corners (high quality only) (×, default 0.35).",
+   "kind": "field",
+   "exportKey": "vignette",
+   "shortcut": null,
+   "note": "Rows show the label; exports and pastes use the schema key \"vignette\"."
+  },
+  {
+   "label": "Speed lines",
+   "where": "Tune › Display › Visuals",
+   "what": "Streaks at the screen edges at high speed (high quality only) (on/off, default 0).",
+   "kind": "field",
+   "exportKey": "speedLines",
+   "shortcut": null,
+   "note": "Rows show the label; exports and pastes use the schema key \"speedLines\"."
+  },
+  {
+   "label": "Speed lines from",
+   "where": "Tune › Display › Visuals",
+   "what": "Speed where the edge streaks start; full at 8 m/s above (m/s, default 20).",
+   "kind": "field",
+   "exportKey": "speedLinesFrom",
+   "shortcut": null,
+   "note": "Rows show the label; exports and pastes use the schema key \"speedLinesFrom\"."
+  },
+  {
+   "label": "Carve trail width",
+   "where": "Tune › Display › Visuals",
+   "what": "Width of each groove in a clean carve (m, default 0.045).",
+   "kind": "field",
+   "exportKey": "trailCarveWidth",
+   "shortcut": null,
+   "note": "Rows show the label; exports and pastes use the schema key \"trailCarveWidth\"."
+  },
+  {
+   "label": "Skid trail width",
+   "where": "Tune › Display › Visuals",
+   "what": "Width of the scraped mark in a full skid (m, default 0.7).",
+   "kind": "field",
+   "exportKey": "trailSkidWidth",
+   "shortcut": null,
+   "note": "Rows show the label; exports and pastes use the schema key \"trailSkidWidth\"."
+  },
+  {
+   "label": "Trail depth",
+   "where": "Tune › Display › Visuals",
+   "what": "How dark the grooves are pressed into the snow (×, default 0.6).",
+   "kind": "field",
+   "exportKey": "trailOpacity",
+   "shortcut": null,
+   "note": "Rows show the label; exports and pastes use the schema key \"trailOpacity\"."
+  },
+  {
+   "label": "Trail fade",
+   "where": "Tune › Display › Visuals",
+   "what": "Time for a trail to fade out (s, default 5).",
+   "kind": "field",
+   "exportKey": "trailFade",
+   "shortcut": null,
+   "note": "Rows show the label; exports and pastes use the schema key \"trailFade\"."
+  },
+  {
+   "label": "Skid spray",
+   "where": "Tune › Display › Visuals",
+   "what": "Snow fan thrown in skids and hard stops (high quality only) (×, default 1).",
+   "kind": "field",
+   "exportKey": "sprayAmount",
+   "shortcut": null,
+   "note": "Rows show the label; exports and pastes use the schema key \"sprayAmount\"."
+  },
+  {
+   "label": "Carve spray",
+   "where": "Tune › Display › Visuals",
+   "what": "Small spray off a carving edge; grows with speed and edge load (high quality only) (×, default 1).",
+   "kind": "field",
+   "exportKey": "carveSpray",
+   "shortcut": null,
+   "note": "Rows show the label; exports and pastes use the schema key \"carveSpray\"."
+  },
+  {
+   "label": "Lean gain",
+   "where": "Tune › Display › Visuals",
+   "what": "Body lean per lateral acceleration (rad per m/s², default 0.035).",
+   "kind": "field",
+   "exportKey": "leanGain",
+   "shortcut": null,
+   "note": "Rows show the label; exports and pastes use the schema key \"leanGain\"."
+  },
+  {
+   "label": "Lean max",
+   "where": "Tune › Display › Visuals",
+   "what": "Largest body lean into a turn (rad, default 0.75).",
+   "kind": "field",
+   "exportKey": "poseLeanMax",
+   "shortcut": null,
+   "note": "Rows show the label; exports and pastes use the schema key \"poseLeanMax\"."
+  },
+  {
+   "label": "Angulation",
+   "where": "Tune › Display › Visuals",
+   "what": "Share of the lean the upper body takes back toward vertical (skis on edge, shoulders level) (×, default 0.45).",
+   "kind": "field",
+   "exportKey": "poseAngulation",
+   "shortcut": null,
+   "note": "Rows show the label; exports and pastes use the schema key \"poseAngulation\"."
+  },
+  {
+   "label": "Auto tuck",
+   "where": "Tune › Display › Visuals",
+   "what": "Depth of the tuck when running straight at speed (holding crouch is a full tuck) (×, default 0.7).",
+   "kind": "field",
+   "exportKey": "poseTuck",
+   "shortcut": null,
+   "note": "Rows show the label; exports and pastes use the schema key \"poseTuck\"."
+  },
+  {
+   "label": "Auto tuck from",
+   "where": "Tune › Display › Visuals",
+   "what": "Speed around which the straight-running tuck comes in (m/s, default 12).",
+   "kind": "field",
+   "exportKey": "poseTuckSpeed",
+   "shortcut": null,
+   "note": "Rows show the label; exports and pastes use the schema key \"poseTuckSpeed\"."
+  },
+  {
+   "label": "Pose blend",
+   "where": "Tune › Display › Visuals",
+   "what": "How fast the body moves between stances (crouch, tuck, brace, air) (1/s, default 9).",
+   "kind": "field",
+   "exportKey": "poseBlend",
+   "shortcut": null,
+   "note": "Rows show the label; exports and pastes use the schema key \"poseBlend\"."
+  },
+  {
+   "label": "Lean blend",
+   "where": "Tune › Display › Visuals",
+   "what": "How fast the body lean follows the turn (1/s, default 8).",
+   "kind": "field",
+   "exportKey": "poseLeanBlend",
+   "shortcut": null,
+   "note": "Rows show the label; exports and pastes use the schema key \"poseLeanBlend\"."
+  },
+  {
+   "label": "Gate sway",
+   "where": "Tune › Display › Visuals",
+   "what": "Wind sway of the gate panels (×, default 1).",
+   "kind": "field",
+   "exportKey": "gateSway",
+   "shortcut": null,
+   "note": "Rows show the label; exports and pastes use the schema key \"gateSway\"."
+  },
+  {
+   "label": "Outlines",
+   "where": "Tune › Display › Visuals",
+   "what": "Outlines on skier, trees, rocks and gate poles (on/off, default 0).",
+   "kind": "field",
+   "exportKey": "outlines",
+   "shortcut": null,
+   "note": "Rows show the label; exports and pastes use the schema key \"outlines\"."
+  },
+  {
+   "label": "Snow grain",
+   "where": "Tune › Display › Visuals",
+   "what": "Contrast of the fine snow surface texture near the camera (0 = plain snow) (×, default 1).",
+   "kind": "field",
+   "exportKey": "snowGrain",
+   "shortcut": null,
+   "note": "Rows show the label; exports and pastes use the schema key \"snowGrain\"."
+  },
+  {
+   "label": "Snow sparkle",
+   "where": "Tune › Display › Visuals",
+   "what": "Sun glints in the near snow that flicker as the view moves (high quality only) (×, default 1).",
+   "kind": "field",
+   "exportKey": "snowSparkle",
+   "shortcut": null,
+   "note": "Rows show the label; exports and pastes use the schema key \"snowSparkle\"."
+  },
+  {
+   "label": "Snow mottle",
+   "where": "Tune › Display › Visuals",
+   "what": "Large soft brightness variation that hides texture tiling in the distance (×, default 1).",
+   "kind": "field",
+   "exportKey": "snowMottle",
+   "shortcut": null,
+   "note": "Rows show the label; exports and pastes use the schema key \"snowMottle\"."
+  },
+  {
+   "label": "Speed streaks",
+   "where": "Tune › Display › Visuals",
+   "what": "Snow particles streaming past at speed (0 = off) (×, default 1).",
+   "kind": "field",
+   "exportKey": "speedStreaks",
+   "shortcut": null,
+   "note": "Rows show the label; exports and pastes use the schema key \"speedStreaks\"."
+  },
+  {
+   "label": "Streaks from",
+   "where": "Tune › Display › Visuals",
+   "what": "Speed where streaks start to appear (m/s, default 9).",
+   "kind": "field",
+   "exportKey": "streakSpeed",
+   "shortcut": null,
+   "note": "Rows show the label; exports and pastes use the schema key \"streakSpeed\"."
+  },
+  {
+   "label": "Edge limit cue",
+   "where": "Tune › Display › Visuals",
+   "what": "Master toggle: edge hiss as the carve limit nears, shake and jagged trail past it (on/off, default 1).",
+   "kind": "field",
+   "exportKey": "edgeCue",
+   "shortcut": null,
+   "note": "Rows show the label; exports and pastes use the schema key \"edgeCue\"."
+  },
+  {
+   "label": "Edge cue min speed",
+   "where": "Tune › Display › Visuals",
+   "what": "No edge cue below this speed (m/s, default 6).",
+   "kind": "field",
+   "exportKey": "edgeCueSpeed",
+   "shortcut": null,
+   "note": "Rows show the label; exports and pastes use the schema key \"edgeCueSpeed\"."
+  },
+  {
+   "label": "Edge shake from",
+   "where": "Tune › Display › Visuals",
+   "what": "Edge load where skier shake and loud chatter start (1 = the carve starts breaking) (× slip limit, default 1).",
+   "kind": "field",
+   "exportKey": "edgeShakeStart",
+   "shortcut": null,
+   "note": "Rows show the label; exports and pastes use the schema key \"edgeShakeStart\"."
+  },
+  {
+   "label": "Edge shake range",
+   "where": "Tune › Display › Visuals",
+   "what": "Edge load past each start point where shake, trail and camera cue reach full (× slip limit, default 1).",
+   "kind": "field",
+   "exportKey": "edgeShakeRange",
+   "shortcut": null,
+   "note": "Rows show the label; exports and pastes use the schema key \"edgeShakeRange\"."
+  },
+  {
+   "label": "Edge shake amount",
+   "where": "Tune › Display › Visuals",
+   "what": "Strength of the skier judder past the carve limit (×, default 1).",
+   "kind": "field",
+   "exportKey": "edgeShakeAmount",
+   "shortcut": null,
+   "note": "Rows show the label; exports and pastes use the schema key \"edgeShakeAmount\"."
+  },
+  {
+   "label": "Jagged trail from",
+   "where": "Tune › Display › Visuals",
+   "what": "Edge load where the ski trail turns jagged (× slip limit, default 1).",
+   "kind": "field",
+   "exportKey": "edgeTrailStart",
+   "shortcut": null,
+   "note": "Rows show the label; exports and pastes use the schema key \"edgeTrailStart\"."
+  },
+  {
+   "label": "Edge cue attack",
+   "where": "Tune › Display › Visuals",
+   "what": "Time constant for the cue rising (s, default 0.04).",
+   "kind": "field",
+   "exportKey": "edgeCueAttack",
+   "shortcut": null,
+   "note": "Rows show the label; exports and pastes use the schema key \"edgeCueAttack\"."
+  },
+  {
+   "label": "Edge cue release",
+   "where": "Tune › Display › Visuals",
+   "what": "Time constant for the cue fading (s, default 0.08).",
+   "kind": "field",
+   "exportKey": "edgeCueRelease",
+   "shortcut": null,
+   "note": "Rows show the label; exports and pastes use the schema key \"edgeCueRelease\"."
+  },
+  {
+   "label": "Master",
+   "where": "Tune › Display › Audio",
+   "what": "Overall volume (vol, default 0.8).",
+   "kind": "field",
+   "exportKey": "volMaster",
+   "shortcut": null,
+   "note": "Rows show the label; exports and pastes use the schema key \"volMaster\"."
+  },
+  {
+   "label": "Music",
+   "where": "Tune › Display › Audio",
+   "what": "Background music (vol, default 0.22).",
+   "kind": "field",
+   "exportKey": "volMusic",
+   "shortcut": null,
+   "note": "Rows show the label; exports and pastes use the schema key \"volMusic\"."
+  },
+  {
+   "label": "Effects",
+   "where": "Tune › Display › Audio",
+   "what": "One-shot effects (vol, default 0.8).",
+   "kind": "field",
+   "exportKey": "volSfx",
+   "shortcut": null,
+   "note": "Rows show the label; exports and pastes use the schema key \"volSfx\"."
+  },
+  {
+   "label": "Glide",
+   "where": "Tune › Display › Audio",
+   "what": "Glide hiss with speed (vol, default 0.5).",
+   "kind": "field",
+   "exportKey": "volGlide",
+   "shortcut": null,
+   "note": "Rows show the label; exports and pastes use the schema key \"volGlide\"."
+  },
+  {
+   "label": "Carve",
+   "where": "Tune › Display › Audio",
+   "what": "Carving edge sound (vol, default 0.5).",
+   "kind": "field",
+   "exportKey": "volCarve",
+   "shortcut": null,
+   "note": "Rows show the label; exports and pastes use the schema key \"volCarve\"."
+  },
+  {
+   "label": "Scrape",
+   "where": "Tune › Display › Audio",
+   "what": "Skid scrape with slip (vol, default 0.6).",
+   "kind": "field",
+   "exportKey": "volScrape",
+   "shortcut": null,
+   "note": "Rows show the label; exports and pastes use the schema key \"volScrape\"."
+  },
+  {
+   "label": "Wind",
+   "where": "Tune › Display › Audio",
+   "what": "Wind with speed (vol, default 0.6).",
+   "kind": "field",
+   "exportKey": "volWind",
+   "shortcut": null,
+   "note": "Rows show the label; exports and pastes use the schema key \"volWind\"."
+  },
+  {
+   "label": "Ski chatter",
+   "where": "Tune › Display › Audio",
+   "what": "Loud edge chatter past the carve limit (layer 2) (vol, default 0.6).",
+   "kind": "field",
+   "exportKey": "volChatter",
+   "shortcut": null,
+   "note": "Rows show the label; exports and pastes use the schema key \"volChatter\"."
+  },
+  {
+   "label": "Edge hiss",
+   "where": "Tune › Display › Audio",
+   "what": "Soft edge hiss as the carve limit nears (layer 1) (vol, default 0.5).",
+   "kind": "field",
+   "exportKey": "edgeHissVolume",
+   "shortcut": null,
+   "note": "Rows show the label; exports and pastes use the schema key \"edgeHissVolume\"."
+  },
+  {
+   "label": "Edge hiss warning time",
+   "where": "Tune › Display › Audio",
+   "what": "The hiss starts when a skid is this close: time to skid = slip still left before the skid angle ÷ how fast the slip grows (the held press's rotation beyond what the edge can follow, or the measured slip rise) (s, default 0.6).",
+   "kind": "field",
+   "exportKey": "edgeHissHorizon",
+   "shortcut": null,
+   "note": "Rows show the label; exports and pastes use the schema key \"edgeHissHorizon\"."
+  },
+  {
+   "label": "Edge hiss full at",
+   "where": "Tune › Display › Audio",
+   "what": "Time to skid at which the hiss is at full volume (and through the skid itself) (s, default 0.2).",
+   "kind": "field",
+   "exportKey": "edgeHissFull",
+   "shortcut": null,
+   "note": "Rows show the label; exports and pastes use the schema key \"edgeHissFull\"."
+  },
+  {
+   "label": "Edge hiss skid point",
+   "where": "Tune › Display › Audio",
+   "what": "Carve quality at which the sim calls it a skid (skidStart: 0.4); sets the slip angle the time to skid counts to (carve, default 0.4).",
+   "kind": "field",
+   "exportKey": "edgeHissSkidCarve",
+   "shortcut": null,
+   "note": "Rows show the label; exports and pastes use the schema key \"edgeHissSkidCarve\"."
+  },
+  {
+   "label": "Edge hiss rate smoothing",
+   "where": "Tune › Display › Audio",
+   "what": "Smoothing of the measured slip-angle rise rate (s, default 0.02).",
+   "kind": "field",
+   "exportKey": "edgeHissRateSmooth",
+   "shortcut": null,
+   "note": "Rows show the label; exports and pastes use the schema key \"edgeHissRateSmooth\"."
+  },
+  {
+   "label": "Paste",
+   "where": "Tune › Data",
+   "what": "One paste box for every form: {key: value}, a character, an environment, a config export, a run log or a map.",
+   "kind": "section",
+   "exportKey": "config / config.values / character / environment",
+   "shortcut": "Ctrl/Cmd+Enter",
+   "aliases": [
+    "Data paste",
+    "paste box"
+   ]
+  },
+  {
+   "label": "Restart after apply",
+   "where": "Tune › Data › Paste",
+   "what": "Restarts the run after Apply.",
+   "kind": "checkbox",
+   "exportKey": null,
+   "shortcut": null
+  },
+  {
+   "label": "Apply",
+   "where": "Tune › Data › Paste",
+   "what": "Applies the paste (base values, character, environment).",
+   "kind": "button",
+   "exportKey": null,
+   "shortcut": "Ctrl/Cmd+Enter"
+  },
+  {
+   "label": "Undo",
+   "where": "Tune › Data › Paste",
+   "what": "Undoes the last Apply.",
+   "kind": "button",
+   "exportKey": null,
+   "shortcut": null
+  },
+  {
+   "label": "Save as preset…",
+   "where": "Tune › Data › Paste",
+   "what": "Stores the applied values as a named preset.",
+   "kind": "button",
+   "exportKey": "preset.name",
+   "shortcut": null
+  },
+  {
+   "label": "Export",
+   "where": "Tune › Data",
+   "what": "Copy or download the config, character or environment (each with format and context).",
+   "kind": "section",
+   "exportKey": null,
+   "shortcut": null
+  },
+  {
+   "label": "Full config",
+   "where": "Tune › Data › Export",
+   "what": "Full config export: every layer and configHash per character.",
+   "kind": "field",
+   "exportKey": "format swish-run.config/v1",
+   "shortcut": null,
+   "aliases": [
+    "config export"
+   ]
+  },
+  {
+   "label": "Character",
+   "where": "Tune › Data › Export",
+   "what": "The selected character as {\"character\": {...}}.",
+   "kind": "field",
+   "exportKey": "format swish-run.character/v1",
+   "shortcut": null
+  },
+  {
+   "label": "Environment",
+   "where": "Tune › Data › Export",
+   "what": "The selected environment as {\"environment\": {...}}.",
+   "kind": "field",
+   "exportKey": "format swish-run.environment/v1",
+   "shortcut": null
+  },
+  {
+   "label": "Copy",
+   "where": "Tune › Data › Export",
+   "what": "Copies that export.",
+   "kind": "button",
+   "exportKey": null,
+   "shortcut": null
+  },
+  {
+   "label": "Download",
+   "where": "Tune › Data › Export",
+   "what": "Downloads that export as a file.",
+   "kind": "button",
+   "exportKey": null,
+   "shortcut": null
+  },
+  {
+   "label": "Presets",
+   "where": "Tune › Data",
+   "what": "Named sets of base values on this device.",
+   "kind": "section",
+   "exportKey": "preset.name",
+   "shortcut": null
+  },
+  {
+   "label": "Save",
+   "where": "Tune › Data › Presets",
+   "what": "Stores the current base values under the name.",
+   "kind": "button",
+   "exportKey": null,
+   "shortcut": null
+  },
+  {
+   "label": "Load",
+   "where": "Tune › Data › Presets",
+   "what": "Loads the selected preset.",
+   "kind": "button",
+   "exportKey": null,
+   "shortcut": null
+  },
+  {
+   "label": "Delete",
+   "where": "Tune › Data › Presets",
+   "what": "Deletes the selected preset.",
+   "kind": "button",
+   "exportKey": null,
+   "shortcut": null
+  },
+  {
+   "label": "Reset all",
+   "where": "Tune › Data › Presets",
+   "what": "Every base value back to its default (= Built-in defaults).",
+   "kind": "button",
+   "exportKey": null,
+   "shortcut": null,
+   "aliases": [
+    "reset to defaults"
+   ]
+  },
+  {
+   "label": "Map and run",
+   "where": "Tune › Data",
+   "what": "Map and run log exports, replay, scripted run.",
+   "kind": "section",
+   "exportKey": null,
+   "shortcut": null
+  },
+  {
+   "label": "Map",
+   "where": "Tune › Data › Map and run",
+   "what": "Map export row.",
+   "kind": "field",
+   "exportKey": "format swish-run.map/v1",
+   "shortcut": null
+  },
+  {
+   "label": "Copy map",
+   "where": "Tune › Data › Map and run",
+   "what": "Copies the map export (context, terrain, gates, frozen slopes).",
+   "kind": "button",
+   "exportKey": "format swish-run.map/v1",
+   "shortcut": null
+  },
+  {
+   "label": "Download map",
+   "where": "Tune › Data › Map and run",
+   "what": "Downloads the map export.",
+   "kind": "button",
+   "exportKey": "format swish-run.map/v1",
+   "shortcut": null
+  },
+  {
+   "label": "Height grid",
+   "where": "Tune › Data › Map and run",
+   "what": "Adds the terrain height grid to the map export.",
+   "kind": "checkbox",
+   "exportKey": "terrain.grid",
+   "shortcut": null
+  },
+  {
+   "label": "Run",
+   "where": "Tune › Data › Map and run",
+   "what": "Run log row.",
+   "kind": "field",
+   "exportKey": "format swish-run.runlog/v1",
+   "shortcut": null
+  },
+  {
+   "label": "Copy last run (L)",
+   "where": "Tune › Data › Map and run",
+   "what": "Copies the run log of the current run (after 3 s) or the last one.",
+   "kind": "button",
+   "exportKey": "format swish-run.runlog/v1",
+   "shortcut": "L",
+   "aliases": [
+    "run log",
+    "Copy run log"
+   ]
+  },
+  {
+   "label": "Download last run",
+   "where": "Tune › Data › Map and run",
+   "what": "Downloads that run log.",
+   "kind": "button",
+   "exportKey": "format swish-run.runlog/v1",
+   "shortcut": null
+  },
+  {
+   "label": "Replay last run",
+   "where": "Tune › Data › Map and run",
+   "what": "Replays that run log headlessly; the final hash must match.",
+   "kind": "button",
+   "exportKey": "finalHash",
+   "shortcut": null
+  },
+  {
+   "label": "Copy scripted run",
+   "where": "Tune › Data › Map and run",
+   "what": "The current segment's scripted carver ride as a run log (rider \"scripted\").",
+   "kind": "button",
+   "exportKey": "rider",
+   "shortcut": null,
+   "exportValue": "scripted",
+   "note": "The run log says rider \"scripted\"."
+  },
+  {
+   "label": "Checks",
+   "where": "Tune › Data",
+   "what": "Headless checks, the Test runner and the UI glossary.",
+   "kind": "section",
+   "exportKey": null,
+   "shortcut": null
+  },
+  {
+   "label": "Run checks",
+   "where": "Tune › Data › Checks",
+   "what": "Runs every check (sim, maps, layers, bots, baseline, exports, glossary).",
+   "kind": "button",
+   "exportKey": null,
+   "shortcut": null
+  },
+  {
+   "label": "Test runner (T)",
+   "where": "Tune › Data › Checks",
+   "what": "Opens the Test runner.",
+   "kind": "button",
+   "exportKey": null,
+   "shortcut": "T"
+  },
+  {
+   "label": "Copy UI glossary",
+   "where": "Tune › Data › Checks",
+   "what": "Copies this glossary.",
+   "kind": "button",
+   "exportKey": "format swish-run.glossary/v1",
+   "shortcut": null
+  },
+  {
+   "label": "Maps",
+   "where": "Game",
+   "what": "The Map screen: map list, a map's segment grid, its info.",
+   "kind": "screen",
+   "exportKey": null,
+   "shortcut": "M",
+   "aliases": [
+    "Map screen",
+    "map menu"
+   ]
+  },
+  {
+   "label": "Close (Esc)",
+   "where": "Map screen",
+   "what": "Closes the Map screen.",
+   "kind": "button",
+   "exportKey": null,
+   "shortcut": "Esc"
+  },
+  {
+   "label": "active",
+   "where": "Map screen › list",
+   "what": "Badge of a test map in use.",
+   "kind": "field",
+   "exportKey": "map.status",
+   "shortcut": null,
+   "aliases": [
+    "test"
+   ],
+   "note": "Renamed from \"test\" in 1k.2 so the badge reads like the map export's status."
+  },
+  {
+   "label": "legacy",
+   "where": "Map screen › list",
+   "what": "Badge of the hand-built sandbox map.",
+   "kind": "field",
+   "exportKey": "map.status",
+   "shortcut": null
+  },
+  {
+   "label": "coming soon",
+   "where": "Map screen › list",
+   "what": "Badge of a map not built yet.",
+   "kind": "field",
+   "exportKey": "map.status",
+   "shortcut": null
+  },
+  {
+   "label": "← Maps",
+   "where": "Map screen › <map>",
+   "what": "Back to the map list.",
+   "kind": "button",
+   "exportKey": null,
+   "shortcut": null
+  },
+  {
+   "label": "Info",
+   "where": "Map screen › <map>",
+   "what": "The map's info view.",
+   "kind": "button",
+   "exportKey": null,
+   "shortcut": "I"
+  },
+  {
+   "label": "Free ride",
+   "where": "Map screen › <map>",
+   "what": "Rides the whole map from the top (no segment).",
+   "kind": "button",
+   "exportKey": "context.segment = null",
+   "shortcut": null
+  },
+  {
+   "label": "Details",
+   "where": "Map screen › <map>",
+   "what": "Shows prediction details in the grid cells.",
+   "kind": "checkbox",
+   "exportKey": null,
+   "shortcut": null
+  },
+  {
+   "label": "Recalibrate",
+   "where": "Map screen › <map>",
+   "what": "Runs the map's calibration (Built-in defaults, Base, the map's default environment) and previews the new slopes.",
+   "kind": "button",
+   "exportKey": "map slopes.date / slopes.build",
+   "shortcut": null
+  },
+  {
+   "label": "Apply",
+   "where": "Map screen › <map> › Recalibrate",
+   "what": "Uses the recalibrated slopes on this device (the map hash may change).",
+   "kind": "button",
+   "exportKey": null,
+   "shortcut": null
+  },
+  {
+   "label": "Cancel",
+   "where": "Map screen › <map> › Recalibrate",
+   "what": "Keeps the current slopes.",
+   "kind": "button",
+   "exportKey": null,
+   "shortcut": null
+  },
+  {
+   "label": "Back to built-in slopes",
+   "where": "Map screen › <map> › Recalibrate",
+   "what": "Drops this device's recalibration.",
+   "kind": "button",
+   "exportKey": null,
+   "shortcut": null
+  },
+  {
+   "label": "<map> · info",
+   "where": "Map screen › <map> › info",
+   "what": "The map's description.",
+   "kind": "section",
+   "exportKey": null,
+   "shortcut": null,
+   "match": "^.+ · info$"
+  },
+  {
+   "label": "Question",
+   "where": "Map screen › <map> › info",
+   "what": "The map's \"Question\" text.",
+   "kind": "field",
+   "exportKey": "map.description",
+   "shortcut": null
+  },
+  {
+   "label": "Tests",
+   "where": "Map screen › <map> › info",
+   "what": "The map's \"Tests\" text.",
+   "kind": "field",
+   "exportKey": "map.description",
+   "shortcut": null
+  },
+  {
+   "label": "Layout",
+   "where": "Map screen › <map> › info",
+   "what": "The map's \"Layout\" text.",
+   "kind": "field",
+   "exportKey": "map.description",
+   "shortcut": null
+  },
+  {
+   "label": "How to use",
+   "where": "Map screen › <map> › info",
+   "what": "The map's \"How to use\" text.",
+   "kind": "field",
+   "exportKey": "map.description",
+   "shortcut": null
+  },
+  {
+   "label": "What to look for",
+   "where": "Map screen › <map> › info",
+   "what": "The map's \"What to look for\" text.",
+   "kind": "field",
+   "exportKey": "map.description",
+   "shortcut": null
+  },
+  {
+   "label": "Feel axes",
+   "where": "Map screen › <map> › info",
+   "what": "The map's \"Feel axes\" text.",
+   "kind": "field",
+   "exportKey": "map.description",
+   "shortcut": null
+  },
+  {
+   "label": "Grades",
+   "where": "Map screen › <map> › info",
+   "what": "The map's \"Grades\" text.",
+   "kind": "field",
+   "exportKey": "map.description",
+   "shortcut": null
+  },
+  {
+   "label": "Back to the run",
+   "where": "Map screen › <map> › info",
+   "what": "Closes the info (opened from the game with I).",
+   "kind": "button",
+   "exportKey": null,
+   "shortcut": null
+  },
+  {
+   "label": "← Back",
+   "where": "Map screen › <map> › info",
+   "what": "Back to the grid or the list.",
+   "kind": "button",
+   "exportKey": null,
+   "shortcut": null
+  },
+  {
+   "label": "Test runner",
+   "where": "Game",
+   "what": "Bot test runner: maps × characters × environments × levels × variants.",
+   "kind": "screen",
+   "exportKey": null,
+   "shortcut": "T",
+   "aliases": [
+    "runner",
+    "bot runner"
+   ]
+  },
+  {
+   "label": "Close (T)",
+   "where": "Test runner",
+   "what": "Closes the Test runner (a run keeps going).",
+   "kind": "button",
+   "exportKey": null,
+   "shortcut": "T"
+  },
+  {
+   "label": "Maps",
+   "where": "Test runner",
+   "what": "Which maps or one segment to run.",
+   "kind": "selector",
+   "exportKey": "spec.maps",
+   "shortcut": null
+  },
+  {
+   "label": "All test maps",
+   "where": "Test runner › Maps",
+   "what": "Every test map with bots.",
+   "kind": "option",
+   "exportKey": "spec.maps",
+   "shortcut": null
+  },
+  {
+   "label": "Characters",
+   "where": "Test runner",
+   "what": "All built-in characters or one character.",
+   "kind": "selector",
+   "exportKey": "spec.characters",
+   "shortcut": null
+  },
+  {
+   "label": "All characters (built-in)",
+   "where": "Test runner › Characters",
+   "what": "The built-in characters.",
+   "kind": "option",
+   "exportKey": "spec.characters",
+   "shortcut": null
+  },
+  {
+   "label": "+ custom (n)",
+   "where": "Test runner › Characters",
+   "what": "Adds this device's custom characters to All characters (never counted in the checks).",
+   "kind": "checkbox",
+   "exportKey": null,
+   "shortcut": null,
+   "match": "^\\+ custom \\(\\d+\\)$"
+  },
+  {
+   "label": "Environment",
+   "where": "Test runner",
+   "what": "Map default, every environment, or one.",
+   "kind": "selector",
+   "exportKey": "spec.environment",
+   "shortcut": null,
+   "aliases": [
+    "Snow"
+   ]
+  },
+  {
+   "label": "Map default",
+   "where": "Test runner › Environment",
+   "what": "Each map's default environment.",
+   "kind": "option",
+   "exportKey": "spec.environment",
+   "shortcut": null,
+   "exportValue": "map default",
+   "note": "The report writes \"map default\"."
+  },
+  {
+   "label": "Every environment",
+   "where": "Test runner › Environment",
+   "what": "Runs every environment.",
+   "kind": "option",
+   "exportKey": "spec.environment",
+   "shortcut": null,
+   "exportValue": "*",
+   "aliases": [
+    "Every snow"
+   ],
+   "note": "The report writes \"*\"."
+  },
+  {
+   "label": "Config",
+   "where": "Test runner",
+   "what": "Which base config the bots ride with; also the name of the variant with no overlay.",
+   "kind": "selector",
+   "exportKey": "context.tuning.source / spec.config / variants[0].name",
+   "shortcut": null,
+   "aliases": [
+    "Config selector",
+    "current"
+   ]
+  },
+  {
+   "label": "Built-in defaults",
+   "where": "Test runner › Config",
+   "what": "The built-in default values (default).",
+   "kind": "option",
+   "exportKey": "context.tuning.source",
+   "shortcut": null,
+   "aliases": [
+    "current",
+    "defaults"
+   ]
+  },
+  {
+   "label": "My current tuning",
+   "where": "Test runner › Config",
+   "what": "The Tune panel's values.",
+   "kind": "option",
+   "exportKey": "context.tuning.source",
+   "shortcut": null,
+   "aliases": [
+    "current",
+    "my tuning",
+    "Tune values"
+   ]
+  },
+  {
+   "label": "Bot levels",
+   "where": "Test runner",
+   "what": "Which bot levels run.",
+   "kind": "field",
+   "exportKey": "spec.levels",
+   "shortcut": null
+  },
+  {
+   "label": "1 geometry",
+   "where": "Test runner › Bot levels",
+   "what": "Level 1: the geometry model (no sim run).",
+   "kind": "checkbox",
+   "exportKey": "spec.levels",
+   "shortcut": null
+  },
+  {
+   "label": "2 expert (slow)",
+   "where": "Test runner › Bot levels",
+   "what": "Level 2: expert search within the human input limits.",
+   "kind": "checkbox",
+   "exportKey": "spec.levels",
+   "shortcut": null
+  },
+  {
+   "label": "3 human-like",
+   "where": "Test runner › Bot levels",
+   "what": "Level 3: the human-like controller.",
+   "kind": "checkbox",
+   "exportKey": "spec.levels",
+   "shortcut": null
+  },
+  {
+   "label": "Variants",
+   "where": "Test runner",
+   "what": "Named overlays, each applied for the run on top of the Config choice.",
+   "kind": "field",
+   "exportKey": "variants[].overlay",
+   "shortcut": null,
+   "aliases": [
+    "variants field"
+   ]
+  },
+  {
+   "label": "Example: Purple variants",
+   "where": "Test runner › Variants",
+   "what": "Fills in example overlays.",
+   "kind": "button",
+   "exportKey": null,
+   "shortcut": null
+  },
+  {
+   "label": "Clear",
+   "where": "Test runner › Variants",
+   "what": "Empties the Variants field.",
+   "kind": "button",
+   "exportKey": null,
+   "shortcut": null
+  },
+  {
+   "label": "Run",
+   "where": "Test runner",
+   "what": "Starts the run in the background.",
+   "kind": "button",
+   "exportKey": null,
+   "shortcut": null
+  },
+  {
+   "label": "Cancel",
+   "where": "Test runner",
+   "what": "Stops the run (partial results stay).",
+   "kind": "button",
+   "exportKey": null,
+   "shortcut": null
+  },
+  {
+   "label": "Results",
+   "where": "Test runner",
+   "what": "Results of the last run.",
+   "kind": "section",
+   "exportKey": null,
+   "shortcut": null,
+   "match": "^Results( .*)?$"
+  },
+  {
+   "label": "Copy report",
+   "where": "Test runner › Results",
+   "what": "Copies the bot report.",
+   "kind": "button",
+   "exportKey": "format swish-run.botreport/v2",
+   "shortcut": null,
+   "aliases": [
+    "bot report"
+   ]
+  },
+  {
+   "label": "Download report",
+   "where": "Test runner › Results",
+   "what": "Downloads the bot report.",
+   "kind": "button",
+   "exportKey": "format swish-run.botreport/v2",
+   "shortcut": null
+  },
+  {
+   "label": "Level n",
+   "where": "Test runner › Results",
+   "what": "Shows that level's matrices.",
+   "kind": "tab",
+   "exportKey": "cells[].cell L<n>",
+   "shortcut": null,
+   "match": "^Level [123]$"
+  },
+  {
+   "label": "<map name>",
+   "where": "Test runner › Results",
+   "what": "Shows that map's matrices (when the run has more than one map).",
+   "kind": "tab",
+   "exportKey": "variants[].maps[].id",
+   "shortcut": null,
+   "match": "^(Test Mountain|Slalom ladder|Rollers|Tempo ladder|Arc track)$"
+  },
+  {
+   "label": "Accept map",
+   "where": "Test runner › Results",
+   "what": "Records that every required expectation holds for this config.",
+   "kind": "button",
+   "exportKey": "acceptance",
+   "shortcut": null
+  },
+  {
+   "label": "Replay",
+   "where": "Test runner › Results › cell",
+   "what": "Plays the cell's ride in the game from its input track.",
+   "kind": "button",
+   "exportKey": null,
+   "shortcut": null
+  },
+  {
+   "label": "Copy cell run log",
+   "where": "Test runner › Results › cell",
+   "what": "Copies the cell's ride as a run log (rider \"bot L2\"/\"bot L3\"); it replays to the cell's rideHash.",
+   "kind": "button",
+   "exportKey": "cells[].rideHash",
+   "shortcut": null,
+   "aliases": [
+    "Copy run log"
+   ]
+  },
+  {
+   "label": "Record bot baseline…",
+   "where": "Test runner › Results",
+   "what": "Replaces this device's bot baseline with this run (asks first).",
+   "kind": "button",
+   "exportKey": "baseline",
+   "shortcut": null
+  },
+  {
+   "label": "Esc",
+   "where": "Keyboard",
+   "what": "Pause menu; closes the open menu.",
+   "kind": "shortcut",
+   "exportKey": null,
+   "shortcut": "Esc"
+  },
+  {
+   "label": "M",
+   "where": "Keyboard",
+   "what": "Map screen.",
+   "kind": "shortcut",
+   "exportKey": null,
+   "shortcut": "M"
+  },
+  {
+   "label": "P",
+   "where": "Keyboard",
+   "what": "Tune panel.",
+   "kind": "shortcut",
+   "exportKey": null,
+   "shortcut": "P"
+  },
+  {
+   "label": "T",
+   "where": "Keyboard",
+   "what": "Test runner.",
+   "kind": "shortcut",
+   "exportKey": null,
+   "shortcut": "T"
+  },
+  {
+   "label": "I",
+   "where": "Keyboard",
+   "what": "Info of the current map.",
+   "kind": "shortcut",
+   "exportKey": null,
+   "shortcut": "I"
+  },
+  {
+   "label": "R",
+   "where": "Keyboard",
+   "what": "Restart (also in the Pause menu and the Result card).",
+   "kind": "shortcut",
+   "exportKey": null,
+   "shortcut": "R"
+  },
+  {
+   "label": "C",
+   "where": "Keyboard",
+   "what": "Next character (restarts at the same spawn).",
+   "kind": "shortcut",
+   "exportKey": "context.character",
+   "shortcut": "C"
+  },
+  {
+   "label": "G",
+   "where": "Keyboard",
+   "what": "Graphics quality high / low.",
+   "kind": "shortcut",
+   "exportKey": "gfxQuality",
+   "shortcut": "G"
+  },
+  {
+   "label": "1–9",
+   "where": "Keyboard",
+   "what": "Test maps: go to segment 1–9.",
+   "kind": "shortcut",
+   "exportKey": "context.segment",
+   "shortcut": "1–9"
+  },
+  {
+   "label": "N",
+   "where": "Keyboard",
+   "what": "Test maps: next segment.",
+   "kind": "shortcut",
+   "exportKey": null,
+   "shortcut": "N"
+  },
+  {
+   "label": "O",
+   "where": "Keyboard",
+   "what": "Overlays on/off.",
+   "kind": "shortcut",
+   "exportKey": null,
+   "shortcut": "O"
+  },
+  {
+   "label": "L",
+   "where": "Keyboard",
+   "what": "Copy last run (run log).",
+   "kind": "shortcut",
+   "exportKey": "format swish-run.runlog/v1",
+   "shortcut": "L"
+  },
+  {
+   "label": "A / ←",
+   "where": "Keyboard",
+   "what": "Turn left.",
+   "kind": "shortcut",
+   "exportKey": "timeline.inputs turn −1",
+   "shortcut": "A / ←"
+  },
+  {
+   "label": "D / →",
+   "where": "Keyboard",
+   "what": "Turn right.",
+   "kind": "shortcut",
+   "exportKey": "timeline.inputs turn 1",
+   "shortcut": "D / →"
+  },
+  {
+   "label": "S / ↓",
+   "where": "Keyboard",
+   "what": "Crouch (release at a crest to pop, on a backside to pump).",
+   "kind": "shortcut",
+   "exportKey": "timeline.inputs crouch",
+   "shortcut": "S / ↓"
+  },
+  {
+   "label": "Space / Enter",
+   "where": "Keyboard",
+   "what": "Starts a waiting run without steering.",
+   "kind": "shortcut",
+   "exportKey": null,
+   "shortcut": "Space / Enter"
+  },
+  {
+   "label": "Shift+1–5",
+   "where": "Keyboard",
+   "what": "Fun rating of the segment just finished.",
+   "kind": "shortcut",
+   "exportKey": "segments[].fun",
+   "shortcut": "Shift+1–5"
+  },
+  {
+   "label": "Ctrl/Cmd+Enter",
+   "where": "Keyboard",
+   "what": "Applies the paste box (Tune › Data › Paste).",
+   "kind": "shortcut",
+   "exportKey": null,
+   "shortcut": "Ctrl/Cmd+Enter"
+  }
+ ]
+}

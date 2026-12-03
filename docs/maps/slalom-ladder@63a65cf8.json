@@ -1,0 +1,58 @@
+{
+  "format": "swish-run.map/v1",
+  "registryNote": "Saved compacted from the export pasted 2026-12-02 (build phase-1f, simCode 64703529). Kept: identity, sections, layout parameters, per-cell grades and scripted results. Dropped: gates.list (fully determined by parameters: 5 gates per segment, 32 m spacing along the slope, 4.5 m wide, alternating, first gate on the −x side, centre offset per column), courseProfile.rows (determined by terrain.generator.profile), and config (base defaults of phase 1f; all new keys neutral). IMPORTANT: the export was made with character TEAL selected (map.character = teal, environment packed), so every 'scripted' result below is Teal's, not Base's. Grades use the 1e.1/1f model, which ignores Teal's side bias and edge switch, so they equal Base's.",
+  "version": {"build":"phase-1f","simCode":"64703529","mapId":"slalom-ladder","mapHash":"63a65cf8","tickHz":120},
+  "name": "Slalom ladder",
+  "start": {"x":0,"z":30,"y":-4.23,"heading":30.39,"speed":14},
+  "play": {"xMin":-41,"xMax":41,"zMin":-30,"zMax":3535},
+  "sections": [
+    {"name":"v14-r28","z0":30,"z1":189.48},{"name":"v14-r20","z0":320,"z1":479.48},{"name":"v14-r14","z0":610,"z1":769.48},{"name":"v14-r10","z0":900,"z1":1059.48},
+    {"name":"v17-r28","z0":1190,"z1":1349.07},{"name":"v17-r20","z0":1480,"z1":1639.07},{"name":"v17-r14","z0":1770,"z1":1929.07},{"name":"v17-r10","z0":2060,"z1":2219.07},
+    {"name":"v20-r28","z0":2350,"z1":2508.27},{"name":"v20-r20","z0":2640,"z1":2798.27},{"name":"v20-r14","z0":2930,"z1":3088.27},{"name":"v20-r10","z0":3220,"z1":3378.27}
+  ],
+  "terrain": {
+    "generator": {
+      "bounds": {"xMin":-45,"xMax":45,"zMin":-40,"zMax":3540},
+      "cell": {"x":2.5,"z":1.25},
+      "note": "Each segment: 3° flat → row pitch over 20 m, held to the segment end + 15 m, then a −18° counter-slope ~60 m, then 3° again. Row pitches below.",
+      "features": [{"type":"walls","inner":28,"steep":0.03}]
+    }
+  },
+  "map": {
+    "kind": "test",
+    "status": "active",
+    "environment": {"default":"packed","current":"packed","source":"map default"},
+    "character": "teal",
+    "parameters": {
+      "spacingAlongSlope": 32, "gateWidth": 4.5, "gatesPerSegment": 5, "pitchCap": 15, "riderMargin": 0.5,
+      "carveModel": "R_lim = max(v² / carveGrip, v / steerRate); margin = poleLineRadius / R_lim at the row speed",
+      "thresholds": {"C":"margin ≥ 1.1","E":"1 ≤ margin < 1.1","S":"margin < 1","edge":"within ±5% of a boundary"},
+      "columns": [
+        {"id":"r28","poleLineRadius":28,"offset":5.96,"centreLineRadius":17.42,"arcLineRadius":36.4},
+        {"id":"r20","poleLineRadius":20,"offset":7.44,"centreLineRadius":13.95,"arcLineRadius":27.27},
+        {"id":"r14","poleLineRadius":14,"offset":9.66,"centreLineRadius":10.74,"arcLineRadius":20.98},
+        {"id":"r10","poleLineRadius":10,"offset":12.63,"centreLineRadius":8.22,"arcLineRadius":17.52}
+      ],
+      "rows": [
+        {"speed":14,"pitch":4.606,"capped":false,"limitRadius":9.8},
+        {"speed":17,"pitch":6.185,"capped":false,"limitRadius":14.45},
+        {"speed":20,"pitch":8.441,"capped":false,"limitRadius":20}
+      ]
+    },
+    "cellsFields": ["segment","grade","edge","margin","arcMargin","scriptedAgrees","scriptedGates","scriptedSkidTime","scriptedMinCarve","scriptedLineRadius","scriptedUsedMargin","scriptedSpeedOut","arrivalSpeeds"],
+    "cells": [
+      ["v14-r28","C",false,2.86,3.71,"yes",5,0,1,11.9,1.23,14.37,[13.53,14.08,14.42,14.7,14.92]],
+      ["v14-r20","C",false,2.04,2.78,"yes",5,0,1,11.85,1.22,13.97,[13.49,13.87,14.13,14.34,14.52]],
+      ["v14-r14","C",false,1.43,2.14,"yes",5,0,1,11.26,1.23,13.12,[13.42,13.51,13.57,13.63,13.67]],
+      ["v14-r10","E",true,1.02,1.79,"report",5,0,1,7.0,0.87,11.81,[13.28,12.9,12.66,12.47,12.33]],
+      ["v17-r28","C",false,1.94,2.52,"yes",5,0,1,17.38,1.22,17.11,[16.48,16.97,17.26,17.49,17.68]],
+      ["v17-r20","C",false,1.38,1.89,"yes",5,0,1,16.92,1.21,16.69,[16.44,16.75,16.96,17.13,17.26]],
+      ["v17-r14","S",true,0.97,1.45,"NO",5,0,0.93,11.03,0.85,15.41,[16.36,16.17,16.21,16.12,16.15]],
+      ["v17-r10","S",false,0.69,1.21,"yes",5,0.62,0,7.56,0.84,13.28,[16.19,13.3,13.54,13.66,13.81]],
+      ["v20-r28","C",false,1.40,1.82,"yes",5,0,1,23.05,1.15,19.98,[19.47,19.96,20.24,20.43,20.6]],
+      ["v20-r20","E",true,1.00,1.36,"report",5,0,0.52,16.61,0.92,19.37,[19.42,19.5,19.73,18.7,19.13]],
+      ["v20-r14","S",false,0.70,1.05,"yes",5,0.79,0,10.89,0.85,16.72,[19.32,15.97,16.73,16.66,17.24]],
+      ["v20-r10","S",false,0.50,0.88,"yes",5,1.67,0,6.99,0.83,13.94,[19.12,12.93,14.06,14.61,15.24]]
+    ]
+  }
+}
