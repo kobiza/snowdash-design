@@ -7,6 +7,7 @@ Related files:
 - [`specs/`](specs/): the standard run specs used below.
 - [`bot-test-runner.md`](bot-test-runner.md): what the bot levels measure.
 - [`ui-glossary.md`](ui-glossary.md): UI names.
+- [`tests/`](tests/README.md): the closed regression test set (exact inputs and outputs, triage statuses, definition of done for a run).
 
 ## 1. Principles
 1. **Same code as the game.** Tests run the published game in a browser, through its own dev API. Never run a copy of the sim elsewhere.

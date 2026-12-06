@@ -1,0 +1,50 @@
+{
+  "format": "swish-run.testsnapshot/v1",
+  "suite": "slalom-rides",
+  "config": "working",
+  "overlay": {
+    "steerCarveCap": 1.05,
+    "steerRamp": 0.15,
+    "overturnAngle": 100,
+    "overturnFade": 15
+  },
+  "configHash": "5453302f",
+  "math": "6d935606",
+  "build": "phase-1q",
+  "simCode": "88b11a05",
+  "recorded": "2026-12-06",
+  "run": 1,
+  "approved": "user, 2026-12-06 (stage 1 calibration, 6/6 cards agreed)",
+  "tests": {
+    "SL-ride-v20-r20": {
+      "hash": "e6ed6ba5",
+      "record": {
+        "time": 9.49,
+        "speedOut": 18.78,
+        "maxMountainAngle": 46.24
+      }
+    },
+    "SL-ride-v17-r14": {
+      "hash": "5af015ab",
+      "record": {
+        "time": 12.62,
+        "speedOut": 14.09,
+        "maxMountainAngle": 53.23
+      },
+      "approved": "user, run 3 (2026-12-06)"
+    },
+    "SL-ride-v20-r14": {
+      "hash": "581e820b",
+      "record": {
+        "time": 10.48,
+        "speedOut": 16.61,
+        "maxMountainAngle": 45.07
+      },
+      "approved": "user, run 3 (2026-12-06)"
+    }
+  },
+  "runs": [
+    1,
+    3
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "format": "swish-run.testset/v1",
+  "suite": "slalom-rides",
+  "topic": "Slalom ladder: clean rides through gates (the map is needed for the gates)",
+  "status": "draft",
+  "made": {"date": "2026-12-06", "build": "phase-1q", "simCode": "88b11a05", "math": "6d935606"},
+  "config": "Each run applies one config to every test: baseline (no overlay) or working (docs/tests/working.json). Tests carry no overlay.",
+  "stages": "Only tests whose stage is at or below the active stage in docs/tests/README.md run. Later stages wait.",
+  "notes": ["Only rides that need gates are here; pure motion tests are on the Turn lab.", "Inputs: catalog 01 perfect plans (scenarios/build-catalog-01.js), also 1p / 1p.1 check 4.", "On the baseline (no carve cap) these one-hold-per-gate plans may skid or miss gates: the first baseline run records what happens, and the user decides whether that is a known gap.", "Time and speed out are to record on first run (catalog 01 on b74da84c: 12.61 / 9.49 / 10.47 s with the cap-only candidate).", "SL-nokey-v20-r20 (1p check 6) was removed on 2026-12-06 (user, run 4): planned for the uncapped turn, it never passes 100 deg on the working config (max 61.7), so it no longer tests no-key-no-rule. The Turn lab TL-nokey-* rides test that case."],
+  "defaults": {
+    "map": {"id": "slalom-ladder", "hash": "54542a7d"},
+    "character": "base",
+    "environment": "map default",
+    "config": {"name": "Built-in defaults", "values": {}}
+  },
+  "tests": [
+    {"id": "SL-ride-v20-r20", "stage": 1, "kind": "ride", "goal": "G2", "title": "Clean slalom on v20-r20: one hold per gate (catalog 01 perfect plan)", "segment": "v20-r20", "inputs": [[1, 0, 0], [19, -1, 0], [175, 0, 0], [211, 1, 0], [367, 0, 0], [475, -1, 0], [631, 0, 0], [685, 1, 0], [805, 0, 0], [1021, -1, 0], [1033, 0, 0]], "rules": [{"metric": "ended", "op": "==", "value": "finished", "label": "Finishes"}, {"metric": "gatesPassed", "op": "==", "value": 5, "label": "All 5 gates"}, {"metric": "skidStarts", "op": "==", "value": 0, "label": "No skid"}, {"metric": "maxMountainAngle", "op": "<=", "value": 95, "label": "Never near the overturn line"}, {"by": "runner", "events": "overturn", "op": "count==", "value": 0, "label": "The overturn rule never acts"}], "record": ["time", "speedOut", "maxMountainAngle"], "snapshot": true},
+    {"id": "SL-ride-v17-r14", "stage": 3, "kind": "ride", "goal": "G2", "title": "Clean slalom on v17-r14: one hold per gate (catalog 01 perfect plan)", "segment": "v17-r14", "inputs": [[1, 0, 0], [55, -1, 0], [211, 0, 0], [319, 1, 0], [475, 0, 0], [631, -1, 0], [751, 0, 0], [967, 1, 0], [1003, 0, 0], [1057, 1, 0], [1117, 0, 0]], "rules": [{"metric": "ended", "op": "==", "value": "finished", "label": "Finishes"}, {"metric": "gatesPassed", "op": "==", "value": 5, "label": "All 5 gates"}, {"metric": "skidStarts", "op": "==", "value": 0, "label": "No skid"}, {"metric": "maxMountainAngle", "op": "<=", "value": 95, "label": "Never near the overturn line"}, {"by": "runner", "events": "overturn", "op": "count==", "value": 0, "label": "The overturn rule never acts"}], "record": ["time", "speedOut", "maxMountainAngle"], "snapshot": true},
+    {"id": "SL-ride-v20-r14", "stage": 3, "kind": "ride", "goal": "G2", "title": "Clean slalom on v20-r14: one hold per gate (catalog 01 perfect plan)", "segment": "v20-r14", "inputs": [[1, 0, 0], [19, -1, 0], [175, 0, 0], [283, 1, 0], [439, 0, 0], [511, -1, 0], [547, 0, 0], [565, -1, 0], [685, 0, 0], [793, 1, 0], [949, 0, 0]], "rules": [{"metric": "ended", "op": "==", "value": "finished", "label": "Finishes"}, {"metric": "gatesPassed", "op": "==", "value": 5, "label": "All 5 gates"}, {"metric": "skidStarts", "op": "==", "value": 0, "label": "No skid"}, {"metric": "maxMountainAngle", "op": "<=", "value": 95, "label": "Never near the overturn line"}, {"by": "runner", "events": "overturn", "op": "count==", "value": 0, "label": "The overturn rule never acts"}], "record": ["time", "speedOut", "maxMountainAngle"], "snapshot": true},
+    {"id": "SL-ride-v20-r20-rule-off", "stage": 3, "kind": "compare", "goal": "G1b", "relation": "sameHash", "title": "SL-ride-v20-r20: same ride with the overturn rule off", "a": "SL-ride-v20-r20", "bPatch": {"overturnAngle": 0}},
+    {"id": "SL-ride-v17-r14-rule-off", "stage": 3, "kind": "compare", "goal": "G1b", "relation": "sameHash", "title": "SL-ride-v17-r14: same ride with the overturn rule off", "a": "SL-ride-v17-r14", "bPatch": {"overturnAngle": 0}},
+    {"id": "SL-ride-v20-r14-rule-off", "stage": 3, "kind": "compare", "goal": "G1b", "relation": "sameHash", "title": "SL-ride-v20-r14: same ride with the overturn rule off", "a": "SL-ride-v20-r14", "bPatch": {"overturnAngle": 0}}
+  ]
+}

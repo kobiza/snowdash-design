@@ -1,0 +1,164 @@
+{
+  "format": "swish-run.testsnapshot/v1",
+  "suite": "berms-no-overturn",
+  "config": "working",
+  "overlay": {
+    "steerCarveCap": 1.05,
+    "steerRamp": 0.15,
+    "overturnAngle": 100,
+    "overturnFade": 15
+  },
+  "configHash": "5453302f",
+  "math": "6d935606",
+  "build": "phase-1q",
+  "simCode": "88b11a05",
+  "recorded": "2026-12-06",
+  "run": 3,
+  "approved": "user, 2026-12-06 (run 3)",
+  "tests": {
+    "BM-scripted-f18-30": {
+      "hash": "e1401c92",
+      "record": {
+        "gatesPassed": 5.0,
+        "ended": "finished",
+        "time": 6.57,
+        "skidStarts": 0.0,
+        "maxFallAngle": 82.3,
+        "maxMountainAngle": 65.92
+      },
+      "approved": "user, run 3 (2026-12-06)"
+    },
+    "BM-scripted-f18-0": {
+      "hash": "fd4d2d03",
+      "record": {
+        "gatesPassed": 4.0,
+        "ended": "finished",
+        "time": 6.58,
+        "skidStarts": 0.0,
+        "maxFallAngle": 68.69,
+        "maxMountainAngle": 68.69
+      },
+      "approved": "user, run 3 (2026-12-06)"
+    },
+    "BM-scripted-f18-15": {
+      "hash": "7ab28963",
+      "record": {
+        "gatesPassed": 5.0,
+        "ended": "finished",
+        "time": 6.46,
+        "skidStarts": 0.0,
+        "maxFallAngle": 74.57,
+        "maxMountainAngle": 66.94
+      },
+      "approved": "user, run 3 (2026-12-06)"
+    },
+    "BM-scripted-f18-45": {
+      "hash": "80c0ff5d",
+      "record": {
+        "gatesPassed": 4.0,
+        "ended": "finished",
+        "time": 6.68,
+        "skidStarts": 0.0,
+        "maxFallAngle": 87.63,
+        "maxMountainAngle": 68.55
+      },
+      "approved": "user, run 3 (2026-12-06)"
+    },
+    "BM-scripted-f14-30": {
+      "hash": "adafdd7b",
+      "record": {
+        "gatesPassed": 6.0,
+        "ended": "finished",
+        "time": 5.68,
+        "skidStarts": 0.0,
+        "maxFallAngle": 87.56,
+        "maxMountainAngle": 67.39
+      },
+      "approved": "user, run 3 (2026-12-06)"
+    },
+    "BM-scripted-f14-0": {
+      "hash": "3bc490c7",
+      "record": {
+        "gatesPassed": 6.0,
+        "ended": "finished",
+        "time": 5.75,
+        "skidStarts": 0.0,
+        "maxFallAngle": 67.9,
+        "maxMountainAngle": 67.9
+      },
+      "approved": "user, run 3 (2026-12-06)"
+    },
+    "BM-scripted-f14-15": {
+      "hash": "9a76bf96",
+      "record": {
+        "gatesPassed": 6.0,
+        "ended": "finished",
+        "time": 5.64,
+        "skidStarts": 0.0,
+        "maxFallAngle": 79.09,
+        "maxMountainAngle": 67.03
+      },
+      "approved": "user, run 3 (2026-12-06)"
+    },
+    "BM-scripted-f14-45": {
+      "hash": "0af76cc5",
+      "record": {
+        "gatesPassed": 5.0,
+        "ended": "finished",
+        "time": 5.78,
+        "skidStarts": 0.0,
+        "maxFallAngle": 92.67,
+        "maxMountainAngle": 67.09
+      },
+      "approved": "user, run 3 (2026-12-06)"
+    },
+    "BM-scripted-f22-30": {
+      "hash": "a4217125",
+      "record": {
+        "gatesPassed": 6.0,
+        "ended": "finished",
+        "time": 7.48,
+        "skidStarts": 0.0,
+        "maxFallAngle": 77.96,
+        "maxMountainAngle": 60.43
+      },
+      "approved": "user, run 3 (2026-12-06)"
+    },
+    "BM-scripted-f22-0": {
+      "hash": "850d100d",
+      "record": {
+        "gatesPassed": 5.0,
+        "ended": "finished",
+        "time": 7.48,
+        "skidStarts": 0.0,
+        "maxFallAngle": 66.75,
+        "maxMountainAngle": 66.75
+      },
+      "approved": "user, run 3 (2026-12-06)"
+    },
+    "BM-scripted-f22-15": {
+      "hash": "3a1f4b15",
+      "record": {
+        "gatesPassed": 6.0,
+        "ended": "finished",
+        "time": 7.38,
+        "skidStarts": 0.0,
+        "maxFallAngle": 70.56,
+        "maxMountainAngle": 60.0
+      },
+      "approved": "user, run 3 (2026-12-06)"
+    },
+    "BM-scripted-f22-45": {
+      "hash": "213ff606",
+      "record": {
+        "gatesPassed": 3.0,
+        "ended": "finished",
+        "time": 7.68,
+        "skidStarts": 0.0,
+        "maxFallAngle": 83.78,
+        "maxMountainAngle": 67.23
+      },
+      "approved": "user, run 3 (2026-12-06)"
+    }
+  }
+}
