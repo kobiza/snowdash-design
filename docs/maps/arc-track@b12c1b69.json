@@ -1,0 +1,9200 @@
+{
+ "format": "swish-run.map/v1",
+ "context": {
+  "summary": "Map export · Arc track · Base · Packed (map default) · My current tuning (equal to the defaults) · build phase-1k.4",
+  "build": "phase-1k.4",
+  "simCode": "c177e954",
+  "exportedAt": "2026-12-03T13:12:23Z",
+  "map": {
+   "id": "arc-track",
+   "name": "Arc track",
+   "hash": "b12c1b69",
+   "frozen": true
+  },
+  "segment": null,
+  "character": {
+   "id": "base",
+   "name": "Base",
+   "builtIn": true
+  },
+  "environment": {
+   "id": "packed",
+   "name": "Packed",
+   "source": "map default"
+  },
+  "tuning": {
+   "source": "My current tuning",
+   "differsFromDefaults": {}
+  },
+  "liveTuningDiffers": null,
+  "configHash": "c934ea5e",
+  "machine": {
+   "mathFingerprint": "6d935606"
+  }
+ },
+ "version": {
+  "build": "phase-1k.4",
+  "simCode": "c177e954",
+  "mapId": "arc-track",
+  "mapHash": "b12c1b69",
+  "tickHz": 120
+ },
+ "name": "Arc track",
+ "units": {
+  "length": "m",
+  "angles": "degrees",
+  "axes": "y is up, +z is downhill, x runs across the slope; +x is the skier's left when facing downhill",
+  "heading": "0 = straight downhill (+z), positive turns toward −x (skier's right); direction (dx, dz) has heading atan2(−dx, dz)",
+  "height": "terrain height y; lower is further down the mountain"
+ },
+ "start": {
+  "x": 7.81,
+  "z": 30,
+  "y": -5.91,
+  "heading": 50.38,
+  "speed": 17
+ },
+ "play": {
+  "xMin": -41,
+  "xMax": 41,
+  "zMin": -30,
+  "zMax": 1895
+ },
+ "sections": [
+  {
+   "name": "a17-r40",
+   "z0": 30,
+   "z1": 282.6487573998987,
+   "note": "17 m/s · arc R 40 m"
+  },
+  {
+   "name": "a17-r25",
+   "z0": 415,
+   "z1": 576.9486282606973,
+   "note": "17 m/s · arc R 25 m"
+  },
+  {
+   "name": "a17-r16",
+   "z0": 710,
+   "z1": 817.5285507771765,
+   "note": "17 m/s · arc R 16 m"
+  },
+  {
+   "name": "a20-r40",
+   "z0": 950,
+   "z1": 1202.0285694642353,
+   "note": "20 m/s · arc R 40 m"
+  },
+  {
+   "name": "a20-r25",
+   "z0": 1335,
+   "z1": 1497.227365723766,
+   "note": "20 m/s · arc R 25 m"
+  },
+  {
+   "name": "a20-r16",
+   "z0": 1630,
+   "z1": 1738.3466434794846,
+   "note": "20 m/s · arc R 16 m"
+  }
+ ],
+ "gates": {
+  "note": "Pass by crossing the line z = center z moving +z with x strictly between the poles (|x − center x| < width/2). rightPole is at −x, leftPole at +x (skier's view facing downhill). prevDx/prevDz/prevDist/prevHeading are the straight line from the previous gate centre (or the start) to this one; slope and fallDir are at the gate centre.",
+  "list": [
+   {
+    "index": 0,
+    "color": "red",
+    "section": "a17-r40",
+    "center": [
+     -3.1,
+     39.33,
+     -7.45
+    ],
+    "width": 3,
+    "rightPole": [
+     -4.6,
+     39.33,
+     -7.45
+    ],
+    "leftPole": [
+     -1.6,
+     39.33,
+     -7.45
+    ],
+    "pass": "+z",
+    "prevDx": -10.92,
+    "prevDz": 9.33,
+    "prevDist": 14.36,
+    "prevHeading": 49.49,
+    "slope": 9.37,
+    "fallDir": 0
+   },
+   {
+    "index": 1,
+    "color": "blue",
+    "section": "a17-r40",
+    "center": [
+     -8.31,
+     45.94,
+     -8.54
+    ],
+    "width": 3,
+    "rightPole": [
+     -9.81,
+     45.94,
+     -8.54
+    ],
+    "leftPole": [
+     -6.81,
+     45.94,
+     -8.54
+    ],
+    "pass": "+z",
+    "prevDx": -5.2,
+    "prevDz": 6.61,
+    "prevDist": 8.41,
+    "prevHeading": 38.2,
+    "slope": 9.37,
+    "fallDir": 0
+   },
+   {
+    "index": 2,
+    "color": "red",
+    "section": "a17-r40",
+    "center": [
+     -11.98,
+     53.49,
+     -9.79
+    ],
+    "width": 3,
+    "rightPole": [
+     -13.48,
+     53.49,
+     -9.79
+    ],
+    "leftPole": [
+     -10.48,
+     53.49,
+     -9.79
+    ],
+    "pass": "+z",
+    "prevDx": -3.67,
+    "prevDz": 7.55,
+    "prevDist": 8.39,
+    "prevHeading": 25.95,
+    "slope": 9.37,
+    "fallDir": 0
+   },
+   {
+    "index": 3,
+    "color": "blue",
+    "section": "a17-r40",
+    "center": [
+     -13.96,
+     61.63,
+     -11.13
+    ],
+    "width": 3,
+    "rightPole": [
+     -15.46,
+     61.63,
+     -11.13
+    ],
+    "leftPole": [
+     -12.46,
+     61.63,
+     -11.13
+    ],
+    "pass": "+z",
+    "prevDx": -1.98,
+    "prevDz": 8.14,
+    "prevDist": 8.38,
+    "prevHeading": 13.65,
+    "slope": 9.36,
+    "fallDir": 0
+   },
+   {
+    "index": 4,
+    "color": "red",
+    "section": "a17-r40",
+    "center": [
+     -14.15,
+     70,
+     -12.51
+    ],
+    "width": 3,
+    "rightPole": [
+     -15.65,
+     70,
+     -12.51
+    ],
+    "leftPole": [
+     -12.65,
+     70,
+     -12.51
+    ],
+    "pass": "+z",
+    "prevDx": -0.19,
+    "prevDz": 8.37,
+    "prevDist": 8.37,
+    "prevHeading": 1.32,
+    "slope": 9.36,
+    "fallDir": 0
+   },
+   {
+    "index": 5,
+    "color": "blue",
+    "section": "a17-r40",
+    "center": [
+     -12.55,
+     78.22,
+     -13.87
+    ],
+    "width": 3,
+    "rightPole": [
+     -14.05,
+     78.22,
+     -13.87
+    ],
+    "leftPole": [
+     -11.05,
+     78.22,
+     -13.87
+    ],
+    "pass": "+z",
+    "prevDx": 1.6,
+    "prevDz": 8.22,
+    "prevDist": 8.37,
+    "prevHeading": -11.02,
+    "slope": 9.37,
+    "fallDir": 0
+   },
+   {
+    "index": 6,
+    "color": "red",
+    "section": "a17-r40",
+    "center": [
+     -9.23,
+     85.92,
+     -15.14
+    ],
+    "width": 3,
+    "rightPole": [
+     -10.73,
+     85.92,
+     -15.14
+    ],
+    "leftPole": [
+     -7.73,
+     85.92,
+     -15.14
+    ],
+    "pass": "+z",
+    "prevDx": 3.32,
+    "prevDz": 7.7,
+    "prevDist": 8.39,
+    "prevHeading": -23.33,
+    "slope": 9.36,
+    "fallDir": 0
+   },
+   {
+    "index": 7,
+    "color": "blue",
+    "section": "a17-r40",
+    "center": [
+     -4.33,
+     92.76,
+     -16.26
+    ],
+    "width": 3,
+    "rightPole": [
+     -5.83,
+     92.76,
+     -16.26
+    ],
+    "leftPole": [
+     -2.83,
+     92.76,
+     -16.26
+    ],
+    "pass": "+z",
+    "prevDx": 4.89,
+    "prevDz": 6.84,
+    "prevDist": 8.41,
+    "prevHeading": -35.59,
+    "slope": 9.37,
+    "fallDir": 0
+   },
+   {
+    "index": 8,
+    "color": "red",
+    "section": "a17-r40",
+    "center": [
+     1.82,
+     98.54,
+     -17.22
+    ],
+    "width": 3,
+    "rightPole": [
+     0.32,
+     98.54,
+     -17.22
+    ],
+    "leftPole": [
+     3.32,
+     98.54,
+     -17.22
+    ],
+    "pass": "+z",
+    "prevDx": 6.15,
+    "prevDz": 5.78,
+    "prevDist": 8.44,
+    "prevHeading": -46.79,
+    "slope": 9.36,
+    "fallDir": 0
+   },
+   {
+    "index": 9,
+    "color": "blue",
+    "section": "a17-r40",
+    "center": [
+     7.32,
+     104.91,
+     -18.27
+    ],
+    "width": 3,
+    "rightPole": [
+     5.82,
+     104.91,
+     -18.27
+    ],
+    "leftPole": [
+     8.82,
+     104.91,
+     -18.27
+    ],
+    "pass": "+z",
+    "prevDx": 5.5,
+    "prevDz": 6.37,
+    "prevDist": 8.42,
+    "prevHeading": -40.8,
+    "slope": 9.37,
+    "fallDir": 0
+   },
+   {
+    "index": 10,
+    "color": "red",
+    "section": "a17-r40",
+    "center": [
+     11.33,
+     112.28,
+     -19.48
+    ],
+    "width": 3,
+    "rightPole": [
+     9.83,
+     112.28,
+     -19.48
+    ],
+    "leftPole": [
+     12.83,
+     112.28,
+     -19.48
+    ],
+    "pass": "+z",
+    "prevDx": 4.02,
+    "prevDz": 7.37,
+    "prevDist": 8.4,
+    "prevHeading": -28.57,
+    "slope": 9.37,
+    "fallDir": 0
+   },
+   {
+    "index": 11,
+    "color": "blue",
+    "section": "a17-r40",
+    "center": [
+     13.68,
+     120.33,
+     -20.81
+    ],
+    "width": 3,
+    "rightPole": [
+     12.18,
+     120.33,
+     -20.81
+    ],
+    "leftPole": [
+     15.18,
+     120.33,
+     -20.81
+    ],
+    "pass": "+z",
+    "prevDx": 2.35,
+    "prevDz": 8.04,
+    "prevDist": 8.38,
+    "prevHeading": -16.28,
+    "slope": 9.36,
+    "fallDir": 0
+   },
+   {
+    "index": 12,
+    "color": "red",
+    "section": "a17-r40",
+    "center": [
+     14.26,
+     128.68,
+     -22.19
+    ],
+    "width": 3,
+    "rightPole": [
+     12.76,
+     128.68,
+     -22.19
+    ],
+    "leftPole": [
+     15.76,
+     128.68,
+     -22.19
+    ],
+    "pass": "+z",
+    "prevDx": 0.58,
+    "prevDz": 8.35,
+    "prevDist": 8.37,
+    "prevHeading": -3.95,
+    "slope": 9.36,
+    "fallDir": 0
+   },
+   {
+    "index": 13,
+    "color": "blue",
+    "section": "a17-r40",
+    "center": [
+     13.04,
+     136.96,
+     -23.55
+    ],
+    "width": 3,
+    "rightPole": [
+     11.54,
+     136.96,
+     -23.55
+    ],
+    "leftPole": [
+     14.54,
+     136.96,
+     -23.55
+    ],
+    "pass": "+z",
+    "prevDx": -1.22,
+    "prevDz": 8.28,
+    "prevDist": 8.37,
+    "prevHeading": 8.39,
+    "slope": 9.37,
+    "fallDir": 0
+   },
+   {
+    "index": 14,
+    "color": "red",
+    "section": "a17-r40",
+    "center": [
+     10.07,
+     144.81,
+     -24.85
+    ],
+    "width": 3,
+    "rightPole": [
+     8.57,
+     144.81,
+     -24.85
+    ],
+    "leftPole": [
+     11.57,
+     144.81,
+     -24.85
+    ],
+    "pass": "+z",
+    "prevDx": -2.96,
+    "prevDz": 7.84,
+    "prevDist": 8.38,
+    "prevHeading": 20.71,
+    "slope": 9.37,
+    "fallDir": 0
+   },
+   {
+    "index": 15,
+    "color": "blue",
+    "section": "a17-r40",
+    "center": [
+     5.5,
+     151.86,
+     -26.01
+    ],
+    "width": 3,
+    "rightPole": [
+     4,
+     151.86,
+     -26.01
+    ],
+    "leftPole": [
+     7,
+     151.86,
+     -26.01
+    ],
+    "pass": "+z",
+    "prevDx": -4.57,
+    "prevDz": 7.05,
+    "prevDist": 8.4,
+    "prevHeading": 32.98,
+    "slope": 9.37,
+    "fallDir": 0
+   },
+   {
+    "index": 16,
+    "color": "red",
+    "section": "a17-r40",
+    "center": [
+     -0.47,
+     157.8,
+     -26.99
+    ],
+    "width": 3,
+    "rightPole": [
+     -1.97,
+     157.8,
+     -26.99
+    ],
+    "leftPole": [
+     1.03,
+     157.8,
+     -26.99
+    ],
+    "pass": "+z",
+    "prevDx": -5.97,
+    "prevDz": 5.95,
+    "prevDist": 8.43,
+    "prevHeading": 45.12,
+    "slope": 9.37,
+    "fallDir": 0
+   },
+   {
+    "index": 17,
+    "color": "blue",
+    "section": "a17-r40",
+    "center": [
+     -6.26,
+     163.92,
+     -28
+    ],
+    "width": 3,
+    "rightPole": [
+     -7.76,
+     163.92,
+     -28
+    ],
+    "leftPole": [
+     -4.76,
+     163.92,
+     -28
+    ],
+    "pass": "+z",
+    "prevDx": -5.79,
+    "prevDz": 6.12,
+    "prevDist": 8.42,
+    "prevHeading": 43.4,
+    "slope": 9.37,
+    "fallDir": 0
+   },
+   {
+    "index": 18,
+    "color": "red",
+    "section": "a17-r40",
+    "center": [
+     -10.61,
+     171.11,
+     -29.19
+    ],
+    "width": 3,
+    "rightPole": [
+     -12.11,
+     171.11,
+     -29.19
+    ],
+    "leftPole": [
+     -9.11,
+     171.11,
+     -29.19
+    ],
+    "pass": "+z",
+    "prevDx": -4.35,
+    "prevDz": 7.19,
+    "prevDist": 8.4,
+    "prevHeading": 31.18,
+    "slope": 9.37,
+    "fallDir": 0
+   },
+   {
+    "index": 19,
+    "color": "blue",
+    "section": "a17-r40",
+    "center": [
+     -13.33,
+     179.04,
+     -30.49
+    ],
+    "width": 3,
+    "rightPole": [
+     -14.83,
+     179.04,
+     -30.49
+    ],
+    "leftPole": [
+     -11.83,
+     179.04,
+     -30.49
+    ],
+    "pass": "+z",
+    "prevDx": -2.72,
+    "prevDz": 7.93,
+    "prevDist": 8.38,
+    "prevHeading": 18.9,
+    "slope": 9.37,
+    "fallDir": 0
+   },
+   {
+    "index": 20,
+    "color": "red",
+    "section": "a17-r40",
+    "center": [
+     -14.29,
+     187.36,
+     -31.87
+    ],
+    "width": 3,
+    "rightPole": [
+     -15.79,
+     187.36,
+     -31.87
+    ],
+    "leftPole": [
+     -12.79,
+     187.36,
+     -31.87
+    ],
+    "pass": "+z",
+    "prevDx": -0.96,
+    "prevDz": 8.32,
+    "prevDist": 8.37,
+    "prevHeading": 6.58,
+    "slope": 9.37,
+    "fallDir": 0
+   },
+   {
+    "index": 21,
+    "color": "blue",
+    "section": "a17-r40",
+    "center": [
+     -13.45,
+     195.69,
+     -33.24
+    ],
+    "width": 3,
+    "rightPole": [
+     -14.95,
+     195.69,
+     -33.24
+    ],
+    "leftPole": [
+     -11.95,
+     195.69,
+     -33.24
+    ],
+    "pass": "+z",
+    "prevDx": 0.84,
+    "prevDz": 8.33,
+    "prevDist": 8.37,
+    "prevHeading": -5.76,
+    "slope": 9.36,
+    "fallDir": 0
+   },
+   {
+    "index": 22,
+    "color": "red",
+    "section": "a17-r40",
+    "center": [
+     -10.85,
+     203.65,
+     -34.55
+    ],
+    "width": 3,
+    "rightPole": [
+     -12.35,
+     203.65,
+     -34.55
+    ],
+    "leftPole": [
+     -9.35,
+     203.65,
+     -34.55
+    ],
+    "pass": "+z",
+    "prevDx": 2.6,
+    "prevDz": 7.97,
+    "prevDist": 8.38,
+    "prevHeading": -18.08,
+    "slope": 9.37,
+    "fallDir": 0
+   },
+   {
+    "index": 23,
+    "color": "blue",
+    "section": "a17-r40",
+    "center": [
+     -6.6,
+     210.9,
+     -35.75
+    ],
+    "width": 3,
+    "rightPole": [
+     -8.1,
+     210.9,
+     -35.75
+    ],
+    "leftPole": [
+     -5.1,
+     210.9,
+     -35.75
+    ],
+    "pass": "+z",
+    "prevDx": 4.25,
+    "prevDz": 7.25,
+    "prevDist": 8.4,
+    "prevHeading": -30.37,
+    "slope": 9.37,
+    "fallDir": 0
+   },
+   {
+    "index": 24,
+    "color": "red",
+    "section": "a17-r40",
+    "center": [
+     -0.9,
+     217.1,
+     -36.77
+    ],
+    "width": 3,
+    "rightPole": [
+     -2.4,
+     217.1,
+     -36.77
+    ],
+    "leftPole": [
+     0.6,
+     217.1,
+     -36.77
+    ],
+    "pass": "+z",
+    "prevDx": 5.7,
+    "prevDz": 6.2,
+    "prevDist": 8.42,
+    "prevHeading": -42.59,
+    "slope": 9.37,
+    "fallDir": 0
+   },
+   {
+    "index": 25,
+    "color": "blue",
+    "section": "a17-r40",
+    "center": [
+     5.14,
+     222.98,
+     -37.74
+    ],
+    "width": 3,
+    "rightPole": [
+     3.64,
+     222.98,
+     -37.74
+    ],
+    "leftPole": [
+     6.64,
+     222.98,
+     -37.74
+    ],
+    "pass": "+z",
+    "prevDx": 6.04,
+    "prevDz": 5.88,
+    "prevDist": 8.43,
+    "prevHeading": -45.76,
+    "slope": 9.36,
+    "fallDir": 0
+   },
+   {
+    "index": 26,
+    "color": "red",
+    "section": "a17-r40",
+    "center": [
+     9.82,
+     229.97,
+     -38.89
+    ],
+    "width": 3,
+    "rightPole": [
+     8.32,
+     229.97,
+     -38.89
+    ],
+    "leftPole": [
+     11.32,
+     229.97,
+     -38.89
+    ],
+    "pass": "+z",
+    "prevDx": 4.68,
+    "prevDz": 6.99,
+    "prevDist": 8.41,
+    "prevHeading": -33.8,
+    "slope": 9.37,
+    "fallDir": 0
+   },
+   {
+    "index": 27,
+    "color": "blue",
+    "section": "a17-r40",
+    "center": [
+     12.89,
+     237.77,
+     -40.18
+    ],
+    "width": 3,
+    "rightPole": [
+     11.39,
+     237.77,
+     -40.18
+    ],
+    "leftPole": [
+     14.39,
+     237.77,
+     -40.18
+    ],
+    "pass": "+z",
+    "prevDx": 3.08,
+    "prevDz": 7.8,
+    "prevDist": 8.39,
+    "prevHeading": -21.53,
+    "slope": 9.36,
+    "fallDir": 0
+   },
+   {
+    "index": 28,
+    "color": "red",
+    "section": "a17-r40",
+    "center": [
+     14.23,
+     246.04,
+     -41.54
+    ],
+    "width": 3,
+    "rightPole": [
+     12.73,
+     246.04,
+     -41.54
+    ],
+    "leftPole": [
+     15.73,
+     246.04,
+     -41.54
+    ],
+    "pass": "+z",
+    "prevDx": 1.34,
+    "prevDz": 8.27,
+    "prevDist": 8.37,
+    "prevHeading": -9.21,
+    "slope": 9.36,
+    "fallDir": 0
+   },
+   {
+    "index": 29,
+    "color": "blue",
+    "section": "a17-r40",
+    "center": [
+     13.78,
+     254.39,
+     -42.92
+    ],
+    "width": 3,
+    "rightPole": [
+     12.28,
+     254.39,
+     -42.92
+    ],
+    "leftPole": [
+     15.28,
+     254.39,
+     -42.92
+    ],
+    "pass": "+z",
+    "prevDx": -0.46,
+    "prevDz": 8.36,
+    "prevDist": 8.37,
+    "prevHeading": 3.13,
+    "slope": 9.36,
+    "fallDir": 0
+   },
+   {
+    "index": 30,
+    "color": "red",
+    "section": "a17-r40",
+    "center": [
+     11.54,
+     262.47,
+     -44.25
+    ],
+    "width": 3,
+    "rightPole": [
+     10.04,
+     262.47,
+     -44.25
+    ],
+    "leftPole": [
+     13.04,
+     262.47,
+     -44.25
+    ],
+    "pass": "+z",
+    "prevDx": -2.23,
+    "prevDz": 8.08,
+    "prevDist": 8.38,
+    "prevHeading": 15.46,
+    "slope": 9.37,
+    "fallDir": 0
+   },
+   {
+    "index": 31,
+    "color": "blue",
+    "section": "a17-r40",
+    "center": [
+     7.63,
+     269.9,
+     -45.48
+    ],
+    "width": 3,
+    "rightPole": [
+     6.13,
+     269.9,
+     -45.48
+    ],
+    "leftPole": [
+     9.13,
+     269.9,
+     -45.48
+    ],
+    "pass": "+z",
+    "prevDx": -3.91,
+    "prevDz": 7.43,
+    "prevDist": 8.4,
+    "prevHeading": 27.75,
+    "slope": 9.37,
+    "fallDir": 0
+   },
+   {
+    "index": 32,
+    "color": "red",
+    "section": "a17-r40",
+    "center": [
+     2.23,
+     276.35,
+     -46.54
+    ],
+    "width": 3,
+    "rightPole": [
+     0.73,
+     276.35,
+     -46.54
+    ],
+    "leftPole": [
+     3.73,
+     276.35,
+     -46.54
+    ],
+    "pass": "+z",
+    "prevDx": -5.41,
+    "prevDz": 6.45,
+    "prevDist": 8.42,
+    "prevHeading": 39.99,
+    "slope": 9.37,
+    "fallDir": 0
+   },
+   {
+    "index": 33,
+    "color": "blue",
+    "section": "a17-r25",
+    "center": [
+     -3.01,
+     424.42,
+     -33.13
+    ],
+    "width": 3,
+    "rightPole": [
+     -4.51,
+     424.42,
+     -33.13
+    ],
+    "leftPole": [
+     -1.51,
+     424.42,
+     -33.13
+    ],
+    "pass": "+z",
+    "prevDx": -5.23,
+    "prevDz": 148.08,
+    "prevDist": 148.17,
+    "prevHeading": 2.02,
+    "slope": 9.37,
+    "fallDir": 0
+   },
+   {
+    "index": 34,
+    "color": "red",
+    "section": "a17-r25",
+    "center": [
+     -7.3,
+     431.61,
+     -34.32
+    ],
+    "width": 3,
+    "rightPole": [
+     -8.8,
+     431.61,
+     -34.32
+    ],
+    "leftPole": [
+     -5.8,
+     431.61,
+     -34.32
+    ],
+    "pass": "+z",
+    "prevDx": -4.3,
+    "prevDz": 7.19,
+    "prevDist": 8.38,
+    "prevHeading": 30.86,
+    "slope": 9.36,
+    "fallDir": 0
+   },
+   {
+    "index": 35,
+    "color": "blue",
+    "section": "a17-r25",
+    "center": [
+     -8.92,
+     439.81,
+     -35.67
+    ],
+    "width": 3,
+    "rightPole": [
+     -10.42,
+     439.81,
+     -35.67
+    ],
+    "leftPole": [
+     -7.42,
+     439.81,
+     -35.67
+    ],
+    "pass": "+z",
+    "prevDx": -1.62,
+    "prevDz": 8.19,
+    "prevDist": 8.35,
+    "prevHeading": 11.18,
+    "slope": 9.36,
+    "fallDir": 0
+   },
+   {
+    "index": 36,
+    "color": "red",
+    "section": "a17-r25",
+    "center": [
+     -7.68,
+     448.06,
+     -37.03
+    ],
+    "width": 3,
+    "rightPole": [
+     -9.18,
+     448.06,
+     -37.03
+    ],
+    "leftPole": [
+     -6.18,
+     448.06,
+     -37.03
+    ],
+    "pass": "+z",
+    "prevDx": 1.24,
+    "prevDz": 8.26,
+    "prevDist": 8.35,
+    "prevHeading": -8.55,
+    "slope": 9.36,
+    "fallDir": 0
+   },
+   {
+    "index": 37,
+    "color": "blue",
+    "section": "a17-r25",
+    "center": [
+     -3.72,
+     455.44,
+     -38.25
+    ],
+    "width": 3,
+    "rightPole": [
+     -5.22,
+     455.44,
+     -38.25
+    ],
+    "leftPole": [
+     -2.22,
+     455.44,
+     -38.25
+    ],
+    "pass": "+z",
+    "prevDx": 3.96,
+    "prevDz": 7.37,
+    "prevDist": 8.37,
+    "prevHeading": -28.24,
+    "slope": 9.37,
+    "fallDir": 0
+   },
+   {
+    "index": 38,
+    "color": "red",
+    "section": "a17-r25",
+    "center": [
+     2.26,
+     461.38,
+     -39.23
+    ],
+    "width": 3,
+    "rightPole": [
+     0.76,
+     461.38,
+     -39.23
+    ],
+    "leftPole": [
+     3.76,
+     461.38,
+     -39.23
+    ],
+    "pass": "+z",
+    "prevDx": 5.98,
+    "prevDz": 5.94,
+    "prevDist": 8.43,
+    "prevHeading": -45.17,
+    "slope": 9.37,
+    "fallDir": 0
+   },
+   {
+    "index": 39,
+    "color": "blue",
+    "section": "a17-r25",
+    "center": [
+     6.88,
+     468.37,
+     -40.38
+    ],
+    "width": 3,
+    "rightPole": [
+     5.38,
+     468.37,
+     -40.38
+    ],
+    "leftPole": [
+     8.38,
+     468.37,
+     -40.38
+    ],
+    "pass": "+z",
+    "prevDx": 4.62,
+    "prevDz": 6.99,
+    "prevDist": 8.38,
+    "prevHeading": -33.47,
+    "slope": 9.36,
+    "fallDir": 0
+   },
+   {
+    "index": 40,
+    "color": "red",
+    "section": "a17-r25",
+    "center": [
+     8.87,
+     476.48,
+     -41.72
+    ],
+    "width": 3,
+    "rightPole": [
+     7.37,
+     476.48,
+     -41.72
+    ],
+    "leftPole": [
+     10.37,
+     476.48,
+     -41.72
+    ],
+    "pass": "+z",
+    "prevDx": 1.99,
+    "prevDz": 8.11,
+    "prevDist": 8.35,
+    "prevHeading": -13.81,
+    "slope": 9.36,
+    "fallDir": 0
+   },
+   {
+    "index": 41,
+    "color": "blue",
+    "section": "a17-r25",
+    "center": [
+     8.01,
+     484.78,
+     -43.09
+    ],
+    "width": 3,
+    "rightPole": [
+     6.51,
+     484.78,
+     -43.09
+    ],
+    "leftPole": [
+     9.51,
+     484.78,
+     -43.09
+    ],
+    "pass": "+z",
+    "prevDx": -0.86,
+    "prevDz": 8.3,
+    "prevDist": 8.35,
+    "prevHeading": 5.92,
+    "slope": 9.37,
+    "fallDir": 0
+   },
+   {
+    "index": 42,
+    "color": "red",
+    "section": "a17-r25",
+    "center": [
+     4.39,
+     492.33,
+     -44.33
+    ],
+    "width": 3,
+    "rightPole": [
+     2.89,
+     492.33,
+     -44.33
+    ],
+    "leftPole": [
+     5.89,
+     492.33,
+     -44.33
+    ],
+    "pass": "+z",
+    "prevDx": -3.62,
+    "prevDz": 7.54,
+    "prevDist": 8.37,
+    "prevHeading": 25.62,
+    "slope": 9.36,
+    "fallDir": 0
+   },
+   {
+    "index": 43,
+    "color": "blue",
+    "section": "a17-r25",
+    "center": [
+     -1.47,
+     498.37,
+     -45.33
+    ],
+    "width": 3,
+    "rightPole": [
+     -2.97,
+     498.37,
+     -45.33
+    ],
+    "leftPole": [
+     0.03,
+     498.37,
+     -45.33
+    ],
+    "pass": "+z",
+    "prevDx": -5.86,
+    "prevDz": 6.04,
+    "prevDist": 8.42,
+    "prevHeading": 44.13,
+    "slope": 9.37,
+    "fallDir": 0
+   },
+   {
+    "index": 44,
+    "color": "red",
+    "section": "a17-r25",
+    "center": [
+     -6.41,
+     505.15,
+     -46.45
+    ],
+    "width": 3,
+    "rightPole": [
+     -7.91,
+     505.15,
+     -46.45
+    ],
+    "leftPole": [
+     -4.91,
+     505.15,
+     -46.45
+    ],
+    "pass": "+z",
+    "prevDx": -4.94,
+    "prevDz": 6.78,
+    "prevDist": 8.38,
+    "prevHeading": 36.08,
+    "slope": 9.36,
+    "fallDir": 0
+   },
+   {
+    "index": 45,
+    "color": "blue",
+    "section": "a17-r25",
+    "center": [
+     -8.77,
+     513.16,
+     -47.77
+    ],
+    "width": 3,
+    "rightPole": [
+     -10.27,
+     513.16,
+     -47.77
+    ],
+    "leftPole": [
+     -7.27,
+     513.16,
+     -47.77
+    ],
+    "pass": "+z",
+    "prevDx": -2.36,
+    "prevDz": 8.01,
+    "prevDist": 8.36,
+    "prevHeading": 16.44,
+    "slope": 9.37,
+    "fallDir": 0
+   },
+   {
+    "index": 46,
+    "color": "red",
+    "section": "a17-r25",
+    "center": [
+     -8.29,
+     521.49,
+     -49.14
+    ],
+    "width": 3,
+    "rightPole": [
+     -9.79,
+     521.49,
+     -49.14
+    ],
+    "leftPole": [
+     -6.79,
+     521.49,
+     -49.14
+    ],
+    "pass": "+z",
+    "prevDx": 0.48,
+    "prevDz": 8.33,
+    "prevDist": 8.35,
+    "prevHeading": -3.29,
+    "slope": 9.36,
+    "fallDir": 0
+   },
+   {
+    "index": 47,
+    "color": "blue",
+    "section": "a17-r25",
+    "center": [
+     -5.02,
+     529.19,
+     -50.41
+    ],
+    "width": 3,
+    "rightPole": [
+     -6.52,
+     529.19,
+     -50.41
+    ],
+    "leftPole": [
+     -3.52,
+     529.19,
+     -50.41
+    ],
+    "pass": "+z",
+    "prevDx": 3.27,
+    "prevDz": 7.7,
+    "prevDist": 8.36,
+    "prevHeading": -23,
+    "slope": 9.37,
+    "fallDir": 0
+   },
+   {
+    "index": 48,
+    "color": "red",
+    "section": "a17-r25",
+    "center": [
+     0.64,
+     535.39,
+     -51.43
+    ],
+    "width": 3,
+    "rightPole": [
+     -0.86,
+     535.39,
+     -51.43
+    ],
+    "leftPole": [
+     2.14,
+     535.39,
+     -51.43
+    ],
+    "pass": "+z",
+    "prevDx": 5.66,
+    "prevDz": 6.2,
+    "prevDist": 8.4,
+    "prevHeading": -42.4,
+    "slope": 9.37,
+    "fallDir": 0
+   },
+   {
+    "index": 49,
+    "color": "blue",
+    "section": "a17-r25",
+    "center": [
+     5.89,
+     541.94,
+     -52.51
+    ],
+    "width": 3,
+    "rightPole": [
+     4.39,
+     541.94,
+     -52.51
+    ],
+    "leftPole": [
+     7.39,
+     541.94,
+     -52.51
+    ],
+    "pass": "+z",
+    "prevDx": 5.24,
+    "prevDz": 6.55,
+    "prevDist": 8.39,
+    "prevHeading": -38.69,
+    "slope": 9.36,
+    "fallDir": 0
+   },
+   {
+    "index": 50,
+    "color": "red",
+    "section": "a17-r25",
+    "center": [
+     8.62,
+     549.84,
+     -53.82
+    ],
+    "width": 3,
+    "rightPole": [
+     7.12,
+     549.84,
+     -53.82
+    ],
+    "leftPole": [
+     10.12,
+     549.84,
+     -53.82
+    ],
+    "pass": "+z",
+    "prevDx": 2.73,
+    "prevDz": 7.9,
+    "prevDist": 8.36,
+    "prevHeading": -19.07,
+    "slope": 9.37,
+    "fallDir": 0
+   },
+   {
+    "index": 51,
+    "color": "blue",
+    "section": "a17-r25",
+    "center": [
+     8.52,
+     558.19,
+     -55.19
+    ],
+    "width": 3,
+    "rightPole": [
+     7.02,
+     558.19,
+     -55.19
+    ],
+    "leftPole": [
+     10.02,
+     558.19,
+     -55.19
+    ],
+    "pass": "+z",
+    "prevDx": -0.1,
+    "prevDz": 8.35,
+    "prevDist": 8.35,
+    "prevHeading": 0.66,
+    "slope": 9.37,
+    "fallDir": 0
+   },
+   {
+    "index": 52,
+    "color": "red",
+    "section": "a17-r25",
+    "center": [
+     5.61,
+     566.03,
+     -56.49
+    ],
+    "width": 3,
+    "rightPole": [
+     4.11,
+     566.03,
+     -56.49
+    ],
+    "leftPole": [
+     7.11,
+     566.03,
+     -56.49
+    ],
+    "pass": "+z",
+    "prevDx": -2.91,
+    "prevDz": 7.84,
+    "prevDist": 8.36,
+    "prevHeading": 20.38,
+    "slope": 9.36,
+    "fallDir": 0
+   },
+   {
+    "index": 53,
+    "color": "blue",
+    "section": "a17-r25",
+    "center": [
+     0.22,
+     572.46,
+     -57.55
+    ],
+    "width": 3,
+    "rightPole": [
+     -1.28,
+     572.46,
+     -57.55
+    ],
+    "leftPole": [
+     1.72,
+     572.46,
+     -57.55
+    ],
+    "pass": "+z",
+    "prevDx": -5.39,
+    "prevDz": 6.43,
+    "prevDist": 8.39,
+    "prevHeading": 39.99,
+    "slope": 9.37,
+    "fallDir": 0
+   },
+   {
+    "index": 54,
+    "color": "red",
+    "section": "a17-r16",
+    "center": [
+     -2.86,
+     719.56,
+     -43.76
+    ],
+    "width": 3,
+    "rightPole": [
+     -4.36,
+     719.56,
+     -43.76
+    ],
+    "leftPole": [
+     -1.36,
+     719.56,
+     -43.76
+    ],
+    "pass": "+z",
+    "prevDx": -3.07,
+    "prevDz": 147.1,
+    "prevDist": 147.13,
+    "prevHeading": 1.2,
+    "slope": 9.37,
+    "fallDir": 0
+   },
+   {
+    "index": 55,
+    "color": "blue",
+    "section": "a17-r16",
+    "center": [
+     -5.67,
+     727.37,
+     -45.05
+    ],
+    "width": 3,
+    "rightPole": [
+     -7.17,
+     727.37,
+     -45.05
+    ],
+    "leftPole": [
+     -4.17,
+     727.37,
+     -45.05
+    ],
+    "pass": "+z",
+    "prevDx": -2.81,
+    "prevDz": 7.81,
+    "prevDist": 8.3,
+    "prevHeading": 19.81,
+    "slope": 9.37,
+    "fallDir": 0
+   },
+   {
+    "index": 56,
+    "color": "red",
+    "section": "a17-r16",
+    "center": [
+     -4.08,
+     735.51,
+     -46.39
+    ],
+    "width": 3,
+    "rightPole": [
+     -5.58,
+     735.51,
+     -46.39
+    ],
+    "leftPole": [
+     -2.58,
+     735.51,
+     -46.39
+    ],
+    "pass": "+z",
+    "prevDx": 1.59,
+    "prevDz": 8.14,
+    "prevDist": 8.29,
+    "prevHeading": -11.02,
+    "slope": 9.37,
+    "fallDir": 0
+   },
+   {
+    "index": 57,
+    "color": "blue",
+    "section": "a17-r16",
+    "center": [
+     1.33,
+     741.89,
+     -47.45
+    ],
+    "width": 3,
+    "rightPole": [
+     -0.17,
+     741.89,
+     -47.45
+    ],
+    "leftPole": [
+     2.83,
+     741.89,
+     -47.45
+    ],
+    "pass": "+z",
+    "prevDx": 5.41,
+    "prevDz": 6.38,
+    "prevDist": 8.37,
+    "prevHeading": -40.3,
+    "slope": 9.37,
+    "fallDir": 0
+   },
+   {
+    "index": 58,
+    "color": "red",
+    "section": "a17-r16",
+    "center": [
+     5.3,
+     749.19,
+     -48.65
+    ],
+    "width": 3,
+    "rightPole": [
+     3.8,
+     749.19,
+     -48.65
+    ],
+    "leftPole": [
+     6.8,
+     749.19,
+     -48.65
+    ],
+    "pass": "+z",
+    "prevDx": 3.98,
+    "prevDz": 7.3,
+    "prevDist": 8.31,
+    "prevHeading": -28.57,
+    "slope": 9.36,
+    "fallDir": 0
+   },
+   {
+    "index": 59,
+    "color": "blue",
+    "section": "a17-r16",
+    "center": [
+     4.98,
+     757.47,
+     -50.02
+    ],
+    "width": 3,
+    "rightPole": [
+     3.48,
+     757.47,
+     -50.02
+    ],
+    "leftPole": [
+     6.48,
+     757.47,
+     -50.02
+    ],
+    "pass": "+z",
+    "prevDx": -0.32,
+    "prevDz": 8.28,
+    "prevDist": 8.29,
+    "prevHeading": 2.22,
+    "slope": 9.37,
+    "fallDir": 0
+   },
+   {
+    "index": 60,
+    "color": "red",
+    "section": "a17-r16",
+    "center": [
+     0.45,
+     764.45,
+     -51.17
+    ],
+    "width": 3,
+    "rightPole": [
+     -1.05,
+     764.45,
+     -51.17
+    ],
+    "leftPole": [
+     1.95,
+     764.45,
+     -51.17
+    ],
+    "pass": "+z",
+    "prevDx": -4.53,
+    "prevDz": 6.98,
+    "prevDist": 8.32,
+    "prevHeading": 32.98,
+    "slope": 9.37,
+    "fallDir": 0
+   },
+   {
+    "index": 61,
+    "color": "blue",
+    "section": "a17-r16",
+    "center": [
+     -4.58,
+     771.1,
+     -52.26
+    ],
+    "width": 3,
+    "rightPole": [
+     -6.08,
+     771.1,
+     -52.26
+    ],
+    "leftPole": [
+     -3.08,
+     771.1,
+     -52.26
+    ],
+    "pass": "+z",
+    "prevDx": -5.03,
+    "prevDz": 6.64,
+    "prevDist": 8.33,
+    "prevHeading": 37.15,
+    "slope": 9.37,
+    "fallDir": 0
+   },
+   {
+    "index": 62,
+    "color": "red",
+    "section": "a17-r16",
+    "center": [
+     -5.53,
+     779.33,
+     -53.62
+    ],
+    "width": 3,
+    "rightPole": [
+     -7.03,
+     779.33,
+     -53.62
+    ],
+    "leftPole": [
+     -4.03,
+     779.33,
+     -53.62
+    ],
+    "pass": "+z",
+    "prevDx": -0.95,
+    "prevDz": 8.24,
+    "prevDist": 8.29,
+    "prevHeading": 6.58,
+    "slope": 9.36,
+    "fallDir": 0
+   },
+   {
+    "index": 63,
+    "color": "blue",
+    "section": "a17-r16",
+    "center": [
+     -2.12,
+     786.91,
+     -54.87
+    ],
+    "width": 3,
+    "rightPole": [
+     -3.62,
+     786.91,
+     -54.87
+    ],
+    "leftPole": [
+     -0.62,
+     786.91,
+     -54.87
+    ],
+    "pass": "+z",
+    "prevDx": 3.41,
+    "prevDz": 7.58,
+    "prevDist": 8.31,
+    "prevHeading": -24.23,
+    "slope": 9.37,
+    "fallDir": 0
+   },
+   {
+    "index": 64,
+    "color": "red",
+    "section": "a17-r16",
+    "center": [
+     3.52,
+     793.13,
+     -55.9
+    ],
+    "width": 3,
+    "rightPole": [
+     2.02,
+     793.13,
+     -55.9
+    ],
+    "leftPole": [
+     5.02,
+     793.13,
+     -55.9
+    ],
+    "pass": "+z",
+    "prevDx": 5.64,
+    "prevDz": 6.23,
+    "prevDist": 8.4,
+    "prevHeading": -42.14,
+    "slope": 9.37,
+    "fallDir": 0
+   },
+   {
+    "index": 65,
+    "color": "blue",
+    "section": "a17-r16",
+    "center": [
+     5.72,
+     801.13,
+     -57.22
+    ],
+    "width": 3,
+    "rightPole": [
+     4.22,
+     801.13,
+     -57.22
+    ],
+    "leftPole": [
+     7.22,
+     801.13,
+     -57.22
+    ],
+    "pass": "+z",
+    "prevDx": 2.2,
+    "prevDz": 8,
+    "prevDist": 8.3,
+    "prevHeading": -15.37,
+    "slope": 9.37,
+    "fallDir": 0
+   },
+   {
+    "index": 66,
+    "color": "red",
+    "section": "a17-r16",
+    "center": [
+     3.5,
+     809.13,
+     -58.54
+    ],
+    "width": 3,
+    "rightPole": [
+     2,
+     809.13,
+     -58.54
+    ],
+    "leftPole": [
+     5,
+     809.13,
+     -58.54
+    ],
+    "pass": "+z",
+    "prevDx": -2.21,
+    "prevDz": 8,
+    "prevDist": 8.3,
+    "prevHeading": 15.46,
+    "slope": 9.36,
+    "fallDir": 0
+   },
+   {
+    "index": 67,
+    "color": "blue",
+    "section": "a20-r40",
+    "center": [
+     -3.62,
+     960.9,
+     -47.36
+    ],
+    "width": 3,
+    "rightPole": [
+     -5.12,
+     960.9,
+     -47.36
+    ],
+    "leftPole": [
+     -2.12,
+     960.9,
+     -47.36
+    ],
+    "pass": "+z",
+    "prevDx": -7.12,
+    "prevDz": 151.77,
+    "prevDist": 151.94,
+    "prevHeading": 2.69,
+    "slope": 12.34,
+    "fallDir": 0
+   },
+   {
+    "index": 68,
+    "color": "red",
+    "section": "a20-r40",
+    "center": [
+     -9.44,
+     968.82,
+     -49.09
+    ],
+    "width": 3,
+    "rightPole": [
+     -10.94,
+     968.82,
+     -49.09
+    ],
+    "leftPole": [
+     -7.94,
+     968.82,
+     -49.09
+    ],
+    "pass": "+z",
+    "prevDx": -5.82,
+    "prevDz": 7.91,
+    "prevDist": 9.82,
+    "prevHeading": 36.31,
+    "slope": 12.34,
+    "fallDir": 0
+   },
+   {
+    "index": 69,
+    "color": "blue",
+    "section": "a20-r40",
+    "center": [
+     -13.07,
+     977.89,
+     -51.07
+    ],
+    "width": 3,
+    "rightPole": [
+     -14.57,
+     977.89,
+     -51.07
+    ],
+    "leftPole": [
+     -11.57,
+     977.89,
+     -51.07
+    ],
+    "pass": "+z",
+    "prevDx": -3.63,
+    "prevDz": 9.07,
+    "prevDist": 9.77,
+    "prevHeading": 21.81,
+    "slope": 12.34,
+    "fallDir": 0
+   },
+   {
+    "index": 70,
+    "color": "red",
+    "section": "a20-r40",
+    "center": [
+     -14.29,
+     987.56,
+     -53.19
+    ],
+    "width": 3,
+    "rightPole": [
+     -15.79,
+     987.56,
+     -53.19
+    ],
+    "leftPole": [
+     -12.79,
+     987.56,
+     -53.19
+    ],
+    "pass": "+z",
+    "prevDx": -1.22,
+    "prevDz": 9.67,
+    "prevDist": 9.75,
+    "prevHeading": 7.19,
+    "slope": 12.34,
+    "fallDir": 0
+   },
+   {
+    "index": 71,
+    "color": "blue",
+    "section": "a20-r40",
+    "center": [
+     -13.02,
+     997.22,
+     -55.3
+    ],
+    "width": 3,
+    "rightPole": [
+     -14.52,
+     997.22,
+     -55.3
+    ],
+    "leftPole": [
+     -11.52,
+     997.22,
+     -55.3
+    ],
+    "pass": "+z",
+    "prevDx": 1.27,
+    "prevDz": 9.66,
+    "prevDist": 9.75,
+    "prevHeading": -7.47,
+    "slope": 12.34,
+    "fallDir": 0
+   },
+   {
+    "index": 72,
+    "color": "red",
+    "section": "a20-r40",
+    "center": [
+     -9.35,
+     1006.28,
+     -57.29
+    ],
+    "width": 3,
+    "rightPole": [
+     -10.85,
+     1006.28,
+     -57.29
+    ],
+    "leftPole": [
+     -7.85,
+     1006.28,
+     -57.29
+    ],
+    "pass": "+z",
+    "prevDx": 3.67,
+    "prevDz": 9.06,
+    "prevDist": 9.78,
+    "prevHeading": -22.08,
+    "slope": 12.34,
+    "fallDir": 0
+   },
+   {
+    "index": 73,
+    "color": "blue",
+    "section": "a20-r40",
+    "center": [
+     -3.49,
+     1014.17,
+     -59.01
+    ],
+    "width": 3,
+    "rightPole": [
+     -4.99,
+     1014.17,
+     -59.01
+    ],
+    "leftPole": [
+     -1.99,
+     1014.17,
+     -59.01
+    ],
+    "pass": "+z",
+    "prevDx": 5.85,
+    "prevDz": 7.89,
+    "prevDist": 9.82,
+    "prevHeading": -36.58,
+    "slope": 12.34,
+    "fallDir": 0
+   },
+   {
+    "index": 74,
+    "color": "red",
+    "section": "a20-r40",
+    "center": [
+     3.75,
+     1020.9,
+     -60.48
+    ],
+    "width": 3,
+    "rightPole": [
+     2.25,
+     1020.9,
+     -60.48
+    ],
+    "leftPole": [
+     5.25,
+     1020.9,
+     -60.48
+    ],
+    "pass": "+z",
+    "prevDx": 7.24,
+    "prevDz": 6.73,
+    "prevDist": 9.88,
+    "prevHeading": -47.08,
+    "slope": 12.34,
+    "fallDir": 0
+   },
+   {
+    "index": 75,
+    "color": "blue",
+    "section": "a20-r40",
+    "center": [
+     9.53,
+     1028.84,
+     -62.22
+    ],
+    "width": 3,
+    "rightPole": [
+     8.03,
+     1028.84,
+     -62.22
+    ],
+    "leftPole": [
+     11.03,
+     1028.84,
+     -62.22
+    ],
+    "pass": "+z",
+    "prevDx": 5.78,
+    "prevDz": 7.94,
+    "prevDist": 9.82,
+    "prevHeading": -36.04,
+    "slope": 12.34,
+    "fallDir": 0
+   },
+   {
+    "index": 76,
+    "color": "red",
+    "section": "a20-r40",
+    "center": [
+     13.11,
+     1037.93,
+     -64.21
+    ],
+    "width": 3,
+    "rightPole": [
+     11.61,
+     1037.93,
+     -64.21
+    ],
+    "leftPole": [
+     14.61,
+     1037.93,
+     -64.21
+    ],
+    "pass": "+z",
+    "prevDx": 3.59,
+    "prevDz": 9.09,
+    "prevDist": 9.77,
+    "prevHeading": -21.54,
+    "slope": 12.34,
+    "fallDir": 0
+   },
+   {
+    "index": 77,
+    "color": "blue",
+    "section": "a20-r40",
+    "center": [
+     14.29,
+     1047.61,
+     -66.33
+    ],
+    "width": 3,
+    "rightPole": [
+     12.79,
+     1047.61,
+     -66.33
+    ],
+    "leftPole": [
+     15.79,
+     1047.61,
+     -66.33
+    ],
+    "pass": "+z",
+    "prevDx": 1.17,
+    "prevDz": 9.68,
+    "prevDist": 9.75,
+    "prevHeading": -6.92,
+    "slope": 12.34,
+    "fallDir": 0
+   },
+   {
+    "index": 78,
+    "color": "red",
+    "section": "a20-r40",
+    "center": [
+     12.97,
+     1057.27,
+     -68.44
+    ],
+    "width": 3,
+    "rightPole": [
+     11.47,
+     1057.27,
+     -68.44
+    ],
+    "leftPole": [
+     14.47,
+     1057.27,
+     -68.44
+    ],
+    "pass": "+z",
+    "prevDx": -1.31,
+    "prevDz": 9.66,
+    "prevDist": 9.75,
+    "prevHeading": 7.74,
+    "slope": 12.34,
+    "fallDir": 0
+   },
+   {
+    "index": 79,
+    "color": "blue",
+    "section": "a20-r40",
+    "center": [
+     9.26,
+     1066.31,
+     -70.42
+    ],
+    "width": 3,
+    "rightPole": [
+     7.76,
+     1066.31,
+     -70.42
+    ],
+    "leftPole": [
+     10.76,
+     1066.31,
+     -70.42
+    ],
+    "pass": "+z",
+    "prevDx": -3.72,
+    "prevDz": 9.04,
+    "prevDist": 9.78,
+    "prevHeading": 22.35,
+    "slope": 12.34,
+    "fallDir": 0
+   },
+   {
+    "index": 80,
+    "color": "red",
+    "section": "a20-r40",
+    "center": [
+     3.36,
+     1074.17,
+     -72.14
+    ],
+    "width": 3,
+    "rightPole": [
+     1.86,
+     1074.17,
+     -72.14
+    ],
+    "leftPole": [
+     4.86,
+     1074.17,
+     -72.14
+    ],
+    "pass": "+z",
+    "prevDx": -5.89,
+    "prevDz": 7.86,
+    "prevDist": 9.82,
+    "prevHeading": 36.85,
+    "slope": 12.34,
+    "fallDir": 0
+   },
+   {
+    "index": 81,
+    "color": "blue",
+    "section": "a20-r40",
+    "center": [
+     -3.87,
+     1080.9,
+     -73.61
+    ],
+    "width": 3,
+    "rightPole": [
+     -5.37,
+     1080.9,
+     -73.61
+    ],
+    "leftPole": [
+     -2.37,
+     1080.9,
+     -73.61
+    ],
+    "pass": "+z",
+    "prevDx": -7.24,
+    "prevDz": 6.73,
+    "prevDist": 9.88,
+    "prevHeading": 47.07,
+    "slope": 12.34,
+    "fallDir": 0
+   },
+   {
+    "index": 82,
+    "color": "red",
+    "section": "a20-r40",
+    "center": [
+     -9.61,
+     1088.87,
+     -75.35
+    ],
+    "width": 3,
+    "rightPole": [
+     -11.11,
+     1088.87,
+     -75.35
+    ],
+    "leftPole": [
+     -8.11,
+     1088.87,
+     -75.35
+    ],
+    "pass": "+z",
+    "prevDx": -5.74,
+    "prevDz": 7.97,
+    "prevDist": 9.82,
+    "prevHeading": 35.77,
+    "slope": 12.34,
+    "fallDir": 0
+   },
+   {
+    "index": 83,
+    "color": "blue",
+    "section": "a20-r40",
+    "center": [
+     -13.16,
+     1097.98,
+     -77.35
+    ],
+    "width": 3,
+    "rightPole": [
+     -14.66,
+     1097.98,
+     -77.35
+    ],
+    "leftPole": [
+     -11.66,
+     1097.98,
+     -77.35
+    ],
+    "pass": "+z",
+    "prevDx": -3.54,
+    "prevDz": 9.11,
+    "prevDist": 9.77,
+    "prevHeading": 21.27,
+    "slope": 12.34,
+    "fallDir": 0
+   },
+   {
+    "index": 84,
+    "color": "red",
+    "section": "a20-r40",
+    "center": [
+     -14.29,
+     1107.66,
+     -79.47
+    ],
+    "width": 3,
+    "rightPole": [
+     -15.79,
+     1107.66,
+     -79.47
+    ],
+    "leftPole": [
+     -12.79,
+     1107.66,
+     -79.47
+    ],
+    "pass": "+z",
+    "prevDx": -1.13,
+    "prevDz": 9.68,
+    "prevDist": 9.75,
+    "prevHeading": 6.65,
+    "slope": 12.34,
+    "fallDir": 0
+   },
+   {
+    "index": 85,
+    "color": "blue",
+    "section": "a20-r40",
+    "center": [
+     -12.93,
+     1117.31,
+     -81.58
+    ],
+    "width": 3,
+    "rightPole": [
+     -14.43,
+     1117.31,
+     -81.58
+    ],
+    "leftPole": [
+     -11.43,
+     1117.31,
+     -81.58
+    ],
+    "pass": "+z",
+    "prevDx": 1.36,
+    "prevDz": 9.65,
+    "prevDist": 9.75,
+    "prevHeading": -8.01,
+    "slope": 12.34,
+    "fallDir": 0
+   },
+   {
+    "index": 86,
+    "color": "red",
+    "section": "a20-r40",
+    "center": [
+     -9.17,
+     1126.34,
+     -83.55
+    ],
+    "width": 3,
+    "rightPole": [
+     -10.67,
+     1126.34,
+     -83.55
+    ],
+    "leftPole": [
+     -7.67,
+     1126.34,
+     -83.55
+    ],
+    "pass": "+z",
+    "prevDx": 3.76,
+    "prevDz": 9.02,
+    "prevDist": 9.78,
+    "prevHeading": -22.63,
+    "slope": 12.34,
+    "fallDir": 0
+   },
+   {
+    "index": 87,
+    "color": "blue",
+    "section": "a20-r40",
+    "center": [
+     -3.24,
+     1134.17,
+     -85.27
+    ],
+    "width": 3,
+    "rightPole": [
+     -4.74,
+     1134.17,
+     -85.27
+    ],
+    "leftPole": [
+     -1.74,
+     1134.17,
+     -85.27
+    ],
+    "pass": "+z",
+    "prevDx": 5.93,
+    "prevDz": 7.83,
+    "prevDist": 9.83,
+    "prevHeading": -37.12,
+    "slope": 12.34,
+    "fallDir": 0
+   },
+   {
+    "index": 88,
+    "color": "red",
+    "section": "a20-r40",
+    "center": [
+     4,
+     1140.91,
+     -86.74
+    ],
+    "width": 3,
+    "rightPole": [
+     2.5,
+     1140.91,
+     -86.74
+    ],
+    "leftPole": [
+     5.5,
+     1140.91,
+     -86.74
+    ],
+    "pass": "+z",
+    "prevDx": 7.23,
+    "prevDz": 6.74,
+    "prevDist": 9.88,
+    "prevHeading": -47.04,
+    "slope": 12.34,
+    "fallDir": 0
+   },
+   {
+    "index": 89,
+    "color": "blue",
+    "section": "a20-r40",
+    "center": [
+     9.7,
+     1148.9,
+     -88.49
+    ],
+    "width": 3,
+    "rightPole": [
+     8.2,
+     1148.9,
+     -88.49
+    ],
+    "leftPole": [
+     11.2,
+     1148.9,
+     -88.49
+    ],
+    "pass": "+z",
+    "prevDx": 5.7,
+    "prevDz": 7.99,
+    "prevDist": 9.82,
+    "prevHeading": -35.5,
+    "slope": 12.34,
+    "fallDir": 0
+   },
+   {
+    "index": 90,
+    "color": "red",
+    "section": "a20-r40",
+    "center": [
+     13.2,
+     1158.02,
+     -90.48
+    ],
+    "width": 3,
+    "rightPole": [
+     11.7,
+     1158.02,
+     -90.48
+    ],
+    "leftPole": [
+     14.7,
+     1158.02,
+     -90.48
+    ],
+    "pass": "+z",
+    "prevDx": 3.5,
+    "prevDz": 9.12,
+    "prevDist": 9.77,
+    "prevHeading": -20.99,
+    "slope": 12.34,
+    "fallDir": 0
+   },
+   {
+    "index": 91,
+    "color": "blue",
+    "section": "a20-r40",
+    "center": [
+     14.28,
+     1167.71,
+     -92.6
+    ],
+    "width": 3,
+    "rightPole": [
+     12.78,
+     1167.71,
+     -92.6
+    ],
+    "leftPole": [
+     15.78,
+     1167.71,
+     -92.6
+    ],
+    "pass": "+z",
+    "prevDx": 1.08,
+    "prevDz": 9.69,
+    "prevDist": 9.75,
+    "prevHeading": -6.37,
+    "slope": 12.34,
+    "fallDir": 0
+   },
+   {
+    "index": 92,
+    "color": "red",
+    "section": "a20-r40",
+    "center": [
+     12.88,
+     1177.36,
+     -94.71
+    ],
+    "width": 3,
+    "rightPole": [
+     11.38,
+     1177.36,
+     -94.71
+    ],
+    "leftPole": [
+     14.38,
+     1177.36,
+     -94.71
+    ],
+    "pass": "+z",
+    "prevDx": -1.41,
+    "prevDz": 9.65,
+    "prevDist": 9.75,
+    "prevHeading": 8.29,
+    "slope": 12.34,
+    "fallDir": 0
+   },
+   {
+    "index": 93,
+    "color": "blue",
+    "section": "a20-r40",
+    "center": [
+     9.07,
+     1186.36,
+     -96.68
+    ],
+    "width": 3,
+    "rightPole": [
+     7.57,
+     1186.36,
+     -96.68
+    ],
+    "leftPole": [
+     10.57,
+     1186.36,
+     -96.68
+    ],
+    "pass": "+z",
+    "prevDx": -3.8,
+    "prevDz": 9.01,
+    "prevDist": 9.78,
+    "prevHeading": 22.9,
+    "slope": 12.34,
+    "fallDir": 0
+   },
+   {
+    "index": 94,
+    "color": "red",
+    "section": "a20-r40",
+    "center": [
+     3.11,
+     1194.17,
+     -98.39
+    ],
+    "width": 3,
+    "rightPole": [
+     1.61,
+     1194.17,
+     -98.39
+    ],
+    "leftPole": [
+     4.61,
+     1194.17,
+     -98.39
+    ],
+    "pass": "+z",
+    "prevDx": -5.97,
+    "prevDz": 7.81,
+    "prevDist": 9.83,
+    "prevHeading": 37.39,
+    "slope": 12.34,
+    "fallDir": 0
+   },
+   {
+    "index": 95,
+    "color": "blue",
+    "section": "a20-r25",
+    "center": [
+     -3.48,
+     1346.03,
+     -88.71
+    ],
+    "width": 3,
+    "rightPole": [
+     -4.98,
+     1346.03,
+     -88.71
+    ],
+    "leftPole": [
+     -1.98,
+     1346.03,
+     -88.71
+    ],
+    "pass": "+z",
+    "prevDx": -6.59,
+    "prevDz": 151.86,
+    "prevDist": 152,
+    "prevHeading": 2.49,
+    "slope": 12.34,
+    "fallDir": 0
+   },
+   {
+    "index": 96,
+    "color": "red",
+    "section": "a20-r25",
+    "center": [
+     -8.01,
+     1354.67,
+     -90.6
+    ],
+    "width": 3,
+    "rightPole": [
+     -9.51,
+     1354.67,
+     -90.6
+    ],
+    "leftPole": [
+     -6.51,
+     1354.67,
+     -90.6
+    ],
+    "pass": "+z",
+    "prevDx": -4.52,
+    "prevDz": 8.64,
+    "prevDist": 9.75,
+    "prevHeading": 27.63,
+    "slope": 12.34,
+    "fallDir": 0
+   },
+   {
+    "index": 97,
+    "color": "blue",
+    "section": "a20-r25",
+    "center": [
+     -8.73,
+     1364.35,
+     -92.72
+    ],
+    "width": 3,
+    "rightPole": [
+     -10.23,
+     1364.35,
+     -92.72
+    ],
+    "leftPole": [
+     -7.23,
+     1364.35,
+     -92.72
+    ],
+    "pass": "+z",
+    "prevDx": -0.72,
+    "prevDz": 9.68,
+    "prevDist": 9.71,
+    "prevHeading": 4.26,
+    "slope": 12.34,
+    "fallDir": 0
+   },
+   {
+    "index": 98,
+    "color": "red",
+    "section": "a20-r25",
+    "center": [
+     -5.53,
+     1373.53,
+     -94.73
+    ],
+    "width": 3,
+    "rightPole": [
+     -7.03,
+     1373.53,
+     -94.73
+    ],
+    "leftPole": [
+     -4.03,
+     1373.53,
+     -94.73
+    ],
+    "pass": "+z",
+    "prevDx": 3.19,
+    "prevDz": 9.19,
+    "prevDist": 9.73,
+    "prevHeading": -19.17,
+    "slope": 12.34,
+    "fallDir": 0
+   },
+   {
+    "index": 99,
+    "color": "blue",
+    "section": "a20-r25",
+    "center": [
+     1.02,
+     1380.84,
+     -96.32
+    ],
+    "width": 3,
+    "rightPole": [
+     -0.48,
+     1380.84,
+     -96.32
+    ],
+    "leftPole": [
+     2.52,
+     1380.84,
+     -96.32
+    ],
+    "pass": "+z",
+    "prevDx": 6.56,
+    "prevDz": 7.3,
+    "prevDist": 9.82,
+    "prevHeading": -41.91,
+    "slope": 12.34,
+    "fallDir": 0
+   },
+   {
+    "index": 100,
+    "color": "red",
+    "section": "a20-r25",
+    "center": [
+     6.78,
+     1388.75,
+     -98.05
+    ],
+    "width": 3,
+    "rightPole": [
+     5.28,
+     1388.75,
+     -98.05
+    ],
+    "leftPole": [
+     8.28,
+     1388.75,
+     -98.05
+    ],
+    "pass": "+z",
+    "prevDx": 5.76,
+    "prevDz": 7.91,
+    "prevDist": 9.78,
+    "prevHeading": -36.04,
+    "slope": 12.34,
+    "fallDir": 0
+   },
+   {
+    "index": 101,
+    "color": "blue",
+    "section": "a20-r25",
+    "center": [
+     8.93,
+     1398.22,
+     -100.13
+    ],
+    "width": 3,
+    "rightPole": [
+     7.43,
+     1398.22,
+     -100.13
+    ],
+    "leftPole": [
+     10.43,
+     1398.22,
+     -100.13
+    ],
+    "pass": "+z",
+    "prevDx": 2.15,
+    "prevDz": 9.47,
+    "prevDist": 9.71,
+    "prevHeading": -12.78,
+    "slope": 12.34,
+    "fallDir": 0
+   },
+   {
+    "index": 102,
+    "color": "red",
+    "section": "a20-r25",
+    "center": [
+     7.13,
+     1407.77,
+     -102.22
+    ],
+    "width": 3,
+    "rightPole": [
+     5.63,
+     1407.77,
+     -102.22
+    ],
+    "leftPole": [
+     8.63,
+     1407.77,
+     -102.22
+    ],
+    "pass": "+z",
+    "prevDx": -1.8,
+    "prevDz": 9.54,
+    "prevDist": 9.71,
+    "prevHeading": 10.67,
+    "slope": 12.34,
+    "fallDir": 0
+   },
+   {
+    "index": 103,
+    "color": "blue",
+    "section": "a20-r25",
+    "center": [
+     1.67,
+     1415.87,
+     -103.99
+    ],
+    "width": 3,
+    "rightPole": [
+     0.17,
+     1415.87,
+     -103.99
+    ],
+    "leftPole": [
+     3.17,
+     1415.87,
+     -103.99
+    ],
+    "pass": "+z",
+    "prevDx": -5.46,
+    "prevDz": 8.11,
+    "prevDist": 9.77,
+    "prevHeading": 33.96,
+    "slope": 12.34,
+    "fallDir": 0
+   },
+   {
+    "index": 104,
+    "color": "red",
+    "section": "a20-r25",
+    "center": [
+     -5.07,
+     1423.04,
+     -105.56
+    ],
+    "width": 3,
+    "rightPole": [
+     -6.57,
+     1423.04,
+     -105.56
+    ],
+    "leftPole": [
+     -3.57,
+     1423.04,
+     -105.56
+    ],
+    "pass": "+z",
+    "prevDx": -6.74,
+    "prevDz": 7.17,
+    "prevDist": 9.83,
+    "prevHeading": 43.23,
+    "slope": 12.34,
+    "fallDir": 0
+   },
+   {
+    "index": 105,
+    "color": "blue",
+    "section": "a20-r25",
+    "center": [
+     -8.6,
+     1432.11,
+     -107.54
+    ],
+    "width": 3,
+    "rightPole": [
+     -10.1,
+     1432.11,
+     -107.54
+    ],
+    "leftPole": [
+     -7.1,
+     1432.11,
+     -107.54
+    ],
+    "pass": "+z",
+    "prevDx": -3.53,
+    "prevDz": 9.07,
+    "prevDist": 9.73,
+    "prevHeading": 21.27,
+    "slope": 12.34,
+    "fallDir": 0
+   },
+   {
+    "index": 106,
+    "color": "red",
+    "section": "a20-r25",
+    "center": [
+     -8.23,
+     1441.8,
+     -109.66
+    ],
+    "width": 3,
+    "rightPole": [
+     -9.73,
+     1441.8,
+     -109.66
+    ],
+    "leftPole": [
+     -6.73,
+     1441.8,
+     -109.66
+    ],
+    "pass": "+z",
+    "prevDx": 0.36,
+    "prevDz": 9.7,
+    "prevDist": 9.7,
+    "prevHeading": -2.15,
+    "slope": 12.34,
+    "fallDir": 0
+   },
+   {
+    "index": 107,
+    "color": "blue",
+    "section": "a20-r25",
+    "center": [
+     -4.03,
+     1450.6,
+     -111.59
+    ],
+    "width": 3,
+    "rightPole": [
+     -5.53,
+     1450.6,
+     -111.59
+    ],
+    "leftPole": [
+     -2.53,
+     1450.6,
+     -111.59
+    ],
+    "pass": "+z",
+    "prevDx": 4.2,
+    "prevDz": 8.79,
+    "prevDist": 9.75,
+    "prevHeading": -25.54,
+    "slope": 12.34,
+    "fallDir": 0
+   },
+   {
+    "index": 108,
+    "color": "red",
+    "section": "a20-r25",
+    "center": [
+     2.91,
+     1457.6,
+     -113.12
+    ],
+    "width": 3,
+    "rightPole": [
+     1.41,
+     1457.6,
+     -113.12
+    ],
+    "leftPole": [
+     4.41,
+     1457.6,
+     -113.12
+    ],
+    "pass": "+z",
+    "prevDx": 6.94,
+    "prevDz": 7,
+    "prevDist": 9.86,
+    "prevHeading": -44.76,
+    "slope": 12.34,
+    "fallDir": 0
+   },
+   {
+    "index": 109,
+    "color": "blue",
+    "section": "a20-r25",
+    "center": [
+     7.75,
+     1466.08,
+     -114.97
+    ],
+    "width": 3,
+    "rightPole": [
+     6.25,
+     1466.08,
+     -114.97
+    ],
+    "leftPole": [
+     9.25,
+     1466.08,
+     -114.97
+    ],
+    "pass": "+z",
+    "prevDx": 4.84,
+    "prevDz": 8.48,
+    "prevDist": 9.76,
+    "prevHeading": -29.72,
+    "slope": 12.34,
+    "fallDir": 0
+   },
+   {
+    "index": 110,
+    "color": "red",
+    "section": "a20-r25",
+    "center": [
+     8.83,
+     1475.72,
+     -117.08
+    ],
+    "width": 3,
+    "rightPole": [
+     7.33,
+     1475.72,
+     -117.08
+    ],
+    "leftPole": [
+     10.33,
+     1475.72,
+     -117.08
+    ],
+    "pass": "+z",
+    "prevDx": 1.08,
+    "prevDz": 9.65,
+    "prevDist": 9.71,
+    "prevHeading": -6.37,
+    "slope": 12.34,
+    "fallDir": 0
+   },
+   {
+    "index": 111,
+    "color": "blue",
+    "section": "a20-r25",
+    "center": [
+     5.97,
+     1485.02,
+     -119.12
+    ],
+    "width": 3,
+    "rightPole": [
+     4.47,
+     1485.02,
+     -119.12
+    ],
+    "leftPole": [
+     7.47,
+     1485.02,
+     -119.12
+    ],
+    "pass": "+z",
+    "prevDx": -2.85,
+    "prevDz": 9.29,
+    "prevDist": 9.72,
+    "prevHeading": 17.07,
+    "slope": 12.34,
+    "fallDir": 0
+   },
+   {
+    "index": 112,
+    "color": "red",
+    "section": "a20-r16",
+    "center": [
+     -3.27,
+     1641.2,
+     -110.45
+    ],
+    "width": 3,
+    "rightPole": [
+     -4.77,
+     1641.2,
+     -110.45
+    ],
+    "leftPole": [
+     -1.77,
+     1641.2,
+     -110.45
+    ],
+    "pass": "+z",
+    "prevDx": -9.24,
+    "prevDz": 156.19,
+    "prevDist": 156.46,
+    "prevHeading": 3.39,
+    "slope": 12.34,
+    "fallDir": 0
+   },
+   {
+    "index": 113,
+    "color": "blue",
+    "section": "a20-r16",
+    "center": [
+     -5.68,
+     1650.52,
+     -112.49
+    ],
+    "width": 3,
+    "rightPole": [
+     -7.18,
+     1650.52,
+     -112.49
+    ],
+    "leftPole": [
+     -4.18,
+     1650.52,
+     -112.49
+    ],
+    "pass": "+z",
+    "prevDx": -2.41,
+    "prevDz": 9.32,
+    "prevDist": 9.62,
+    "prevHeading": 14.51,
+    "slope": 12.34,
+    "fallDir": 0
+   },
+   {
+    "index": 114,
+    "color": "red",
+    "section": "a20-r16",
+    "center": [
+     -2.06,
+     1659.46,
+     -114.45
+    ],
+    "width": 3,
+    "rightPole": [
+     -3.56,
+     1659.46,
+     -114.45
+    ],
+    "leftPole": [
+     -0.56,
+     1659.46,
+     -114.45
+    ],
+    "pass": "+z",
+    "prevDx": 3.62,
+    "prevDz": 8.93,
+    "prevDist": 9.64,
+    "prevHeading": -22.08,
+    "slope": 12.34,
+    "fallDir": 0
+   },
+   {
+    "index": 115,
+    "color": "blue",
+    "section": "a20-r16",
+    "center": [
+     4.26,
+     1666.93,
+     -116.08
+    ],
+    "width": 3,
+    "rightPole": [
+     2.76,
+     1666.93,
+     -116.08
+    ],
+    "leftPole": [
+     5.76,
+     1666.93,
+     -116.08
+    ],
+    "pass": "+z",
+    "prevDx": 6.31,
+    "prevDz": 7.48,
+    "prevDist": 9.79,
+    "prevHeading": -40.17,
+    "slope": 12.34,
+    "fallDir": 0
+   },
+   {
+    "index": 116,
+    "color": "red",
+    "section": "a20-r16",
+    "center": [
+     5.41,
+     1676.48,
+     -118.17
+    ],
+    "width": 3,
+    "rightPole": [
+     3.91,
+     1676.48,
+     -118.17
+    ],
+    "leftPole": [
+     6.91,
+     1676.48,
+     -118.17
+    ],
+    "pass": "+z",
+    "prevDx": 1.16,
+    "prevDz": 9.54,
+    "prevDist": 9.61,
+    "prevHeading": -6.92,
+    "slope": 12.34,
+    "fallDir": 0
+   },
+   {
+    "index": 117,
+    "color": "blue",
+    "section": "a20-r16",
+    "center": [
+     0.64,
+     1684.88,
+     -120.01
+    ],
+    "width": 3,
+    "rightPole": [
+     -0.86,
+     1684.88,
+     -120.01
+    ],
+    "leftPole": [
+     2.14,
+     1684.88,
+     -120.01
+    ],
+    "pass": "+z",
+    "prevDx": -4.78,
+    "prevDz": 8.4,
+    "prevDist": 9.66,
+    "prevHeading": 29.62,
+    "slope": 12.34,
+    "fallDir": 0
+   },
+   {
+    "index": 118,
+    "color": "red",
+    "section": "a20-r16",
+    "center": [
+     -5,
+     1692.77,
+     -121.73
+    ],
+    "width": 3,
+    "rightPole": [
+     -6.5,
+     1692.77,
+     -121.73
+    ],
+    "leftPole": [
+     -3.5,
+     1692.77,
+     -121.73
+    ],
+    "pass": "+z",
+    "prevDx": -5.63,
+    "prevDz": 7.89,
+    "prevDist": 9.7,
+    "prevHeading": 35.52,
+    "slope": 12.34,
+    "fallDir": 0
+   },
+   {
+    "index": 119,
+    "color": "blue",
+    "section": "a20-r16",
+    "center": [
+     -4.88,
+     1702.38,
+     -123.84
+    ],
+    "width": 3,
+    "rightPole": [
+     -6.38,
+     1702.38,
+     -123.84
+    ],
+    "leftPole": [
+     -3.38,
+     1702.38,
+     -123.84
+    ],
+    "pass": "+z",
+    "prevDx": 0.11,
+    "prevDz": 9.61,
+    "prevDist": 9.61,
+    "prevHeading": -0.68,
+    "slope": 12.34,
+    "fallDir": 0
+   },
+   {
+    "index": 120,
+    "color": "red",
+    "section": "a20-r16",
+    "center": [
+     0.91,
+     1710.18,
+     -125.54
+    ],
+    "width": 3,
+    "rightPole": [
+     -0.59,
+     1710.18,
+     -125.54
+    ],
+    "leftPole": [
+     2.41,
+     1710.18,
+     -125.54
+    ],
+    "pass": "+z",
+    "prevDx": 5.79,
+    "prevDz": 7.8,
+    "prevDist": 9.71,
+    "prevHeading": -36.59,
+    "slope": 12.34,
+    "fallDir": 0
+   },
+   {
+    "index": 121,
+    "color": "blue",
+    "section": "a20-r16",
+    "center": [
+     5.48,
+     1718.69,
+     -127.4
+    ],
+    "width": 3,
+    "rightPole": [
+     3.98,
+     1718.69,
+     -127.4
+    ],
+    "leftPole": [
+     6.98,
+     1718.69,
+     -127.4
+    ],
+    "pass": "+z",
+    "prevDx": 4.57,
+    "prevDz": 8.51,
+    "prevDist": 9.66,
+    "prevHeading": -28.27,
+    "slope": 12.34,
+    "fallDir": 0
+   },
+   {
+    "index": 122,
+    "color": "red",
+    "section": "a20-r16",
+    "center": [
+     4.1,
+     1728.2,
+     -129.49
+    ],
+    "width": 3,
+    "rightPole": [
+     2.6,
+     1728.2,
+     -129.49
+    ],
+    "leftPole": [
+     5.6,
+     1728.2,
+     -129.49
+    ],
+    "pass": "+z",
+    "prevDx": -1.39,
+    "prevDz": 9.51,
+    "prevDist": 9.62,
+    "prevHeading": 8.29,
+    "slope": 12.34,
+    "fallDir": 0
+   }
+  ]
+ },
+ "obstacles": {
+  "fields": [
+   "x",
+   "z",
+   "r",
+   "h"
+  ],
+  "note": "r is the obstacle radius. Direct hit when the skier centre is within r + skierRadius (0.35); graze within r + skierRadius + grazeMargin (0.9). Skiers higher than h above its base pass over.",
+  "trees": [],
+  "rocks": []
+ },
+ "terrain": {
+  "generator": {
+   "note": "Base height integrates the pitch profile ([z, pitch°], linear between points) downhill along +z on a grid of cell metres; each feature's height is added on top. Normals use central differences over 1 m.",
+   "bounds": {
+    "xMin": -45,
+    "xMax": 45,
+    "zMin": -40,
+    "zMax": 1900
+   },
+   "cell": {
+    "x": 2.5,
+    "z": 1.25
+   },
+   "slalom": null,
+   "profile": [
+    [
+     -40,
+     3
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     20,
+     9.365
+    ],
+    [
+     297.6487573998987,
+     9.365
+    ],
+    [
+     312.6487573998987,
+     -18
+    ],
+    [
+     372.6487573998987,
+     -18
+    ],
+    [
+     385,
+     3
+    ],
+    [
+     405,
+     9.365
+    ],
+    [
+     591.9486282606973,
+     9.365
+    ],
+    [
+     606.9486282606973,
+     -18
+    ],
+    [
+     666.9486282606973,
+     -18
+    ],
+    [
+     680,
+     3
+    ],
+    [
+     700,
+     9.365
+    ],
+    [
+     832.5285507771765,
+     9.365
+    ],
+    [
+     847.5285507771765,
+     -18
+    ],
+    [
+     907.5285507771765,
+     -18
+    ],
+    [
+     920,
+     3
+    ],
+    [
+     940,
+     12.341
+    ],
+    [
+     1217.0285694642353,
+     12.341
+    ],
+    [
+     1232.0285694642353,
+     -18
+    ],
+    [
+     1292.0285694642353,
+     -18
+    ],
+    [
+     1305,
+     3
+    ],
+    [
+     1325,
+     12.341
+    ],
+    [
+     1512.227365723766,
+     12.341
+    ],
+    [
+     1527.227365723766,
+     -18
+    ],
+    [
+     1587.227365723766,
+     -18
+    ],
+    [
+     1600,
+     3
+    ],
+    [
+     1620,
+     12.341
+    ],
+    [
+     1753.3466434794846,
+     12.341
+    ],
+    [
+     1768.3466434794846,
+     -18
+    ],
+    [
+     1828.3466434794846,
+     -18
+    ],
+    [
+     1840,
+     3
+    ],
+    [
+     1900,
+     -6
+    ]
+   ],
+   "features": [
+    {
+     "type": "walls",
+     "inner": 28,
+     "steep": 0.03
+    }
+   ]
+  },
+  "courseProfile": {
+   "note": "Every 5 m along the slope centre line x = 0.  d = z − start z; s = distance along the surface. slope = total steepness; pitch = downhill tilt along +z; cross = tilt along +x (positive: higher at +x); fallDir = heading of the fall line.",
+   "fields": [
+    "d",
+    "s",
+    "x",
+    "z",
+    "y",
+    "slope",
+    "pitch",
+    "cross",
+    "fallDir"
+   ],
+   "rows": [
+    [
+     -60,
+     0,
+     0,
+     -30,
+     -0.52,
+     3,
+     3,
+     0,
+     0
+    ],
+    [
+     -55,
+     5.01,
+     0,
+     -25,
+     -0.79,
+     3,
+     3,
+     0,
+     0
+    ],
+    [
+     -50,
+     10.01,
+     0,
+     -20,
+     -1.05,
+     3,
+     3,
+     0,
+     0
+    ],
+    [
+     -45,
+     15.02,
+     0,
+     -15,
+     -1.31,
+     3,
+     3,
+     0,
+     0
+    ],
+    [
+     -40,
+     20.03,
+     0,
+     -10,
+     -1.57,
+     3,
+     3,
+     0,
+     0
+    ],
+    [
+     -35,
+     25.03,
+     0,
+     -5,
+     -1.83,
+     3,
+     3,
+     0,
+     0
+    ],
+    [
+     -30,
+     30.04,
+     0,
+     0,
+     -2.1,
+     3.1,
+     3.1,
+     0,
+     0
+    ],
+    [
+     -25,
+     35.05,
+     0,
+     5,
+     -2.43,
+     4.59,
+     4.59,
+     0,
+     0
+    ],
+    [
+     -20,
+     40.07,
+     0,
+     10,
+     -2.9,
+     6.18,
+     6.18,
+     0,
+     0
+    ],
+    [
+     -15,
+     45.11,
+     0,
+     15,
+     -3.51,
+     7.77,
+     7.77,
+     0,
+     0
+    ],
+    [
+     -10,
+     50.17,
+     0,
+     20,
+     -4.27,
+     9.27,
+     9.27,
+     0,
+     0
+    ],
+    [
+     -5,
+     55.24,
+     0,
+     25,
+     -5.09,
+     9.36,
+     9.36,
+     0,
+     0
+    ],
+    [
+     0,
+     60.3,
+     0,
+     30,
+     -5.91,
+     9.36,
+     9.36,
+     0,
+     0
+    ],
+    [
+     5,
+     65.37,
+     0,
+     35,
+     -6.74,
+     9.36,
+     9.36,
+     0,
+     0
+    ],
+    [
+     10,
+     70.44,
+     0,
+     40,
+     -7.56,
+     9.36,
+     9.36,
+     0,
+     0
+    ],
+    [
+     15,
+     75.51,
+     0,
+     45,
+     -8.39,
+     9.36,
+     9.36,
+     0,
+     0
+    ],
+    [
+     20,
+     80.57,
+     0,
+     50,
+     -9.21,
+     9.36,
+     9.36,
+     0,
+     0
+    ],
+    [
+     25,
+     85.64,
+     0,
+     55,
+     -10.04,
+     9.36,
+     9.36,
+     0,
+     0
+    ],
+    [
+     30,
+     90.71,
+     0,
+     60,
+     -10.86,
+     9.36,
+     9.36,
+     0,
+     0
+    ],
+    [
+     35,
+     95.78,
+     0,
+     65,
+     -11.69,
+     9.36,
+     9.36,
+     0,
+     0
+    ],
+    [
+     40,
+     100.84,
+     0,
+     70,
+     -12.51,
+     9.36,
+     9.36,
+     0,
+     0
+    ],
+    [
+     45,
+     105.91,
+     0,
+     75,
+     -13.34,
+     9.36,
+     9.36,
+     0,
+     0
+    ],
+    [
+     50,
+     110.98,
+     0,
+     80,
+     -14.16,
+     9.36,
+     9.36,
+     0,
+     0
+    ],
+    [
+     55,
+     116.05,
+     0,
+     85,
+     -14.98,
+     9.36,
+     9.36,
+     0,
+     0
+    ],
+    [
+     60,
+     121.11,
+     0,
+     90,
+     -15.81,
+     9.36,
+     9.36,
+     0,
+     0
+    ],
+    [
+     65,
+     126.18,
+     0,
+     95,
+     -16.63,
+     9.37,
+     9.37,
+     0,
+     0
+    ],
+    [
+     70,
+     131.25,
+     0,
+     100,
+     -17.46,
+     9.37,
+     9.37,
+     0,
+     0
+    ],
+    [
+     75,
+     136.32,
+     0,
+     105,
+     -18.28,
+     9.37,
+     9.37,
+     0,
+     0
+    ],
+    [
+     80,
+     141.38,
+     0,
+     110,
+     -19.11,
+     9.37,
+     9.37,
+     0,
+     0
+    ],
+    [
+     85,
+     146.45,
+     0,
+     115,
+     -19.93,
+     9.37,
+     9.37,
+     0,
+     0
+    ],
+    [
+     90,
+     151.52,
+     0,
+     120,
+     -20.76,
+     9.36,
+     9.36,
+     0,
+     0
+    ],
+    [
+     95,
+     156.59,
+     0,
+     125,
+     -21.58,
+     9.37,
+     9.37,
+     0,
+     0
+    ],
+    [
+     100,
+     161.65,
+     0,
+     130,
+     -22.41,
+     9.36,
+     9.36,
+     0,
+     0
+    ],
+    [
+     105,
+     166.72,
+     0,
+     135,
+     -23.23,
+     9.37,
+     9.37,
+     0,
+     0
+    ],
+    [
+     110,
+     171.79,
+     0,
+     140,
+     -24.06,
+     9.36,
+     9.36,
+     0,
+     0
+    ],
+    [
+     115,
+     176.86,
+     0,
+     145,
+     -24.88,
+     9.37,
+     9.37,
+     0,
+     0
+    ],
+    [
+     120,
+     181.92,
+     0,
+     150,
+     -25.7,
+     9.36,
+     9.36,
+     0,
+     0
+    ],
+    [
+     125,
+     186.99,
+     0,
+     155,
+     -26.53,
+     9.37,
+     9.37,
+     0,
+     0
+    ],
+    [
+     130,
+     192.06,
+     0,
+     160,
+     -27.35,
+     9.36,
+     9.36,
+     0,
+     0
+    ],
+    [
+     135,
+     197.13,
+     0,
+     165,
+     -28.18,
+     9.37,
+     9.37,
+     0,
+     0
+    ],
+    [
+     140,
+     202.19,
+     0,
+     170,
+     -29,
+     9.36,
+     9.36,
+     0,
+     0
+    ],
+    [
+     145,
+     207.26,
+     0,
+     175,
+     -29.83,
+     9.37,
+     9.37,
+     0,
+     0
+    ],
+    [
+     150,
+     212.33,
+     0,
+     180,
+     -30.65,
+     9.36,
+     9.36,
+     0,
+     0
+    ],
+    [
+     155,
+     217.4,
+     0,
+     185,
+     -31.48,
+     9.37,
+     9.37,
+     0,
+     0
+    ],
+    [
+     160,
+     222.46,
+     0,
+     190,
+     -32.3,
+     9.37,
+     9.37,
+     0,
+     0
+    ],
+    [
+     165,
+     227.53,
+     0,
+     195,
+     -33.13,
+     9.36,
+     9.36,
+     0,
+     0
+    ],
+    [
+     170,
+     232.6,
+     0,
+     200,
+     -33.95,
+     9.37,
+     9.37,
+     0,
+     0
+    ],
+    [
+     175,
+     237.67,
+     0,
+     205,
+     -34.78,
+     9.37,
+     9.37,
+     0,
+     0
+    ],
+    [
+     180,
+     242.73,
+     0,
+     210,
+     -35.6,
+     9.37,
+     9.37,
+     0,
+     0
+    ],
+    [
+     185,
+     247.8,
+     0,
+     215,
+     -36.42,
+     9.36,
+     9.36,
+     0,
+     0
+    ],
+    [
+     190,
+     252.87,
+     0,
+     220,
+     -37.25,
+     9.37,
+     9.37,
+     0,
+     0
+    ],
+    [
+     195,
+     257.94,
+     0,
+     225,
+     -38.07,
+     9.37,
+     9.37,
+     0,
+     0
+    ],
+    [
+     200,
+     263.01,
+     0,
+     230,
+     -38.9,
+     9.37,
+     9.37,
+     0,
+     0
+    ],
+    [
+     205,
+     268.07,
+     0,
+     235,
+     -39.72,
+     9.37,
+     9.37,
+     0,
+     0
+    ],
+    [
+     210,
+     273.14,
+     0,
+     240,
+     -40.55,
+     9.37,
+     9.37,
+     0,
+     0
+    ],
+    [
+     215,
+     278.21,
+     0,
+     245,
+     -41.37,
+     9.37,
+     9.37,
+     0,
+     0
+    ],
+    [
+     220,
+     283.28,
+     0,
+     250,
+     -42.2,
+     9.37,
+     9.37,
+     0,
+     0
+    ],
+    [
+     225,
+     288.34,
+     0,
+     255,
+     -43.02,
+     9.37,
+     9.37,
+     0,
+     0
+    ],
+    [
+     230,
+     293.41,
+     0,
+     260,
+     -43.85,
+     9.37,
+     9.37,
+     0,
+     0
+    ],
+    [
+     235,
+     298.48,
+     0,
+     265,
+     -44.67,
+     9.37,
+     9.37,
+     0,
+     0
+    ],
+    [
+     240,
+     303.55,
+     0,
+     270,
+     -45.5,
+     9.37,
+     9.37,
+     0,
+     0
+    ],
+    [
+     245,
+     308.61,
+     0,
+     275,
+     -46.32,
+     9.37,
+     9.37,
+     0,
+     0
+    ],
+    [
+     250,
+     313.68,
+     0,
+     280,
+     -47.14,
+     9.37,
+     9.37,
+     0,
+     0
+    ],
+    [
+     255,
+     318.75,
+     0,
+     285,
+     -47.97,
+     9.37,
+     9.37,
+     0,
+     0
+    ],
+    [
+     260,
+     323.81,
+     0,
+     290,
+     -48.79,
+     9.37,
+     9.37,
+     0,
+     0
+    ],
+    [
+     265,
+     328.88,
+     0,
+     295,
+     -49.62,
+     9.37,
+     9.37,
+     0,
+     0
+    ],
+    [
+     270,
+     333.94,
+     0,
+     300,
+     -50.35,
+     5.08,
+     5.08,
+     0,
+     0
+    ],
+    [
+     275,
+     338.94,
+     0,
+     305,
+     -50.4,
+     4.05,
+     -4.05,
+     0,
+     180
+    ],
+    [
+     280,
+     343.99,
+     0,
+     310,
+     -49.64,
+     13.17,
+     -13.17,
+     0,
+     180
+    ],
+    [
+     285,
+     349.21,
+     0,
+     315,
+     -48.14,
+     18,
+     -18,
+     0,
+     180
+    ],
+    [
+     290,
+     354.47,
+     0,
+     320,
+     -46.51,
+     18,
+     -18,
+     0,
+     180
+    ],
+    [
+     295,
+     359.73,
+     0,
+     325,
+     -44.89,
+     18,
+     -18,
+     0,
+     180
+    ],
+    [
+     300,
+     364.99,
+     0,
+     330,
+     -43.26,
+     18,
+     -18,
+     0,
+     180
+    ],
+    [
+     305,
+     370.24,
+     0,
+     335,
+     -41.64,
+     18,
+     -18,
+     0,
+     180
+    ],
+    [
+     310,
+     375.5,
+     0,
+     340,
+     -40.01,
+     18,
+     -18,
+     0,
+     180
+    ],
+    [
+     315,
+     380.76,
+     0,
+     345,
+     -38.39,
+     18,
+     -18,
+     0,
+     180
+    ],
+    [
+     320,
+     386.02,
+     0,
+     350,
+     -36.76,
+     18,
+     -18,
+     0,
+     180
+    ],
+    [
+     325,
+     391.27,
+     0,
+     355,
+     -35.14,
+     18,
+     -18,
+     0,
+     180
+    ],
+    [
+     330,
+     396.53,
+     0,
+     360,
+     -33.52,
+     18,
+     -18,
+     0,
+     180
+    ],
+    [
+     335,
+     401.79,
+     0,
+     365,
+     -31.89,
+     18,
+     -18,
+     0,
+     180
+    ],
+    [
+     340,
+     407.04,
+     0,
+     370,
+     -30.27,
+     18,
+     -18,
+     0,
+     180
+    ],
+    [
+     345,
+     412.28,
+     0,
+     375,
+     -28.73,
+     14.01,
+     -14.01,
+     0,
+     180
+    ],
+    [
+     350,
+     417.35,
+     0,
+     380,
+     -27.87,
+     5.5,
+     -5.5,
+     0,
+     180
+    ],
+    [
+     355,
+     422.35,
+     0,
+     385,
+     -27.76,
+     2.57,
+     2.57,
+     0,
+     0
+    ],
+    [
+     360,
+     427.36,
+     0,
+     390,
+     -28.09,
+     4.59,
+     4.59,
+     0,
+     0
+    ],
+    [
+     365,
+     432.38,
+     0,
+     395,
+     -28.56,
+     6.18,
+     6.18,
+     0,
+     0
+    ],
+    [
+     370,
+     437.42,
+     0,
+     400,
+     -29.18,
+     7.77,
+     7.77,
+     0,
+     0
+    ],
+    [
+     375,
+     442.48,
+     0,
+     405,
+     -29.93,
+     9.27,
+     9.27,
+     0,
+     0
+    ],
+    [
+     380,
+     447.54,
+     0,
+     410,
+     -30.75,
+     9.37,
+     9.37,
+     0,
+     0
+    ],
+    [
+     385,
+     452.61,
+     0,
+     415,
+     -31.58,
+     9.36,
+     9.36,
+     0,
+     0
+    ],
+    [
+     390,
+     457.68,
+     0,
+     420,
+     -32.4,
+     9.36,
+     9.36,
+     0,
+     0
+    ],
+    [
+     395,
+     462.75,
+     0,
+     425,
+     -33.23,
+     9.37,
+     9.37,
+     0,
+     0
+    ],
+    [
+     400,
+     467.82,
+     0,
+     430,
+     -34.05,
+     9.37,
+     9.37,
+     0,
+     0
+    ],
+    [
+     405,
+     472.88,
+     0,
+     435,
+     -34.88,
+     9.37,
+     9.37,
+     0,
+     0
+    ],
+    [
+     410,
+     477.95,
+     0,
+     440,
+     -35.7,
+     9.36,
+     9.36,
+     0,
+     0
+    ],
+    [
+     415,
+     483.02,
+     0,
+     445,
+     -36.53,
+     9.37,
+     9.37,
+     0,
+     0
+    ],
+    [
+     420,
+     488.09,
+     0,
+     450,
+     -37.35,
+     9.37,
+     9.37,
+     0,
+     0
+    ],
+    [
+     425,
+     493.15,
+     0,
+     455,
+     -38.18,
+     9.37,
+     9.37,
+     0,
+     0
+    ],
+    [
+     430,
+     498.22,
+     0,
+     460,
+     -39,
+     9.36,
+     9.36,
+     0,
+     0
+    ],
+    [
+     435,
+     503.29,
+     0,
+     465,
+     -39.82,
+     9.37,
+     9.37,
+     0,
+     0
+    ],
+    [
+     440,
+     508.36,
+     0,
+     470,
+     -40.65,
+     9.37,
+     9.37,
+     0,
+     0
+    ],
+    [
+     445,
+     513.42,
+     0,
+     475,
+     -41.47,
+     9.37,
+     9.37,
+     0,
+     0
+    ],
+    [
+     450,
+     518.49,
+     0,
+     480,
+     -42.3,
+     9.36,
+     9.36,
+     0,
+     0
+    ],
+    [
+     455,
+     523.56,
+     0,
+     485,
+     -43.12,
+     9.37,
+     9.37,
+     0,
+     0
+    ],
+    [
+     460,
+     528.63,
+     0,
+     490,
+     -43.95,
+     9.37,
+     9.37,
+     0,
+     0
+    ],
+    [
+     465,
+     533.69,
+     0,
+     495,
+     -44.77,
+     9.37,
+     9.37,
+     0,
+     0
+    ],
+    [
+     470,
+     538.76,
+     0,
+     500,
+     -45.6,
+     9.37,
+     9.37,
+     0,
+     0
+    ],
+    [
+     475,
+     543.83,
+     0,
+     505,
+     -46.42,
+     9.37,
+     9.37,
+     0,
+     0
+    ],
+    [
+     480,
+     548.9,
+     0,
+     510,
+     -47.25,
+     9.37,
+     9.37,
+     0,
+     0
+    ],
+    [
+     485,
+     553.96,
+     0,
+     515,
+     -48.07,
+     9.37,
+     9.37,
+     0,
+     0
+    ],
+    [
+     490,
+     559.03,
+     0,
+     520,
+     -48.9,
+     9.37,
+     9.37,
+     0,
+     0
+    ],
+    [
+     495,
+     564.1,
+     0,
+     525,
+     -49.72,
+     9.37,
+     9.37,
+     0,
+     0
+    ],
+    [
+     500,
+     569.17,
+     0,
+     530,
+     -50.54,
+     9.37,
+     9.37,
+     0,
+     0
+    ],
+    [
+     505,
+     574.23,
+     0,
+     535,
+     -51.37,
+     9.37,
+     9.37,
+     0,
+     0
+    ],
+    [
+     510,
+     579.3,
+     0,
+     540,
+     -52.19,
+     9.37,
+     9.37,
+     0,
+     0
+    ],
+    [
+     515,
+     584.37,
+     0,
+     545,
+     -53.02,
+     9.37,
+     9.37,
+     0,
+     0
+    ],
+    [
+     520,
+     589.44,
+     0,
+     550,
+     -53.84,
+     9.37,
+     9.37,
+     0,
+     0
+    ],
+    [
+     525,
+     594.5,
+     0,
+     555,
+     -54.67,
+     9.37,
+     9.37,
+     0,
+     0
+    ],
+    [
+     530,
+     599.57,
+     0,
+     560,
+     -55.49,
+     9.37,
+     9.37,
+     0,
+     0
+    ],
+    [
+     535,
+     604.64,
+     0,
+     565,
+     -56.32,
+     9.37,
+     9.37,
+     0,
+     0
+    ],
+    [
+     540,
+     609.71,
+     0,
+     570,
+     -57.14,
+     9.37,
+     9.37,
+     0,
+     0
+    ],
+    [
+     545,
+     614.78,
+     0,
+     575,
+     -57.97,
+     9.37,
+     9.37,
+     0,
+     0
+    ],
+    [
+     550,
+     619.84,
+     0,
+     580,
+     -58.79,
+     9.37,
+     9.37,
+     0,
+     0
+    ],
+    [
+     555,
+     624.91,
+     0,
+     585,
+     -59.62,
+     9.37,
+     9.37,
+     0,
+     0
+    ],
+    [
+     560,
+     629.98,
+     0,
+     590,
+     -60.44,
+     9.37,
+     9.37,
+     0,
+     0
+    ],
+    [
+     565,
+     635.02,
+     0,
+     595,
+     -61.12,
+     3.8,
+     3.8,
+     0,
+     0
+    ],
+    [
+     570,
+     640.02,
+     0,
+     600,
+     -61.05,
+     5.33,
+     -5.33,
+     0,
+     180
+    ],
+    [
+     575,
+     645.1,
+     0,
+     605,
+     -60.18,
+     14.45,
+     -14.45,
+     0,
+     180
+    ],
+    [
+     580,
+     650.34,
+     0,
+     610,
+     -58.61,
+     18,
+     -18,
+     0,
+     180
+    ],
+    [
+     585,
+     655.6,
+     0,
+     615,
+     -56.99,
+     18,
+     -18,
+     0,
+     180
+    ],
+    [
+     590,
+     660.85,
+     0,
+     620,
+     -55.37,
+     18,
+     -18,
+     0,
+     180
+    ],
+    [
+     595,
+     666.11,
+     0,
+     625,
+     -53.74,
+     18,
+     -18,
+     0,
+     180
+    ],
+    [
+     600,
+     671.37,
+     0,
+     630,
+     -52.12,
+     18,
+     -18,
+     0,
+     180
+    ],
+    [
+     605,
+     676.63,
+     0,
+     635,
+     -50.49,
+     18,
+     -18,
+     0,
+     180
+    ],
+    [
+     610,
+     681.88,
+     0,
+     640,
+     -48.87,
+     18,
+     -18,
+     0,
+     180
+    ],
+    [
+     615,
+     687.14,
+     0,
+     645,
+     -47.24,
+     18,
+     -18,
+     0,
+     180
+    ],
+    [
+     620,
+     692.4,
+     0,
+     650,
+     -45.62,
+     18,
+     -18,
+     0,
+     180
+    ],
+    [
+     625,
+     697.65,
+     0,
+     655,
+     -43.99,
+     18,
+     -18,
+     0,
+     180
+    ],
+    [
+     630,
+     702.91,
+     0,
+     660,
+     -42.37,
+     18,
+     -18,
+     0,
+     180
+    ],
+    [
+     635,
+     708.17,
+     0,
+     665,
+     -40.74,
+     18,
+     -18,
+     0,
+     180
+    ],
+    [
+     640,
+     713.38,
+     0,
+     670,
+     -39.26,
+     13.09,
+     -13.09,
+     0,
+     180
+    ],
+    [
+     645,
+     718.45,
+     0,
+     675,
+     -38.46,
+     5.05,
+     -5.05,
+     0,
+     180
+    ],
+    [
+     650,
+     723.45,
+     0,
+     680,
+     -38.37,
+     2.6,
+     2.6,
+     0,
+     0
+    ],
+    [
+     655,
+     728.46,
+     0,
+     685,
+     -38.7,
+     4.59,
+     4.59,
+     0,
+     0
+    ],
+    [
+     660,
+     733.48,
+     0,
+     690,
+     -39.17,
+     6.18,
+     6.18,
+     0,
+     0
+    ],
+    [
+     665,
+     738.52,
+     0,
+     695,
+     -39.78,
+     7.77,
+     7.77,
+     0,
+     0
+    ],
+    [
+     670,
+     743.58,
+     0,
+     700,
+     -40.54,
+     9.27,
+     9.27,
+     0,
+     0
+    ],
+    [
+     675,
+     748.64,
+     0,
+     705,
+     -41.36,
+     9.37,
+     9.37,
+     0,
+     0
+    ],
+    [
+     680,
+     753.71,
+     0,
+     710,
+     -42.19,
+     9.37,
+     9.37,
+     0,
+     0
+    ],
+    [
+     685,
+     758.78,
+     0,
+     715,
+     -43.01,
+     9.37,
+     9.37,
+     0,
+     0
+    ],
+    [
+     690,
+     763.85,
+     0,
+     720,
+     -43.84,
+     9.37,
+     9.37,
+     0,
+     0
+    ],
+    [
+     695,
+     768.91,
+     0,
+     725,
+     -44.66,
+     9.37,
+     9.37,
+     0,
+     0
+    ],
+    [
+     700,
+     773.98,
+     0,
+     730,
+     -45.48,
+     9.37,
+     9.37,
+     0,
+     0
+    ],
+    [
+     705,
+     779.05,
+     0,
+     735,
+     -46.31,
+     9.37,
+     9.37,
+     0,
+     0
+    ],
+    [
+     710,
+     784.12,
+     0,
+     740,
+     -47.13,
+     9.37,
+     9.37,
+     0,
+     0
+    ],
+    [
+     715,
+     789.18,
+     0,
+     745,
+     -47.96,
+     9.37,
+     9.37,
+     0,
+     0
+    ],
+    [
+     720,
+     794.25,
+     0,
+     750,
+     -48.78,
+     9.37,
+     9.37,
+     0,
+     0
+    ],
+    [
+     725,
+     799.32,
+     0,
+     755,
+     -49.61,
+     9.37,
+     9.37,
+     0,
+     0
+    ],
+    [
+     730,
+     804.39,
+     0,
+     760,
+     -50.43,
+     9.36,
+     9.36,
+     0,
+     0
+    ],
+    [
+     735,
+     809.45,
+     0,
+     765,
+     -51.26,
+     9.37,
+     9.37,
+     0,
+     0
+    ],
+    [
+     740,
+     814.52,
+     0,
+     770,
+     -52.08,
+     9.37,
+     9.37,
+     0,
+     0
+    ],
+    [
+     745,
+     819.59,
+     0,
+     775,
+     -52.91,
+     9.37,
+     9.37,
+     0,
+     0
+    ],
+    [
+     750,
+     824.66,
+     0,
+     780,
+     -53.73,
+     9.36,
+     9.36,
+     0,
+     0
+    ],
+    [
+     755,
+     829.72,
+     0,
+     785,
+     -54.56,
+     9.37,
+     9.37,
+     0,
+     0
+    ],
+    [
+     760,
+     834.79,
+     0,
+     790,
+     -55.38,
+     9.37,
+     9.37,
+     0,
+     0
+    ],
+    [
+     765,
+     839.86,
+     0,
+     795,
+     -56.2,
+     9.37,
+     9.37,
+     0,
+     0
+    ],
+    [
+     770,
+     844.93,
+     0,
+     800,
+     -57.03,
+     9.36,
+     9.36,
+     0,
+     0
+    ],
+    [
+     775,
+     849.99,
+     0,
+     805,
+     -57.85,
+     9.37,
+     9.37,
+     0,
+     0
+    ],
+    [
+     780,
+     855.06,
+     0,
+     810,
+     -58.68,
+     9.37,
+     9.37,
+     0,
+     0
+    ],
+    [
+     785,
+     860.13,
+     0,
+     815,
+     -59.5,
+     9.37,
+     9.37,
+     0,
+     0
+    ],
+    [
+     790,
+     865.2,
+     0,
+     820,
+     -60.33,
+     9.36,
+     9.36,
+     0,
+     0
+    ],
+    [
+     795,
+     870.26,
+     0,
+     825,
+     -61.15,
+     9.37,
+     9.37,
+     0,
+     0
+    ],
+    [
+     800,
+     875.33,
+     0,
+     830,
+     -61.98,
+     9.37,
+     9.37,
+     0,
+     0
+    ],
+    [
+     805,
+     880.38,
+     0,
+     835,
+     -62.7,
+     4.86,
+     4.86,
+     0,
+     0
+    ],
+    [
+     810,
+     885.38,
+     0,
+     840,
+     -62.73,
+     4.27,
+     -4.27,
+     0,
+     180
+    ],
+    [
+     815,
+     890.44,
+     0,
+     845,
+     -61.95,
+     13.39,
+     -13.39,
+     0,
+     180
+    ],
+    [
+     820,
+     895.67,
+     0,
+     850,
+     -60.44,
+     18,
+     -18,
+     0,
+     180
+    ],
+    [
+     825,
+     900.93,
+     0,
+     855,
+     -58.81,
+     18,
+     -18,
+     0,
+     180
+    ],
+    [
+     830,
+     906.18,
+     0,
+     860,
+     -57.19,
+     18,
+     -18,
+     0,
+     180
+    ],
+    [
+     835,
+     911.44,
+     0,
+     865,
+     -55.56,
+     18,
+     -18,
+     0,
+     180
+    ],
+    [
+     840,
+     916.7,
+     0,
+     870,
+     -53.94,
+     18,
+     -18,
+     0,
+     180
+    ],
+    [
+     845,
+     921.96,
+     0,
+     875,
+     -52.31,
+     18,
+     -18,
+     0,
+     180
+    ],
+    [
+     850,
+     927.21,
+     0,
+     880,
+     -50.69,
+     18,
+     -18,
+     0,
+     180
+    ],
+    [
+     855,
+     932.47,
+     0,
+     885,
+     -49.06,
+     18,
+     -18,
+     0,
+     180
+    ],
+    [
+     860,
+     937.73,
+     0,
+     890,
+     -47.44,
+     18,
+     -18,
+     0,
+     180
+    ],
+    [
+     865,
+     942.98,
+     0,
+     895,
+     -45.82,
+     18,
+     -18,
+     0,
+     180
+    ],
+    [
+     870,
+     948.24,
+     0,
+     900,
+     -44.19,
+     18,
+     -18,
+     0,
+     180
+    ],
+    [
+     875,
+     953.5,
+     0,
+     905,
+     -42.57,
+     18,
+     -18,
+     0,
+     180
+    ],
+    [
+     880,
+     958.73,
+     0,
+     910,
+     -41.04,
+     13.84,
+     -13.84,
+     0,
+     180
+    ],
+    [
+     885,
+     963.8,
+     0,
+     915,
+     -40.19,
+     5.42,
+     -5.42,
+     0,
+     180
+    ],
+    [
+     890,
+     968.8,
+     0,
+     920,
+     -40.08,
+     2.62,
+     2.62,
+     0,
+     0
+    ],
+    [
+     895,
+     973.81,
+     0,
+     925,
+     -40.45,
+     5.34,
+     5.34,
+     0,
+     0
+    ],
+    [
+     900,
+     978.85,
+     0,
+     930,
+     -41.02,
+     7.67,
+     7.67,
+     0,
+     0
+    ],
+    [
+     905,
+     983.91,
+     0,
+     935,
+     -41.8,
+     10.01,
+     10.01,
+     0,
+     0
+    ],
+    [
+     910,
+     989,
+     0,
+     940,
+     -42.78,
+     12.2,
+     12.2,
+     0,
+     0
+    ],
+    [
+     915,
+     994.12,
+     0,
+     945,
+     -43.88,
+     12.34,
+     12.34,
+     0,
+     0
+    ],
+    [
+     920,
+     999.24,
+     0,
+     950,
+     -44.97,
+     12.34,
+     12.34,
+     0,
+     0
+    ],
+    [
+     925,
+     1004.36,
+     0,
+     955,
+     -46.07,
+     12.34,
+     12.34,
+     0,
+     0
+    ],
+    [
+     930,
+     1009.48,
+     0,
+     960,
+     -47.16,
+     12.34,
+     12.34,
+     0,
+     0
+    ],
+    [
+     935,
+     1014.59,
+     0,
+     965,
+     -48.25,
+     12.34,
+     12.34,
+     0,
+     0
+    ],
+    [
+     940,
+     1019.71,
+     0,
+     970,
+     -49.35,
+     12.34,
+     12.34,
+     0,
+     0
+    ],
+    [
+     945,
+     1024.83,
+     0,
+     975,
+     -50.44,
+     12.34,
+     12.34,
+     0,
+     0
+    ],
+    [
+     950,
+     1029.95,
+     0,
+     980,
+     -51.53,
+     12.34,
+     12.34,
+     0,
+     0
+    ],
+    [
+     955,
+     1035.07,
+     0,
+     985,
+     -52.63,
+     12.34,
+     12.34,
+     0,
+     0
+    ],
+    [
+     960,
+     1040.18,
+     0,
+     990,
+     -53.72,
+     12.34,
+     12.34,
+     0,
+     0
+    ],
+    [
+     965,
+     1045.3,
+     0,
+     995,
+     -54.82,
+     12.34,
+     12.34,
+     0,
+     0
+    ],
+    [
+     970,
+     1050.42,
+     0,
+     1000,
+     -55.91,
+     12.34,
+     12.34,
+     0,
+     0
+    ],
+    [
+     975,
+     1055.54,
+     0,
+     1005,
+     -57,
+     12.34,
+     12.34,
+     0,
+     0
+    ],
+    [
+     980,
+     1060.66,
+     0,
+     1010,
+     -58.1,
+     12.34,
+     12.34,
+     0,
+     0
+    ],
+    [
+     985,
+     1065.78,
+     0,
+     1015,
+     -59.19,
+     12.34,
+     12.34,
+     0,
+     0
+    ],
+    [
+     990,
+     1070.89,
+     0,
+     1020,
+     -60.29,
+     12.34,
+     12.34,
+     0,
+     0
+    ],
+    [
+     995,
+     1076.01,
+     0,
+     1025,
+     -61.38,
+     12.34,
+     12.34,
+     0,
+     0
+    ],
+    [
+     1000,
+     1081.13,
+     0,
+     1030,
+     -62.47,
+     12.34,
+     12.34,
+     0,
+     0
+    ],
+    [
+     1005,
+     1086.25,
+     0,
+     1035,
+     -63.57,
+     12.34,
+     12.34,
+     0,
+     0
+    ],
+    [
+     1010,
+     1091.37,
+     0,
+     1040,
+     -64.66,
+     12.34,
+     12.34,
+     0,
+     0
+    ],
+    [
+     1015,
+     1096.49,
+     0,
+     1045,
+     -65.76,
+     12.34,
+     12.34,
+     0,
+     0
+    ],
+    [
+     1020,
+     1101.6,
+     0,
+     1050,
+     -66.85,
+     12.34,
+     12.34,
+     0,
+     0
+    ],
+    [
+     1025,
+     1106.72,
+     0,
+     1055,
+     -67.94,
+     12.34,
+     12.34,
+     0,
+     0
+    ],
+    [
+     1030,
+     1111.84,
+     0,
+     1060,
+     -69.04,
+     12.34,
+     12.34,
+     0,
+     0
+    ],
+    [
+     1035,
+     1116.96,
+     0,
+     1065,
+     -70.13,
+     12.34,
+     12.34,
+     0,
+     0
+    ],
+    [
+     1040,
+     1122.08,
+     0,
+     1070,
+     -71.23,
+     12.34,
+     12.34,
+     0,
+     0
+    ],
+    [
+     1045,
+     1127.2,
+     0,
+     1075,
+     -72.32,
+     12.34,
+     12.34,
+     0,
+     0
+    ],
+    [
+     1050,
+     1132.31,
+     0,
+     1080,
+     -73.41,
+     12.34,
+     12.34,
+     0,
+     0
+    ],
+    [
+     1055,
+     1137.43,
+     0,
+     1085,
+     -74.51,
+     12.34,
+     12.34,
+     0,
+     0
+    ],
+    [
+     1060,
+     1142.55,
+     0,
+     1090,
+     -75.6,
+     12.34,
+     12.34,
+     0,
+     0
+    ],
+    [
+     1065,
+     1147.67,
+     0,
+     1095,
+     -76.7,
+     12.34,
+     12.34,
+     0,
+     0
+    ],
+    [
+     1070,
+     1152.79,
+     0,
+     1100,
+     -77.79,
+     12.34,
+     12.34,
+     0,
+     0
+    ],
+    [
+     1075,
+     1157.9,
+     0,
+     1105,
+     -78.88,
+     12.34,
+     12.34,
+     0,
+     0
+    ],
+    [
+     1080,
+     1163.02,
+     0,
+     1110,
+     -79.98,
+     12.34,
+     12.34,
+     0,
+     0
+    ],
+    [
+     1085,
+     1168.14,
+     0,
+     1115,
+     -81.07,
+     12.34,
+     12.34,
+     0,
+     0
+    ],
+    [
+     1090,
+     1173.26,
+     0,
+     1120,
+     -82.16,
+     12.34,
+     12.34,
+     0,
+     0
+    ],
+    [
+     1095,
+     1178.38,
+     0,
+     1125,
+     -83.26,
+     12.34,
+     12.34,
+     0,
+     0
+    ],
+    [
+     1100,
+     1183.5,
+     0,
+     1130,
+     -84.35,
+     12.34,
+     12.34,
+     0,
+     0
+    ],
+    [
+     1105,
+     1188.62,
+     0,
+     1135,
+     -85.45,
+     12.34,
+     12.34,
+     0,
+     0
+    ],
+    [
+     1110,
+     1193.73,
+     0,
+     1140,
+     -86.54,
+     12.34,
+     12.34,
+     0,
+     0
+    ],
+    [
+     1115,
+     1198.85,
+     0,
+     1145,
+     -87.63,
+     12.34,
+     12.34,
+     0,
+     0
+    ],
+    [
+     1120,
+     1203.97,
+     0,
+     1150,
+     -88.73,
+     12.34,
+     12.34,
+     0,
+     0
+    ],
+    [
+     1125,
+     1209.09,
+     0,
+     1155,
+     -89.82,
+     12.34,
+     12.34,
+     0,
+     0
+    ],
+    [
+     1130,
+     1214.21,
+     0,
+     1160,
+     -90.92,
+     12.34,
+     12.34,
+     0,
+     0
+    ],
+    [
+     1135,
+     1219.32,
+     0,
+     1165,
+     -92.01,
+     12.34,
+     12.34,
+     0,
+     0
+    ],
+    [
+     1140,
+     1224.44,
+     0,
+     1170,
+     -93.1,
+     12.34,
+     12.34,
+     0,
+     0
+    ],
+    [
+     1145,
+     1229.56,
+     0,
+     1175,
+     -94.2,
+     12.34,
+     12.34,
+     0,
+     0
+    ],
+    [
+     1150,
+     1234.68,
+     0,
+     1180,
+     -95.29,
+     12.34,
+     12.34,
+     0,
+     0
+    ],
+    [
+     1155,
+     1239.8,
+     0,
+     1185,
+     -96.39,
+     12.34,
+     12.34,
+     0,
+     0
+    ],
+    [
+     1160,
+     1244.92,
+     0,
+     1190,
+     -97.48,
+     12.34,
+     12.34,
+     0,
+     0
+    ],
+    [
+     1165,
+     1250.03,
+     0,
+     1195,
+     -98.57,
+     12.34,
+     12.34,
+     0,
+     0
+    ],
+    [
+     1170,
+     1255.15,
+     0,
+     1200,
+     -99.67,
+     12.34,
+     12.34,
+     0,
+     0
+    ],
+    [
+     1175,
+     1260.27,
+     0,
+     1205,
+     -100.76,
+     12.34,
+     12.34,
+     0,
+     0
+    ],
+    [
+     1180,
+     1265.39,
+     0,
+     1210,
+     -101.86,
+     12.34,
+     12.34,
+     0,
+     0
+    ],
+    [
+     1185,
+     1270.51,
+     0,
+     1215,
+     -102.95,
+     12.34,
+     12.34,
+     0,
+     0
+    ],
+    [
+     1190,
+     1275.59,
+     0,
+     1220,
+     -103.89,
+     6.33,
+     6.33,
+     0,
+     0
+    ],
+    [
+     1195,
+     1280.6,
+     0,
+     1225,
+     -104,
+     3.78,
+     -3.78,
+     0,
+     180
+    ],
+    [
+     1200,
+     1285.66,
+     0,
+     1230,
+     -103.22,
+     13.9,
+     -13.9,
+     0,
+     180
+    ],
+    [
+     1205,
+     1290.89,
+     0,
+     1235,
+     -101.67,
+     18,
+     -18,
+     0,
+     180
+    ],
+    [
+     1210,
+     1296.15,
+     0,
+     1240,
+     -100.04,
+     18,
+     -18,
+     0,
+     180
+    ],
+    [
+     1215,
+     1301.41,
+     0,
+     1245,
+     -98.42,
+     18,
+     -18,
+     0,
+     180
+    ],
+    [
+     1220,
+     1306.66,
+     0,
+     1250,
+     -96.79,
+     18,
+     -18,
+     0,
+     180
+    ],
+    [
+     1225,
+     1311.92,
+     0,
+     1255,
+     -95.17,
+     18,
+     -18,
+     0,
+     180
+    ],
+    [
+     1230,
+     1317.18,
+     0,
+     1260,
+     -93.55,
+     18,
+     -18,
+     0,
+     180
+    ],
+    [
+     1235,
+     1322.44,
+     0,
+     1265,
+     -91.92,
+     18,
+     -18,
+     0,
+     180
+    ],
+    [
+     1240,
+     1327.69,
+     0,
+     1270,
+     -90.3,
+     18,
+     -18,
+     0,
+     180
+    ],
+    [
+     1245,
+     1332.95,
+     0,
+     1275,
+     -88.67,
+     18,
+     -18,
+     0,
+     180
+    ],
+    [
+     1250,
+     1338.21,
+     0,
+     1280,
+     -87.05,
+     18,
+     -18,
+     0,
+     180
+    ],
+    [
+     1255,
+     1343.47,
+     0,
+     1285,
+     -85.42,
+     18,
+     -18,
+     0,
+     180
+    ],
+    [
+     1260,
+     1348.72,
+     0,
+     1290,
+     -83.8,
+     18,
+     -18,
+     0,
+     180
+    ],
+    [
+     1265,
+     1353.94,
+     0,
+     1295,
+     -82.31,
+     13.19,
+     -13.19,
+     0,
+     180
+    ],
+    [
+     1270,
+     1359,
+     0,
+     1300,
+     -81.5,
+     5.1,
+     -5.1,
+     0,
+     180
+    ],
+    [
+     1275,
+     1364,
+     0,
+     1305,
+     -81.41,
+     2.64,
+     2.64,
+     0,
+     0
+    ],
+    [
+     1280,
+     1369.02,
+     0,
+     1310,
+     -81.77,
+     5.34,
+     5.34,
+     0,
+     0
+    ],
+    [
+     1285,
+     1374.05,
+     0,
+     1315,
+     -82.34,
+     7.67,
+     7.67,
+     0,
+     0
+    ],
+    [
+     1290,
+     1379.11,
+     0,
+     1320,
+     -83.12,
+     10.01,
+     10.01,
+     0,
+     0
+    ],
+    [
+     1295,
+     1384.21,
+     0,
+     1325,
+     -84.11,
+     12.2,
+     12.2,
+     0,
+     0
+    ],
+    [
+     1300,
+     1389.32,
+     0,
+     1330,
+     -85.2,
+     12.34,
+     12.34,
+     0,
+     0
+    ],
+    [
+     1305,
+     1394.44,
+     0,
+     1335,
+     -86.3,
+     12.34,
+     12.34,
+     0,
+     0
+    ],
+    [
+     1310,
+     1399.56,
+     0,
+     1340,
+     -87.39,
+     12.34,
+     12.34,
+     0,
+     0
+    ],
+    [
+     1315,
+     1404.68,
+     0,
+     1345,
+     -88.48,
+     12.34,
+     12.34,
+     0,
+     0
+    ],
+    [
+     1320,
+     1409.8,
+     0,
+     1350,
+     -89.58,
+     12.34,
+     12.34,
+     0,
+     0
+    ],
+    [
+     1325,
+     1414.92,
+     0,
+     1355,
+     -90.67,
+     12.34,
+     12.34,
+     0,
+     0
+    ],
+    [
+     1330,
+     1420.04,
+     0,
+     1360,
+     -91.77,
+     12.34,
+     12.34,
+     0,
+     0
+    ],
+    [
+     1335,
+     1425.15,
+     0,
+     1365,
+     -92.86,
+     12.34,
+     12.34,
+     0,
+     0
+    ],
+    [
+     1340,
+     1430.27,
+     0,
+     1370,
+     -93.95,
+     12.34,
+     12.34,
+     0,
+     0
+    ],
+    [
+     1345,
+     1435.39,
+     0,
+     1375,
+     -95.05,
+     12.34,
+     12.34,
+     0,
+     0
+    ],
+    [
+     1350,
+     1440.51,
+     0,
+     1380,
+     -96.14,
+     12.34,
+     12.34,
+     0,
+     0
+    ],
+    [
+     1355,
+     1445.62,
+     0,
+     1385,
+     -97.23,
+     12.34,
+     12.34,
+     0,
+     0
+    ],
+    [
+     1360,
+     1450.74,
+     0,
+     1390,
+     -98.33,
+     12.34,
+     12.34,
+     0,
+     0
+    ],
+    [
+     1365,
+     1455.86,
+     0,
+     1395,
+     -99.42,
+     12.34,
+     12.34,
+     0,
+     0
+    ],
+    [
+     1370,
+     1460.98,
+     0,
+     1400,
+     -100.52,
+     12.34,
+     12.34,
+     0,
+     0
+    ],
+    [
+     1375,
+     1466.1,
+     0,
+     1405,
+     -101.61,
+     12.34,
+     12.34,
+     0,
+     0
+    ],
+    [
+     1380,
+     1471.22,
+     0,
+     1410,
+     -102.7,
+     12.34,
+     12.34,
+     0,
+     0
+    ],
+    [
+     1385,
+     1476.34,
+     0,
+     1415,
+     -103.8,
+     12.34,
+     12.34,
+     0,
+     0
+    ],
+    [
+     1390,
+     1481.45,
+     0,
+     1420,
+     -104.89,
+     12.34,
+     12.34,
+     0,
+     0
+    ],
+    [
+     1395,
+     1486.57,
+     0,
+     1425,
+     -105.99,
+     12.34,
+     12.34,
+     0,
+     0
+    ],
+    [
+     1400,
+     1491.69,
+     0,
+     1430,
+     -107.08,
+     12.34,
+     12.34,
+     0,
+     0
+    ],
+    [
+     1405,
+     1496.81,
+     0,
+     1435,
+     -108.17,
+     12.34,
+     12.34,
+     0,
+     0
+    ],
+    [
+     1410,
+     1501.93,
+     0,
+     1440,
+     -109.27,
+     12.34,
+     12.34,
+     0,
+     0
+    ],
+    [
+     1415,
+     1507.04,
+     0,
+     1445,
+     -110.36,
+     12.34,
+     12.34,
+     0,
+     0
+    ],
+    [
+     1420,
+     1512.16,
+     0,
+     1450,
+     -111.46,
+     12.34,
+     12.34,
+     0,
+     0
+    ],
+    [
+     1425,
+     1517.28,
+     0,
+     1455,
+     -112.55,
+     12.34,
+     12.34,
+     0,
+     0
+    ],
+    [
+     1430,
+     1522.4,
+     0,
+     1460,
+     -113.64,
+     12.34,
+     12.34,
+     0,
+     0
+    ],
+    [
+     1435,
+     1527.52,
+     0,
+     1465,
+     -114.74,
+     12.34,
+     12.34,
+     0,
+     0
+    ],
+    [
+     1440,
+     1532.64,
+     0,
+     1470,
+     -115.83,
+     12.34,
+     12.34,
+     0,
+     0
+    ],
+    [
+     1445,
+     1537.76,
+     0,
+     1475,
+     -116.93,
+     12.34,
+     12.34,
+     0,
+     0
+    ],
+    [
+     1450,
+     1542.87,
+     0,
+     1480,
+     -118.02,
+     12.34,
+     12.34,
+     0,
+     0
+    ],
+    [
+     1455,
+     1547.99,
+     0,
+     1485,
+     -119.11,
+     12.34,
+     12.34,
+     0,
+     0
+    ],
+    [
+     1460,
+     1553.11,
+     0,
+     1490,
+     -120.21,
+     12.34,
+     12.34,
+     0,
+     0
+    ],
+    [
+     1465,
+     1558.23,
+     0,
+     1495,
+     -121.3,
+     12.34,
+     12.34,
+     0,
+     0
+    ],
+    [
+     1470,
+     1563.35,
+     0,
+     1500,
+     -122.4,
+     12.34,
+     12.34,
+     0,
+     0
+    ],
+    [
+     1475,
+     1568.46,
+     0,
+     1505,
+     -123.49,
+     12.34,
+     12.34,
+     0,
+     0
+    ],
+    [
+     1480,
+     1573.58,
+     0,
+     1510,
+     -124.58,
+     12.34,
+     12.34,
+     0,
+     0
+    ],
+    [
+     1485,
+     1578.67,
+     0,
+     1515,
+     -125.54,
+     6.74,
+     6.74,
+     0,
+     0
+    ],
+    [
+     1490,
+     1583.68,
+     0,
+     1520,
+     -125.68,
+     3.38,
+     -3.38,
+     0,
+     180
+    ],
+    [
+     1495,
+     1588.73,
+     0,
+     1525,
+     -124.94,
+     13.5,
+     -13.5,
+     0,
+     180
+    ],
+    [
+     1500,
+     1593.96,
+     0,
+     1530,
+     -123.41,
+     18,
+     -18,
+     0,
+     180
+    ],
+    [
+     1505,
+     1599.21,
+     0,
+     1535,
+     -121.79,
+     18,
+     -18,
+     0,
+     180
+    ],
+    [
+     1510,
+     1604.47,
+     0,
+     1540,
+     -120.16,
+     18,
+     -18,
+     0,
+     180
+    ],
+    [
+     1515,
+     1609.73,
+     0,
+     1545,
+     -118.54,
+     18,
+     -18,
+     0,
+     180
+    ],
+    [
+     1520,
+     1614.99,
+     0,
+     1550,
+     -116.91,
+     18,
+     -18,
+     0,
+     180
+    ],
+    [
+     1525,
+     1620.24,
+     0,
+     1555,
+     -115.29,
+     18,
+     -18,
+     0,
+     180
+    ],
+    [
+     1530,
+     1625.5,
+     0,
+     1560,
+     -113.66,
+     18,
+     -18,
+     0,
+     180
+    ],
+    [
+     1535,
+     1630.76,
+     0,
+     1565,
+     -112.04,
+     18,
+     -18,
+     0,
+     180
+    ],
+    [
+     1540,
+     1636.02,
+     0,
+     1570,
+     -110.41,
+     18,
+     -18,
+     0,
+     180
+    ],
+    [
+     1545,
+     1641.27,
+     0,
+     1575,
+     -108.79,
+     18,
+     -18,
+     0,
+     180
+    ],
+    [
+     1550,
+     1646.53,
+     0,
+     1580,
+     -107.16,
+     18,
+     -18,
+     0,
+     180
+    ],
+    [
+     1555,
+     1651.79,
+     0,
+     1585,
+     -105.54,
+     18,
+     -18,
+     0,
+     180
+    ],
+    [
+     1560,
+     1657.01,
+     0,
+     1590,
+     -104.03,
+     13.45,
+     -13.45,
+     0,
+     180
+    ],
+    [
+     1565,
+     1662.08,
+     0,
+     1595,
+     -103.21,
+     5.22,
+     -5.22,
+     0,
+     180
+    ],
+    [
+     1570,
+     1667.08,
+     0,
+     1600,
+     -103.11,
+     2.63,
+     2.63,
+     0,
+     0
+    ],
+    [
+     1575,
+     1672.09,
+     0,
+     1605,
+     -103.48,
+     5.34,
+     5.34,
+     0,
+     0
+    ],
+    [
+     1580,
+     1677.13,
+     0,
+     1610,
+     -104.05,
+     7.67,
+     7.67,
+     0,
+     0
+    ],
+    [
+     1585,
+     1682.19,
+     0,
+     1615,
+     -104.83,
+     10.01,
+     10.01,
+     0,
+     0
+    ],
+    [
+     1590,
+     1687.28,
+     0,
+     1620,
+     -105.81,
+     12.2,
+     12.2,
+     0,
+     0
+    ],
+    [
+     1595,
+     1692.4,
+     0,
+     1625,
+     -106.91,
+     12.34,
+     12.34,
+     0,
+     0
+    ],
+    [
+     1600,
+     1697.52,
+     0,
+     1630,
+     -108,
+     12.34,
+     12.34,
+     0,
+     0
+    ],
+    [
+     1605,
+     1702.64,
+     0,
+     1635,
+     -109.1,
+     12.34,
+     12.34,
+     0,
+     0
+    ],
+    [
+     1610,
+     1707.76,
+     0,
+     1640,
+     -110.19,
+     12.34,
+     12.34,
+     0,
+     0
+    ],
+    [
+     1615,
+     1712.87,
+     0,
+     1645,
+     -111.28,
+     12.34,
+     12.34,
+     0,
+     0
+    ],
+    [
+     1620,
+     1717.99,
+     0,
+     1650,
+     -112.38,
+     12.34,
+     12.34,
+     0,
+     0
+    ],
+    [
+     1625,
+     1723.11,
+     0,
+     1655,
+     -113.47,
+     12.34,
+     12.34,
+     0,
+     0
+    ],
+    [
+     1630,
+     1728.23,
+     0,
+     1660,
+     -114.56,
+     12.34,
+     12.34,
+     0,
+     0
+    ],
+    [
+     1635,
+     1733.35,
+     0,
+     1665,
+     -115.66,
+     12.34,
+     12.34,
+     0,
+     0
+    ],
+    [
+     1640,
+     1738.46,
+     0,
+     1670,
+     -116.75,
+     12.34,
+     12.34,
+     0,
+     0
+    ],
+    [
+     1645,
+     1743.58,
+     0,
+     1675,
+     -117.85,
+     12.34,
+     12.34,
+     0,
+     0
+    ],
+    [
+     1650,
+     1748.7,
+     0,
+     1680,
+     -118.94,
+     12.34,
+     12.34,
+     0,
+     0
+    ],
+    [
+     1655,
+     1753.82,
+     0,
+     1685,
+     -120.03,
+     12.34,
+     12.34,
+     0,
+     0
+    ],
+    [
+     1660,
+     1758.94,
+     0,
+     1690,
+     -121.13,
+     12.34,
+     12.34,
+     0,
+     0
+    ],
+    [
+     1665,
+     1764.06,
+     0,
+     1695,
+     -122.22,
+     12.34,
+     12.34,
+     0,
+     0
+    ],
+    [
+     1670,
+     1769.18,
+     0,
+     1700,
+     -123.32,
+     12.34,
+     12.34,
+     0,
+     0
+    ],
+    [
+     1675,
+     1774.29,
+     0,
+     1705,
+     -124.41,
+     12.34,
+     12.34,
+     0,
+     0
+    ],
+    [
+     1680,
+     1779.41,
+     0,
+     1710,
+     -125.5,
+     12.34,
+     12.34,
+     0,
+     0
+    ],
+    [
+     1685,
+     1784.53,
+     0,
+     1715,
+     -126.6,
+     12.34,
+     12.34,
+     0,
+     0
+    ],
+    [
+     1690,
+     1789.65,
+     0,
+     1720,
+     -127.69,
+     12.34,
+     12.34,
+     0,
+     0
+    ],
+    [
+     1695,
+     1794.77,
+     0,
+     1725,
+     -128.79,
+     12.34,
+     12.34,
+     0,
+     0
+    ],
+    [
+     1700,
+     1799.88,
+     0,
+     1730,
+     -129.88,
+     12.34,
+     12.34,
+     0,
+     0
+    ],
+    [
+     1705,
+     1805,
+     0,
+     1735,
+     -130.97,
+     12.34,
+     12.34,
+     0,
+     0
+    ],
+    [
+     1710,
+     1810.12,
+     0,
+     1740,
+     -132.07,
+     12.34,
+     12.34,
+     0,
+     0
+    ],
+    [
+     1715,
+     1815.24,
+     0,
+     1745,
+     -133.16,
+     12.34,
+     12.34,
+     0,
+     0
+    ],
+    [
+     1720,
+     1820.36,
+     0,
+     1750,
+     -134.26,
+     12.34,
+     12.34,
+     0,
+     0
+    ],
+    [
+     1725,
+     1825.47,
+     0,
+     1755,
+     -135.3,
+     9,
+     9,
+     0,
+     0
+    ],
+    [
+     1730,
+     1830.48,
+     0,
+     1760,
+     -135.65,
+     1.12,
+     -1.12,
+     0,
+     180
+    ],
+    [
+     1735,
+     1835.51,
+     0,
+     1765,
+     -135.11,
+     11.24,
+     -11.24,
+     0,
+     180
+    ],
+    [
+     1740,
+     1840.7,
+     0,
+     1770,
+     -133.69,
+     18,
+     -18,
+     0,
+     180
+    ],
+    [
+     1745,
+     1845.96,
+     0,
+     1775,
+     -132.07,
+     18,
+     -18,
+     0,
+     180
+    ],
+    [
+     1750,
+     1851.22,
+     0,
+     1780,
+     -130.44,
+     18,
+     -18,
+     0,
+     180
+    ],
+    [
+     1755,
+     1856.48,
+     0,
+     1785,
+     -128.82,
+     18,
+     -18,
+     0,
+     180
+    ],
+    [
+     1760,
+     1861.73,
+     0,
+     1790,
+     -127.19,
+     18,
+     -18,
+     0,
+     180
+    ],
+    [
+     1765,
+     1866.99,
+     0,
+     1795,
+     -125.57,
+     18,
+     -18,
+     0,
+     180
+    ],
+    [
+     1770,
+     1872.25,
+     0,
+     1800,
+     -123.94,
+     18,
+     -18,
+     0,
+     180
+    ],
+    [
+     1775,
+     1877.5,
+     0,
+     1805,
+     -122.32,
+     18,
+     -18,
+     0,
+     180
+    ],
+    [
+     1780,
+     1882.76,
+     0,
+     1810,
+     -120.69,
+     18,
+     -18,
+     0,
+     180
+    ],
+    [
+     1785,
+     1888.02,
+     0,
+     1815,
+     -119.07,
+     18,
+     -18,
+     0,
+     180
+    ],
+    [
+     1790,
+     1893.28,
+     0,
+     1820,
+     -117.45,
+     18,
+     -18,
+     0,
+     180
+    ],
+    [
+     1795,
+     1898.53,
+     0,
+     1825,
+     -115.82,
+     18,
+     -18,
+     0,
+     180
+    ],
+    [
+     1800,
+     1903.78,
+     0,
+     1830,
+     -114.24,
+     15.03,
+     -15.03,
+     0,
+     180
+    ],
+    [
+     1805,
+     1908.86,
+     0,
+     1835,
+     -113.31,
+     6.01,
+     -6.01,
+     0,
+     180
+    ],
+    [
+     1810,
+     1913.87,
+     0,
+     1840,
+     -113.18,
+     2.39,
+     2.39,
+     0,
+     0
+    ],
+    [
+     1815,
+     1918.87,
+     0,
+     1845,
+     -113.41,
+     2.25,
+     2.25,
+     0,
+     0
+    ],
+    [
+     1820,
+     1923.87,
+     0,
+     1850,
+     -113.57,
+     1.5,
+     1.5,
+     0,
+     0
+    ],
+    [
+     1825,
+     1928.87,
+     0,
+     1855,
+     -113.67,
+     0.75,
+     0.75,
+     0,
+     0
+    ],
+    [
+     1830,
+     1933.87,
+     0,
+     1860,
+     -113.7,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     1835,
+     1938.87,
+     0,
+     1865,
+     -113.67,
+     0.75,
+     -0.75,
+     0,
+     180
+    ],
+    [
+     1840,
+     1943.88,
+     0,
+     1870,
+     -113.57,
+     1.5,
+     -1.5,
+     0,
+     180
+    ],
+    [
+     1845,
+     1948.88,
+     0,
+     1875,
+     -113.41,
+     2.25,
+     -2.25,
+     0,
+     180
+    ],
+    [
+     1850,
+     1953.88,
+     0,
+     1880,
+     -113.18,
+     3,
+     -3,
+     0,
+     180
+    ],
+    [
+     1855,
+     1958.89,
+     0,
+     1885,
+     -112.88,
+     3.75,
+     -3.75,
+     0,
+     180
+    ],
+    [
+     1860,
+     1963.91,
+     0,
+     1890,
+     -112.52,
+     4.5,
+     -4.5,
+     0,
+     180
+    ],
+    [
+     1865,
+     1968.92,
+     0,
+     1895,
+     -112.1,
+     5.25,
+     -5.25,
+     0,
+     180
+    ]
+   ]
+  }
+ },
+ "map": {
+  "name": "Arc track",
+  "kind": "test",
+  "status": "active",
+  "description": {
+   "question": "Can a player hold a round, continuous turn (not a corner and a traverse), and how hard is it at each radius and speed?",
+   "tests": "Holding an arc with −1/0/1 input, carve limit on a round line. Config groups: Steering, Grip.",
+   "layout": "6 segments, each an S of 4 arcs with no straights: every arc turns 100°, from 50° on one side of the fall line to 50° on the other. Rows: entry speed 17, 20 m/s. Columns: arc radius 40, 25, 16 m. Narrow 3 m gates on the arc line, one every 0.5 s of travel. One slope per row (at most 15°), set on the R 40 column.",
+   "howToUse": "Follow the arc without missing a gate. Hold the turn with short pulses rather than one long press. Rate each segment after it ends.",
+   "lookFor": "Whether a round arc feels possible and satisfying, and where it stops being carvable. Problems: you can only stay on the line with frantic tapping, or the line feels like corners no matter what you do.",
+   "feelAxes": "Turn authority, Flow, Readability, Agency"
+  },
+  "environment": {
+   "default": "packed",
+   "current": "packed",
+   "source": "map default"
+  },
+  "character": "base",
+  "grid": {
+   "rowTitle": "Entry speed",
+   "colTitle": "Arc radius",
+   "rows": [
+    "17 m/s",
+    "20 m/s"
+   ],
+   "cols": [
+    "R 40 m",
+    "R 25 m",
+    "R 16 m"
+   ],
+   "grades": [
+    {
+     "code": "C",
+     "color": "green",
+     "meaning": "arc ≥ 1.10 × the carve limit radius: clean carve with room"
+    },
+    {
+     "code": "E",
+     "color": "amber",
+     "meaning": "arc 1.00–1.10 × the limit: carvable, right at the edge"
+    },
+    {
+     "code": "S",
+     "color": "red",
+     "meaning": "arc tighter than the limit: a skid is forced"
+    }
+   ]
+  },
+  "slopes": {
+   "frozen": true,
+   "pitches": {
+    "row 17 m/s (on R 40 m)": 9.365,
+    "row 20 m/s (on R 40 m)": 12.341
+   },
+   "date": "2026-12-02",
+   "build": "phase-1k",
+   "source": "frozen from the phase 1j calibration (built-in default config, Base, packed snow)"
+  },
+  "calibration": [
+   {
+    "segment": "row 17 m/s (on R 40 m)",
+    "pitch": 9.365,
+    "meanSpeed": 17,
+    "minSpeed": 16.27,
+    "maxSpeed": 17.77,
+    "capped": false
+   },
+   {
+    "segment": "row 20 m/s (on R 40 m)",
+    "pitch": 12.341,
+    "meanSpeed": 20,
+    "minSpeed": 19.23,
+    "maxSpeed": 20.81,
+    "capped": false
+   }
+  ],
+  "parameters": {
+   "arcsPerSegment": 4,
+   "arcTurn": "100° (from 50° one side of the fall line to 50° the other)",
+   "gateWidth": 3,
+   "gateEvery": "0.5 s of travel at the row speed",
+   "pitchCap": 15,
+   "model": "margin = R / R_lim, R_lim = max(v² / carveGrip, v / steerRate); needed rate v / R; press duty = needed ÷ full-press rate",
+   "rows": [
+    {
+     "speed": 17,
+     "pitch": 9.365,
+     "capped": false,
+     "calibrationMeanSpeed": 17
+    },
+    {
+     "speed": 20,
+     "pitch": 12.341,
+     "capped": false,
+     "calibrationMeanSpeed": 20
+    }
+   ],
+   "cells": [
+    {
+     "segment": "a17-r40",
+     "gates": 33,
+     "margin": 2.77,
+     "grade": "C",
+     "edge": false,
+     "neededRate": 24.35,
+     "pressDuty": 0.19
+    },
+    {
+     "segment": "a17-r25",
+     "gates": 21,
+     "margin": 1.73,
+     "grade": "C",
+     "edge": false,
+     "neededRate": 38.96,
+     "pressDuty": 0.31
+    },
+    {
+     "segment": "a17-r16",
+     "gates": 13,
+     "margin": 1.11,
+     "grade": "C",
+     "edge": true,
+     "neededRate": 60.88,
+     "pressDuty": 0.48
+    },
+    {
+     "segment": "a20-r40",
+     "gates": 28,
+     "margin": 2,
+     "grade": "C",
+     "edge": false,
+     "neededRate": 28.65,
+     "pressDuty": 0.23
+    },
+    {
+     "segment": "a20-r25",
+     "gates": 17,
+     "margin": 1.25,
+     "grade": "C",
+     "edge": false,
+     "neededRate": 45.84,
+     "pressDuty": 0.36
+    },
+    {
+     "segment": "a20-r16",
+     "gates": 11,
+     "margin": 0.8,
+     "grade": "S",
+     "edge": false,
+     "neededRate": 71.62,
+     "pressDuty": 0.57
+    }
+   ]
+  },
+  "segments": [
+   {
+    "id": "a17-r40",
+    "index": 0,
+    "row": 0,
+    "col": 0,
+    "rowLabel": "17 m/s",
+    "colLabel": "arc R 40 m",
+    "spawn": {
+     "x": 7.813653319813575,
+     "z": 30,
+     "heading": 0.8792637546641252,
+     "speed": 17
+    },
+    "z0": 30,
+    "z1": 282.6487573998987,
+    "gateRange": [
+     0,
+     33
+    ],
+    "values": {
+     "speed": 17,
+     "radius": 40,
+     "gates": 33,
+     "gateSpacing": 8.5
+    },
+    "pitch": 9.365,
+    "arcs": [
+     {
+      "z0": 36.46904781721702,
+      "z1": 96.93580057668461,
+      "uc": 25.711504387461574,
+      "wc": 37.19821134356182,
+      "radius": 40,
+      "cos": 0.9866717476807707,
+      "side": -1
+     },
+     {
+      "z0": 96.93580057668461,
+      "z1": 157.40255333615218,
+      "uc": -25.711504387461574,
+      "wc": 98.48176679308007,
+      "radius": 40,
+      "cos": 0.9866717476807707,
+      "side": 1
+     },
+     {
+      "z0": 157.40255333615218,
+      "z1": 217.86930609561978,
+      "uc": 25.711504387461574,
+      "wc": 159.7653222425983,
+      "radius": 40,
+      "cos": 0.9866717476807707,
+      "side": -1
+     },
+     {
+      "z0": 217.86930609561978,
+      "z1": 278.33605885508734,
+      "uc": -25.711504387461574,
+      "wc": 221.04887769211655,
+      "radius": 40,
+      "cos": 0.9866717476807707,
+      "side": 1
+     }
+    ],
+    "prediction": {
+     "grade": "C",
+     "edge": false,
+     "disagree": false,
+     "lines": [
+      "margin ×2.77 · R 40 / limit 14.45 m · 9.4°",
+      "needs 24°/s of 126°/s · press duty 0.19 · 33 gates",
+      "scripted 33/33 · skid 0 s · carve 100% · off line ≤ 0.19 m",
+      "turning 88% · dead 2.0 s · duty 0.59"
+     ],
+     "values": {
+      "speed": 17,
+      "radius": 40,
+      "gates": 33,
+      "limitRadius": 14.45,
+      "margin": 2.77,
+      "grade": "C",
+      "edge": "no",
+      "neededRate": 24.35,
+      "fullPressRate": 126.05,
+      "pressDuty": 0.19,
+      "pitch": 9.365,
+      "scriptedAgrees": "yes"
+     },
+     "scripted": {
+      "line": "the arc line, look-ahead pursuit with full presses",
+      "speedIn": 17,
+      "speedOut": 16.82,
+      "meanSpeed": 17,
+      "minSpeed": 16.27,
+      "maxSpeed": 17.77,
+      "gatesPassed": 33,
+      "arrivalSpeeds": [
+       16.59,
+       16.47,
+       16.45,
+       16.49,
+       16.54,
+       16.58,
+       16.56,
+       16.46,
+       16.29,
+       17.06,
+       16.98,
+       16.97,
+       16.99,
+       17,
+       16.97,
+       16.86,
+       16.68,
+       17.43,
+       17.31,
+       17.27,
+       17.26,
+       17.26,
+       17.22,
+       17.12,
+       16.93,
+       17.67,
+       17.51,
+       17.45,
+       17.42,
+       17.41,
+       17.37,
+       17.28,
+       17.09
+      ],
+      "skidTime": 0,
+      "minCarve": 1,
+      "turnShare": 0.88,
+      "deadTime": 2.05,
+      "longestDead": 0.51,
+      "arcErrorMax": 0.19,
+      "arcErrorRms": [
+       0.07,
+       0.08,
+       0.09,
+       0.09
+      ],
+      "pressDuty": [
+       0.61,
+       0.58,
+       0.57,
+       0.61
+      ],
+      "presses": [
+       81,
+       69,
+       65,
+       73
+      ]
+     }
+    }
+   },
+   {
+    "id": "a17-r25",
+    "index": 1,
+    "row": 0,
+    "col": 1,
+    "rowLabel": "17 m/s",
+    "colLabel": "arc R 25 m",
+    "spawn": {
+     "x": 7.813653319813575,
+     "z": 415,
+     "heading": 0.8792637546641252,
+     "speed": 17
+    },
+    "z0": 415,
+    "z1": 576.9486282606973,
+    "gateRange": [
+     33,
+     54
+    ],
+    "values": {
+     "speed": 17,
+     "radius": 25,
+     "gates": 21,
+     "gateSpacing": 8.5
+    },
+    "pitch": 9.365,
+    "arcs": [
+     {
+      "z0": 421.469047817217,
+      "z1": 459.26076829188423,
+      "uc": 16.069690242163485,
+      "wc": 25.707544696777152,
+      "radius": 25,
+      "cos": 0.9866717476807707,
+      "side": -1
+     },
+     {
+      "z0": 459.26076829188423,
+      "z1": 497.0524887665515,
+      "uc": -16.069690242163485,
+      "wc": 64.00976685272606,
+      "radius": 25,
+      "cos": 0.9866717476807707,
+      "side": 1
+     },
+     {
+      "z0": 497.0524887665515,
+      "z1": 534.8442092412188,
+      "uc": 16.069690242163485,
+      "wc": 102.31198900867496,
+      "radius": 25,
+      "cos": 0.9866717476807707,
+      "side": -1
+     },
+     {
+      "z0": 534.8442092412188,
+      "z1": 572.635929715886,
+      "uc": -16.069690242163485,
+      "wc": 140.61421116462387,
+      "radius": 25,
+      "cos": 0.9866717476807707,
+      "side": 1
+     }
+    ],
+    "prediction": {
+     "grade": "C",
+     "edge": false,
+     "disagree": false,
+     "lines": [
+      "margin ×1.73 · R 25 / limit 14.45 m · 9.4°",
+      "needs 39°/s of 126°/s · press duty 0.31 · 21 gates",
+      "scripted 21/21 · skid 0 s · carve 100% · off line ≤ 0.32 m",
+      "turning 85% · dead 1.6 s · duty 0.58"
+     ],
+     "values": {
+      "speed": 17,
+      "radius": 25,
+      "gates": 21,
+      "limitRadius": 14.45,
+      "margin": 1.73,
+      "grade": "C",
+      "edge": "no",
+      "neededRate": 38.96,
+      "fullPressRate": 126.05,
+      "pressDuty": 0.31,
+      "pitch": 9.365,
+      "scriptedAgrees": "yes"
+     },
+     "scripted": {
+      "line": "the arc line, look-ahead pursuit with full presses",
+      "speedIn": 17,
+      "speedOut": 17.48,
+      "meanSpeed": 17.32,
+      "minSpeed": 16.41,
+      "maxSpeed": 18.37,
+      "gatesPassed": 21,
+      "arrivalSpeeds": [
+       16.61,
+       16.54,
+       16.57,
+       16.61,
+       16.55,
+       17.4,
+       17.27,
+       17.24,
+       17.23,
+       17.15,
+       16.97,
+       17.8,
+       17.73,
+       17.69,
+       17.59,
+       17.39,
+       18.2,
+       18.09,
+       18.03,
+       17.92,
+       17.69
+      ],
+      "skidTime": 0,
+      "minCarve": 1,
+      "turnShare": 0.85,
+      "deadTime": 1.62,
+      "longestDead": 0.47,
+      "arcErrorMax": 0.32,
+      "arcErrorRms": [
+       0.16,
+       0.17,
+       0.18,
+       0.19
+      ],
+      "pressDuty": [
+       0.59,
+       0.57,
+       0.57,
+       0.61
+      ],
+      "presses": [
+       27,
+       26,
+       24,
+       25
+      ]
+     }
+    }
+   },
+   {
+    "id": "a17-r16",
+    "index": 2,
+    "row": 0,
+    "col": 2,
+    "rowLabel": "17 m/s",
+    "colLabel": "arc R 16 m",
+    "spawn": {
+     "x": 7.813653319813575,
+     "z": 710,
+     "heading": 0.8792637546641252,
+     "speed": 17
+    },
+    "z0": 710,
+    "z1": 817.5285507771765,
+    "gateRange": [
+     54,
+     67
+    ],
+    "values": {
+     "speed": 17,
+     "radius": 16,
+     "gates": 13,
+     "gateSpacing": 8.5
+    },
+    "pitch": 9.365,
+    "arcs": [
+     {
+      "z0": 716.4690478172171,
+      "z1": 740.655748921004,
+      "uc": 10.28460175498463,
+      "wc": 18.81314470870635,
+      "radius": 16,
+      "cos": 0.9866717476807707,
+      "side": -1
+     },
+     {
+      "z0": 740.655748921004,
+      "z1": 764.8424500247911,
+      "uc": -10.28460175498463,
+      "wc": 43.326566888513646,
+      "radius": 16,
+      "cos": 0.9866717476807707,
+      "side": 1
+     },
+     {
+      "z0": 764.8424500247911,
+      "z1": 789.0291511285782,
+      "uc": 10.28460175498463,
+      "wc": 67.83998906832095,
+      "radius": 16,
+      "cos": 0.9866717476807707,
+      "side": -1
+     },
+     {
+      "z0": 789.0291511285782,
+      "z1": 813.2158522323651,
+      "uc": -10.28460175498463,
+      "wc": 92.35341124812824,
+      "radius": 16,
+      "cos": 0.9866717476807707,
+      "side": 1
+     }
+    ],
+    "prediction": {
+     "grade": "C",
+     "edge": true,
+     "disagree": false,
+     "lines": [
+      "margin ×1.11 · R 16 / limit 14.45 m · 9.4°",
+      "needs 61°/s of 126°/s · press duty 0.48 · 13 gates",
+      "scripted 13/13 · skid 0 s · carve 100% · off line ≤ 0.40 m",
+      "turning 85% · dead 1.1 s · duty 0.60"
+     ],
+     "values": {
+      "speed": 17,
+      "radius": 16,
+      "gates": 13,
+      "limitRadius": 14.45,
+      "margin": 1.11,
+      "grade": "C",
+      "edge": "yes",
+      "neededRate": 60.88,
+      "fullPressRate": 126.05,
+      "pressDuty": 0.48,
+      "pitch": 9.365,
+      "scriptedAgrees": "report only (E or edge)"
+     },
+     "scripted": {
+      "line": "the arc line, look-ahead pursuit with full presses",
+      "speedIn": 17,
+      "speedOut": 17.24,
+      "meanSpeed": 17.25,
+      "minSpeed": 16.52,
+      "maxSpeed": 17.98,
+      "gatesPassed": 13,
+      "arrivalSpeeds": [
+       16.63,
+       16.61,
+       16.63,
+       17.46,
+       17.36,
+       17.31,
+       17.11,
+       17.58,
+       17.53,
+       17.36,
+       17.88,
+       17.79,
+       17.66
+      ],
+      "skidTime": 0,
+      "minCarve": 1,
+      "turnShare": 0.85,
+      "deadTime": 1.12,
+      "longestDead": 0.43,
+      "arcErrorMax": 0.4,
+      "arcErrorRms": [
+       0.27,
+       0.19,
+       0.2,
+       0.21
+      ],
+      "pressDuty": [
+       0.61,
+       0.57,
+       0.6,
+       0.63
+      ],
+      "presses": [
+       24,
+       14,
+       12,
+       13
+      ]
+     }
+    }
+   },
+   {
+    "id": "a20-r40",
+    "index": 3,
+    "row": 1,
+    "col": 0,
+    "rowLabel": "20 m/s",
+    "colLabel": "arc R 40 m",
+    "spawn": {
+     "x": 9.192533317427737,
+     "z": 950,
+     "heading": 0.8841518313819832,
+     "speed": 20
+    },
+    "z0": 950,
+    "z1": 1202.0285694642353,
+    "gateRange": [
+     67,
+     95
+    ],
+    "values": {
+     "speed": 20,
+     "radius": 40,
+     "gates": 28,
+     "gateSpacing": 10
+    },
+    "pitch": 12.341,
+    "arcs": [
+     {
+      "z0": 957.5352156937904,
+      "z1": 1017.4026848541032,
+      "uc": 25.711504387461574,
+      "wc": 38.35522904099759,
+      "radius": 40,
+      "cos": 0.9768928829468471,
+      "side": -1
+     },
+     {
+      "z0": 1017.4026848541032,
+      "z1": 1077.270154014416,
+      "uc": -25.711504387461574,
+      "wc": 99.63878449051583,
+      "radius": 40,
+      "cos": 0.9768928829468471,
+      "side": 1
+     },
+     {
+      "z0": 1077.270154014416,
+      "z1": 1137.1376231747288,
+      "uc": 25.711504387461574,
+      "wc": 160.92233994003408,
+      "radius": 40,
+      "cos": 0.9768928829468471,
+      "side": -1
+     },
+     {
+      "z0": 1137.1376231747288,
+      "z1": 1197.0050923350416,
+      "uc": -25.711504387461574,
+      "wc": 222.2058953895523,
+      "radius": 40,
+      "cos": 0.9768928829468471,
+      "side": 1
+     }
+    ],
+    "prediction": {
+     "grade": "C",
+     "edge": false,
+     "disagree": false,
+     "lines": [
+      "margin ×2.00 · R 40 / limit 20 m · 12.3°",
+      "needs 29°/s of 126°/s · press duty 0.23 · 28 gates",
+      "scripted 28/28 · skid 0 s · carve 100% · off line ≤ 0.32 m",
+      "turning 87% · dead 1.9 s · duty 0.59"
+     ],
+     "values": {
+      "speed": 20,
+      "radius": 40,
+      "gates": 28,
+      "limitRadius": 20,
+      "margin": 2,
+      "grade": "C",
+      "edge": "no",
+      "neededRate": 28.65,
+      "fullPressRate": 126.05,
+      "pressDuty": 0.23,
+      "pitch": 12.341,
+      "scriptedAgrees": "yes"
+     },
+     "scripted": {
+      "line": "the arc line, look-ahead pursuit with full presses",
+      "speedIn": 20,
+      "speedOut": 19.8,
+      "meanSpeed": 20,
+      "minSpeed": 19.23,
+      "maxSpeed": 20.81,
+      "gatesPassed": 28,
+      "arrivalSpeeds": [
+       19.49,
+       19.37,
+       19.39,
+       19.47,
+       19.54,
+       19.53,
+       19.4,
+       20.16,
+       19.99,
+       19.96,
+       19.99,
+       20.02,
+       19.97,
+       19.8,
+       20.53,
+       20.35,
+       20.29,
+       20.3,
+       20.3,
+       20.23,
+       20.03,
+       20.75,
+       20.56,
+       20.48,
+       20.47,
+       20.46,
+       20.37,
+       20.17
+      ],
+      "skidTime": 0,
+      "minCarve": 1,
+      "turnShare": 0.87,
+      "deadTime": 1.88,
+      "longestDead": 0.45,
+      "arcErrorMax": 0.32,
+      "arcErrorRms": [
+       0.13,
+       0.14,
+       0.14,
+       0.15
+      ],
+      "pressDuty": [
+       0.6,
+       0.56,
+       0.59,
+       0.61
+      ],
+      "presses": [
+       62,
+       44,
+       56,
+       58
+      ]
+     }
+    }
+   },
+   {
+    "id": "a20-r25",
+    "index": 4,
+    "row": 1,
+    "col": 1,
+    "rowLabel": "20 m/s",
+    "colLabel": "arc R 25 m",
+    "spawn": {
+     "x": 9.192533317427737,
+     "z": 1335,
+     "heading": 0.8841518313819832,
+     "speed": 20
+    },
+    "z0": 1335,
+    "z1": 1497.227365723766,
+    "gateRange": [
+     95,
+     112
+    ],
+    "values": {
+     "speed": 20,
+     "radius": 25,
+     "gates": 17,
+     "gateSpacing": 10
+    },
+    "pitch": 12.341,
+    "arcs": [
+     {
+      "z0": 1342.5352156937904,
+      "z1": 1379.9523839189858,
+      "uc": 16.069690242163485,
+      "wc": 26.864562394212925,
+      "radius": 25,
+      "cos": 0.9768928829468471,
+      "side": -1
+     },
+     {
+      "z0": 1379.9523839189858,
+      "z1": 1417.3695521441814,
+      "uc": -16.069690242163485,
+      "wc": 65.16678455016182,
+      "radius": 25,
+      "cos": 0.9768928829468471,
+      "side": 1
+     },
+     {
+      "z0": 1417.3695521441814,
+      "z1": 1454.786720369377,
+      "uc": 16.069690242163485,
+      "wc": 103.46900670611073,
+      "radius": 25,
+      "cos": 0.9768928829468471,
+      "side": -1
+     },
+     {
+      "z0": 1454.786720369377,
+      "z1": 1492.2038885945724,
+      "uc": -16.069690242163485,
+      "wc": 141.77122886205964,
+      "radius": 25,
+      "cos": 0.9768928829468471,
+      "side": 1
+     }
+    ],
+    "prediction": {
+     "grade": "C",
+     "edge": false,
+     "disagree": false,
+     "lines": [
+      "margin ×1.25 · R 25 / limit 20 m · 12.3°",
+      "needs 46°/s of 126°/s · press duty 0.36 · 17 gates",
+      "scripted 17/17 · skid 0 s · carve 100% · off line ≤ 0.43 m",
+      "turning 85% · dead 1.4 s · duty 0.59"
+     ],
+     "values": {
+      "speed": 20,
+      "radius": 25,
+      "gates": 17,
+      "limitRadius": 20,
+      "margin": 1.25,
+      "grade": "C",
+      "edge": "no",
+      "neededRate": 45.84,
+      "fullPressRate": 126.05,
+      "pressDuty": 0.36,
+      "pitch": 12.341,
+      "scriptedAgrees": "yes"
+     },
+     "scripted": {
+      "line": "the arc line, look-ahead pursuit with full presses",
+      "speedIn": 20,
+      "speedOut": 20.4,
+      "meanSpeed": 20.3,
+      "minSpeed": 19.36,
+      "maxSpeed": 21.39,
+      "gatesPassed": 17,
+      "arrivalSpeeds": [
+       19.51,
+       19.47,
+       19.53,
+       19.54,
+       19.37,
+       20.23,
+       20.22,
+       20.2,
+       20.03,
+       20.84,
+       20.74,
+       20.7,
+       20.56,
+       21.31,
+       21.12,
+       21.05,
+       20.94
+      ],
+      "skidTime": 0,
+      "minCarve": 1,
+      "turnShare": 0.85,
+      "deadTime": 1.42,
+      "longestDead": 0.42,
+      "arcErrorMax": 0.43,
+      "arcErrorRms": [
+       0.22,
+       0.24,
+       0.24,
+       0.25
+      ],
+      "pressDuty": [
+       0.59,
+       0.57,
+       0.57,
+       0.62
+      ],
+      "presses": [
+       23,
+       22,
+       18,
+       22
+      ]
+     }
+    }
+   },
+   {
+    "id": "a20-r16",
+    "index": 5,
+    "row": 1,
+    "col": 2,
+    "rowLabel": "20 m/s",
+    "colLabel": "arc R 16 m",
+    "spawn": {
+     "x": 9.192533317427737,
+     "z": 1630,
+     "heading": 0.8841518313819832,
+     "speed": 20
+    },
+    "z0": 1630,
+    "z1": 1738.3466434794846,
+    "gateRange": [
+     112,
+     123
+    ],
+    "values": {
+     "speed": 20,
+     "radius": 16,
+     "gates": 11,
+     "gateSpacing": 10
+    },
+    "pitch": 12.341,
+    "arcs": [
+     {
+      "z0": 1637.5352156937904,
+      "z1": 1661.4822033579155,
+      "uc": 10.28460175498463,
+      "wc": 19.970162406142123,
+      "radius": 16,
+      "cos": 0.9768928829468471,
+      "side": -1
+     },
+     {
+      "z0": 1661.4822033579155,
+      "z1": 1685.4291910220406,
+      "uc": -10.28460175498463,
+      "wc": 44.483584585949416,
+      "radius": 16,
+      "cos": 0.9768928829468471,
+      "side": 1
+     },
+     {
+      "z0": 1685.4291910220406,
+      "z1": 1709.3761786861658,
+      "uc": 10.28460175498463,
+      "wc": 68.99700676575671,
+      "radius": 16,
+      "cos": 0.9768928829468471,
+      "side": -1
+     },
+     {
+      "z0": 1709.3761786861658,
+      "z1": 1733.3231663502909,
+      "uc": -10.28460175498463,
+      "wc": 93.51042894556402,
+      "radius": 16,
+      "cos": 0.9768928829468471,
+      "side": 1
+     }
+    ],
+    "prediction": {
+     "grade": "S",
+     "edge": false,
+     "disagree": false,
+     "lines": [
+      "margin ×0.80 · R 16 / limit 20 m · 12.3°",
+      "needs 72°/s of 126°/s · press duty 0.57 · 11 gates",
+      "scripted 11/11 · skid 0.51 s · carve 1% · off line ≤ 1.66 m",
+      "turning 90% · dead 0.8 s · duty 0.62"
+     ],
+     "values": {
+      "speed": 20,
+      "radius": 16,
+      "gates": 11,
+      "limitRadius": 20,
+      "margin": 0.8,
+      "grade": "S",
+      "edge": "no",
+      "neededRate": 71.62,
+      "fullPressRate": 126.05,
+      "pressDuty": 0.57,
+      "pitch": 12.341,
+      "scriptedAgrees": "yes"
+     },
+     "scripted": {
+      "line": "the arc line, look-ahead pursuit with full presses",
+      "speedIn": 20,
+      "speedOut": 17.66,
+      "meanSpeed": 17.65,
+      "minSpeed": 15.76,
+      "maxSpeed": 20,
+      "gatesPassed": 11,
+      "arrivalSpeeds": [
+       19.54,
+       19.49,
+       16.94,
+       16.38,
+       16.36,
+       16.71,
+       16.82,
+       17.1,
+       17.83,
+       17.93,
+       18.03
+      ],
+      "skidTime": 0.51,
+      "minCarve": 0.01,
+      "turnShare": 0.9,
+      "deadTime": 0.77,
+      "longestDead": 0.39,
+      "arcErrorMax": 1.66,
+      "arcErrorRms": [
+       0.59,
+       0.75,
+       0.25,
+       0.17
+      ],
+      "pressDuty": [
+       0.64,
+       0.58,
+       0.61,
+       0.66
+      ],
+      "presses": [
+       15,
+       16,
+       11,
+       15
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "config": {
+  "preset": "default",
+  "values": {
+   "steerRate": 2.2,
+   "steerRamp": 0.1,
+   "steerReverseMult": 2,
+   "tuckSteerMult": 0.45,
+   "steerCarveCap": 0,
+   "steerRateHiMult": 1,
+   "steerLoSpeed": 8,
+   "steerHiSpeed": 22,
+   "steerCarry": 0,
+   "steerSideBias": 0,
+   "airSteerMult": 0.6,
+   "gravity": 9.81,
+   "snowFriction": 0.035,
+   "airDrag": 0.0042,
+   "tuckDragMult": 0.6,
+   "surfaceDrag": 0,
+   "backBrake": 6,
+   "carveGrip": 20,
+   "skidGrip": 20,
+   "slipLo": 8,
+   "slipHi": 30,
+   "carveGripHiMult": 1,
+   "carveGripSideBias": 0,
+   "edgeSwitchTime": 0,
+   "edgeSwitchGrip": 0.5,
+   "skidLossMult": 1,
+   "surfaceGrip": 1,
+   "carveRetention": 0.9,
+   "pumpMinArc": 20,
+   "pumpFullArc": 35,
+   "pumpImpulse": 1.6,
+   "pumpAlignPower": 1.5,
+   "pumpMinSpeed": 3,
+   "popMin": 0.6,
+   "popMax": 4.2,
+   "popChargeTime": 0.4,
+   "takeoffG": 1,
+   "minAirEvent": 0.12,
+   "terrainExtend": 1,
+   "absorbTakeoffMult": 3.5,
+   "terrainLookAhead": 0.15,
+   "terrainLookMin": 2,
+   "crestThreshold": 4,
+   "backsideThreshold": 4,
+   "terrainPumpImpulse": 1,
+   "terrainPumpBest": 0.12,
+   "terrainPumpWindow": 0.16,
+   "landPumpMinPitch": 8,
+   "landingLoss": 0.2,
+   "crashImpact": 8.5,
+   "absorbHold": 0.15,
+   "absorbBonus": 1.45,
+   "crashToughness": 1,
+   "crashDuration": 1.1,
+   "recoverSpeed": 2,
+   "treeCrashSpeed": 6,
+   "grazeLoss": 0.3,
+   "skierRadius": 0.35,
+   "grazeMargin": 0.55,
+   "camDist": 7.5,
+   "camHeight": 3.6,
+   "camFov": 55,
+   "camSpeedDist": -0.07,
+   "camSpeedHeight": -0.04,
+   "camMinDist": 4.5,
+   "camMinHeight": 2.2,
+   "camSpeedFov": 0.8,
+   "camFovMaxAdd": 20,
+   "camLookTime": 1.7,
+   "camDirDamp": 3.5,
+   "camPosDamp": 8,
+   "camShake": 1,
+   "camShakeAmount": 0.6,
+   "camShakeSpeed": 14,
+   "camRoll": 1,
+   "camRollAmount": 0.12,
+   "camRollMax": 4,
+   "camFrame": 0.1,
+   "gfxQuality": 1,
+   "lightPreset": 0,
+   "sunStrength": 1,
+   "sunElevationShift": 0,
+   "sunAzimuthShift": 0,
+   "skyLight": 1,
+   "snowBounce": 0.5,
+   "shadowRange": 40,
+   "shadowSoftness": 2.5,
+   "aoStrength": 1,
+   "fogStartMult": 1,
+   "fogEndMult": 1,
+   "horizonHaze": 0.5,
+   "colorGrade": 1,
+   "vignette": 0.3,
+   "speedLines": 0,
+   "speedLinesFrom": 20,
+   "trailCarveWidth": 0.045,
+   "trailSkidWidth": 0.7,
+   "trailOpacity": 0.6,
+   "trailFade": 5,
+   "trailRidge": 0.6,
+   "trailScrape": 0.6,
+   "swishRate": 1300,
+   "swishSize": 0.026,
+   "swishLife": 0.5,
+   "swishSpread": 26,
+   "swishThrow": 6,
+   "swishUp": 0.9,
+   "swishDrag": 2.2,
+   "carveSpray": 1,
+   "swishBright": 1.35,
+   "swishLoadCurve": 1.8,
+   "swishLoadSmooth": 0.12,
+   "swishSpeedLow": 6,
+   "swishSpeedRef": 18,
+   "swishSpeedMax": 1.3,
+   "swishCarveFull": 0.85,
+   "swishCarveZero": 0.6,
+   "flickLoad": 0.6,
+   "flickSize": 1,
+   "streakStep": 0.15,
+   "streakCap": 0.6,
+   "streakTimeout": 2,
+   "sprayAmount": 1,
+   "skidCloudHeight": 0.45,
+   "skidCloudSize": 1.2,
+   "stopCloud": 1.5,
+   "puffRate": 26,
+   "puffSize": 0.8,
+   "swishSparkle": 0.15,
+   "gateBack": 0.85,
+   "gateLift": 0.12,
+   "landPuff": 1,
+   "leanGain": 0.035,
+   "poseLeanMax": 0.75,
+   "poseAngulation": 0.45,
+   "poseTuck": 0.7,
+   "poseTuckSpeed": 12,
+   "poseBlend": 9,
+   "poseLeanBlend": 8,
+   "gateSway": 1,
+   "outlines": 0,
+   "snowGrain": 1,
+   "snowFacets": 1,
+   "groomedCourse": 1,
+   "courseLines": 0.35,
+   "debugLines": 0,
+   "snowSparkle": 1,
+   "speedStreaks": 1,
+   "streakSpeed": 9,
+   "edgeCue": 1,
+   "edgeCueSpeed": 6,
+   "edgeShakeStart": 1,
+   "edgeShakeRange": 1,
+   "edgeShakeAmount": 1,
+   "edgeTrailStart": 1,
+   "edgeCueAttack": 0.04,
+   "edgeCueRelease": 0.08,
+   "edgeCamShakeStart": 1.5,
+   "edgeCamShakeAmount": 0.5,
+   "volMaster": 0.8,
+   "volMusic": 0.22,
+   "volSfx": 0.8,
+   "volGlide": 0.5,
+   "volCarve": 0.5,
+   "volScrape": 0.6,
+   "volWind": 0.6,
+   "volChatter": 0.6,
+   "edgeHissVolume": 0.5,
+   "edgeHissHorizon": 0.6,
+   "edgeHissFull": 0.2,
+   "edgeHissSkidCarve": 0.4,
+   "edgeHissRateSmooth": 0.02,
+   "botReaction": 0.15,
+   "botMinPress": 0.06,
+   "botMaxSwitches": 4,
+   "botInputStep": 0.03333333333333333,
+   "botExpertBudget": 2000,
+   "botExpertStep": 0.06666666666666667,
+   "botLookTime": 0.22,
+   "botLookMin": 3.5,
+   "botDeadband": 0.035,
+   "botEdgeFeel": 0.75,
+   "botCarryReact": 0,
+   "botTreeClearance": 1.6,
+   "botCrouchTimeout": 1.6
+  }
+ }
+}

@@ -5,7 +5,7 @@ What a skilled player does on each kind of terrain, and what they should expect 
 2. **The bots**: the level 3 (human-like) bot and the level 2 (expert) bot follow these rules, so a bot run shows what a skilled player gets (§4).
 3. **Tuning**: when a ride follows this guide and the outcome doesn't match "Expect", that's a finding (a physics, map or feedback gap), not a player mistake.
 
-Values are from the built-in defaults at build phase-1k.2 (config keys in brackets). Items marked ⚠️ are where the game today differs from the intended feel. Items marked ❓ are estimates still to verify against run logs.
+Values are from the built-in defaults at build phase-1l (`popMax` 2.5, `terrainPumpImpulse` 1.5, `terrainPumpWindow` 0.25; earlier values from phase-1k.2), config keys in brackets. Items marked ⚠️ are where the game today differs from the intended feel. Items marked ❓ are estimates still to verify against run logs.
 
 Related: GDD §10 (Tuck) and §12 (Air and landing), `test-maps.md` §3 (Rollers) and §4 (Jumps and landings), tuning log #30.
 
@@ -35,10 +35,10 @@ Related: GDD §10 (Tuck) and §12 (Air and landing), `test-maps.md` §3 (Rollers
 |---|---|
 | Up face | **Crouch in the second half of the up face**, at least 0.4 s before the crest |
 | Crest | **Keep holding.** The legs absorb the crest |
-| Backside | **Release 1–3 m after the crest** ❓, as the ground starts to drop (`terrain` class 2; best moment `terrainPumpBest` 0.12 s, window `terrainPumpWindow` 0.16 s) |
+| Backside | **Release just after the top, 1–2 m down the backside.** Since phase 1l, a release at or before the top pops and any release after it pumps. The window is **0.37 s** (z 621–624 on v12-h2.5, top at 620.1). The best moment is ~0.1–0.15 s after the top: the cue says **PUMP!**, or *pump · early* / *pump · late* (tuning log #41) |
 | Trough | Stand. Get ready to crouch on the next up face |
 
-- **Expect:** no takeoff, and a small forward push on every roller. On Rollers v12-h2.5 the timed script gets about +1 m/s per roller: 12 → 15.4 m/s over 5 rollers, against 12.5 with no input. The rhythm is **down on the way up, up on the way down**, like a pump.
+- **Expect:** no takeoff, and a forward push on every roller. Since phase 1l (`terrainPumpImpulse` 1.5), a best pump adds ~+1.4 m/s, and on v12-h2.5 roller 1 you reach the trough at 13.2 m/s against 12.2 with no input. The rhythm is **down on the way up, up on the way down**, like a pump.
 - **Mistakes:**
   - Releasing on the crest gives a pop. The flight (~15 m at 11 m/s) lands on the next roller's up face, and you lose about half your speed (13.4 → 7.1 m/s in #30).
   - Releasing in the trough is too late: nothing happens.
@@ -53,15 +53,17 @@ Related: GDD §10 (Tuck) and §12 (Air and landing), `test-maps.md` §3 (Rollers
 |---|---|
 | Approach | Stand, or tuck if you need speed |
 | End of the ramp | **Crouch about 0.5 s before the lip** |
-| Lip | **Release exactly at the lip** |
+| Lip | **Release at the lip.** Since phase 1m a full pop comes from a release up to ~0.12 s before the skis leave the snow and up to ~0.12 s after ("Late pop at the lip", `lipPopGrace` 0.125 s). The height is the same anywhere in that window (tuning log #45) |
 
 - **Expect:** extra height on top of what the ramp gives by itself.
   - Too early (still on the ramp): little or nothing happens, and you fly on the ramp alone.
   - Too late (already in the air): nothing happens.
 - Only pop where there is a **landing slope** ahead. On rollers there isn't one.
 - ⚠️ **Today the pop is always full.** Every pop in #30 scored timing 1, so precision doesn't matter yet. The GDD wants "timing at the lip sets the height".
-- ⚠️ **The pop is big.** `popMax` 4.2 m/s adds ~0.9 m of height on any feature, while a real ski ollie is ~0.3–0.5 m. On small rollers the pop, not the hill, decides the jump. Test candidate: `popMax` ~2.5.
+- **Pop size:** `popMax` is 2.5 m/s since phase 1l (was 4.2, which added ~0.9 m of height on any feature; a real ski ollie is ~0.3–0.5 m). A full early pop on v12-h2.5 now costs ~2.4 m/s at the trough instead of ~5.5.
 - ⚠️ **No map has a real kicker yet.** Map C (Jumps and landings) is still "coming soon".
+- ~~The lip itself doesn't pop~~: fixed in phase 1m (the skis now leave at the visible lip, plus a 0.125 s late-pop grace; tuning log #44–#45).
+- **Landing on a big jump (Map C):** tuck in the air, because it flies farther than standing (less drag) and the landings are built for it. Crouch before touchdown. The grade (perfect ≤ 4°, good ≤ 10°) depends on the lip speed. ⚠️ Today perfect holds only within ~0.1 m/s of the cell's calibrated lip speed (tuning log #45).
 
 ### 2.4 Landing
 | Phase | Do |
@@ -94,7 +96,7 @@ Related: GDD §10 (Tuck) and §12 (Air and landing), `test-maps.md` §3 (Rollers
 
 | Situation | Crouch | Release | Expect |
 |---|---|---|---|
-| Roller | 2nd half of the up face | 1–3 m after the crest | On the snow, a push forward |
+| Roller | 2nd half of the up face | 1–2 m after the top (cue: PUMP!) | On the snow, a push forward |
 | Crest (no flight) | Before the crest | After it's behind you | Stay low |
 | Kicker | ~0.5 s before the lip | At the lip | Extra height |
 | Landing | ≥ 0.15 s before touchdown | After touchdown, on a downslope | Absorb, then a push |
@@ -119,7 +121,7 @@ The bots act only through player input (`turn`, `crouch`), so a bot run is an or
 - **The bot tells a kicker from a roller by geometry, not graphics.** It reads the terrain ahead (heightfield, within the distance a player can see): how sharp the lip is, and whether a landing slope follows. It never reads a hidden label like "this is a kicker". The same geometric rule is the design rule for map makers, and the visual language must make it visible to the player, so all three share one definition.
 - **A bot can't test readability.** A bot passing a map shows the technique works when the feature is known. Whether a player can *see* which feature it is gets tested by humans (e.g. a mixed map: did the player pick the right technique?).
 - **Expectations the runner can check (pass/fail):**
-  - On rollers, timed technique is faster than no input, and no input is faster than holding the crouch all the way (`test-maps.md` §3).
+  - On rollers, timed technique is faster than both no input and holding the crouch all the way. (Holding can beat no input, because it absorbs takeoffs: #32 measured hold 12.3 s vs. no input 13.3 s on v12-h2.5.)
   - With the roller technique, the time on snow on G\* cells is ≥ 95%.
   - Every bot landing after a pop is absorbed, and none crashes on a map's intended landing.
   - Tuck vs. no tuck on a straight shows the drag gain from §2.5.
@@ -128,7 +130,7 @@ The bots act only through player input (`turn`, `crouch`), so a bot run is an or
 ---
 
 ## 5. Open questions
-- ❓ The release point on a roller backside, in metres or time after the crest: verify against `terrainPumpBest` / `terrainPumpWindow` from a level 2 run log.
-- How the player tells a roller from a kicker (feature language, readability): to design next.
+- ~~The release point on a roller backside~~: measured in #32 (5–7 m after the top on v12-h2.5). Open: the pop zone should end at the top, so the pump window starts right after it (needs a build; `crestThreshold` 8 moves it only 2 m). Prompt written: phase 1l (with the extend cue, new defaults and technique bots).
+- How the player tells a roller from a kicker (feature language, readability): to design next. Roller relief readability: Visual Pass 2.4.
 - Pop strength vs. timing and size (`popMax`, a timing curve at the lip).
 - A test map for the tuck, and Map C for kickers and landings.

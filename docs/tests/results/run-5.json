@@ -1,0 +1,1800 @@
+{
+ "format": "swish-run.testresults/v1",
+ "run": 5,
+ "date": "2026-12-06",
+ "build": "phase-1r label (phase 1s live: Berms 24 cells)",
+ "simCode": "e490620e",
+ "math": "6d935606",
+ "config": "working",
+ "configHash": "c12bb415",
+ "stage": 4,
+ "counts": {
+  "pass": 147,
+  "out of scope": 12
+ },
+ "note": "First run on the live 1s build (label still phase-1r). Working overlay unchanged. Berms suite run with the map hash patched to 1773b163 in the run copy only (pilot file still says e4eaa729, pending the user's OK). Every ride with a snapshot gave its saved hash; configHash moved 5453302f -> c12bb415 because 1r/1s changed the rules layer (new defaults and keys), not the rides.",
+ "tests": {
+  "TL-straight-p14": {
+   "result": "pass",
+   "hash": "4c79b608",
+   "configHash": "c12bb415",
+   "snapshot": "same",
+   "failed": [],
+   "record": {
+    "speedAt:2": 18.43,
+    "speedAt:5": 19.89,
+    "speedAt:10": 21.16
+   }
+  },
+  "TL-straight-p0": {
+   "result": "pass",
+   "hash": "5c68b450",
+   "configHash": "c12bb415",
+   "snapshot": "same",
+   "failed": [],
+   "record": {
+    "speedAt:2": 14.27,
+    "speedAt:5": 11.21,
+    "speedAt:10": 7.65
+   }
+  },
+  "TL-straight-p26": {
+   "result": "pass",
+   "hash": "373bb716",
+   "configHash": "c12bb415",
+   "snapshot": "same",
+   "failed": [],
+   "record": {
+    "speedAt:2": 21.76,
+    "speedAt:5": 26.29,
+    "speedAt:10": 29.5
+   }
+  },
+  "TL-hold-p14-v17-right": {
+   "result": "pass",
+   "hash": "a2772988",
+   "configHash": "c12bb415",
+   "snapshot": "same",
+   "failed": [],
+   "record": {
+    "headingAt:1.25": 67.04,
+    "speedAt:1.25": 17.34,
+    "radius:0.25-1.25": 14.902
+   }
+  },
+  "TL-hold-p14-v17-left": {
+   "result": "pass",
+   "hash": "d0bf03c1",
+   "configHash": "c12bb415",
+   "snapshot": "same",
+   "failed": [],
+   "record": {
+    "headingAt:1.25": -67.04,
+    "speedAt:1.25": 17.34,
+    "radius:0.25-1.25": 14.902
+   }
+  },
+  "TL-tap-p14-v17-right": {
+   "result": "pass",
+   "hash": "e3fb533c",
+   "configHash": "c12bb415",
+   "snapshot": "same",
+   "failed": [],
+   "record": {
+    "headingAt:0.65": 6.12,
+    "speedAt:0.65": 17.51
+   }
+  },
+  "TL-overhold-p14-v17-right": {
+   "result": "pass",
+   "hash": "b4999b7b",
+   "configHash": "c12bb415",
+   "snapshot": "same",
+   "failed": [],
+   "record": {
+    "firstSkidTime": 1.82,
+    "mountainAngleAtSkid": 108.69,
+    "speedAtSkid": 16.2,
+    "speedAtSkid+1": 0.9
+   }
+  },
+  "TL-hold-p0-v10-right": {
+   "result": "out of scope",
+   "hash": "65a5823d",
+   "configHash": "c12bb415",
+   "snapshot": "new",
+   "failed": [
+    [
+     "No skid during the hold",
+     1,
+     ""
+    ],
+    [
+     "Stays carving (min carve >= 0.85)",
+     0,
+     ""
+    ],
+    [
+     "Within 95 deg of the fall line (if not: out of scope, not a fail)",
+     117.814,
+     "scope"
+    ],
+    [
+     "The overturn rule never acts",
+     1,
+     ""
+    ]
+   ],
+   "record": {
+    "headingAt:1.25": 117.81,
+    "speedAt:1.25": 8.94,
+    "radius:0.25-1.25": 4.58
+   }
+  },
+  "TL-tap-p0-v10-right": {
+   "result": "pass",
+   "hash": "745836cf",
+   "configHash": "c12bb415",
+   "snapshot": "same",
+   "failed": [],
+   "record": {
+    "headingAt:0.65": 6.3,
+    "speedAt:0.65": 9.52
+   }
+  },
+  "TL-hold-p0-v10-left": {
+   "result": "out of scope",
+   "hash": "e5a5823d",
+   "configHash": "c12bb415",
+   "snapshot": "new",
+   "failed": [
+    [
+     "No skid during the hold",
+     1,
+     ""
+    ],
+    [
+     "Stays carving (min carve >= 0.85)",
+     0,
+     ""
+    ],
+    [
+     "Within 95 deg of the fall line (if not: out of scope, not a fail)",
+     117.814,
+     "scope"
+    ],
+    [
+     "The overturn rule never acts",
+     1,
+     ""
+    ]
+   ],
+   "record": {
+    "headingAt:1.25": -117.81,
+    "speedAt:1.25": 8.94,
+    "radius:0.25-1.25": 4.58
+   }
+  },
+  "TL-tap-p0-v10-left": {
+   "result": "pass",
+   "hash": "f45836cf",
+   "configHash": "c12bb415",
+   "snapshot": "same",
+   "failed": [],
+   "record": {
+    "headingAt:0.65": -6.3,
+    "speedAt:0.65": 9.52
+   }
+  },
+  "TL-hold-p0-v17-right": {
+   "result": "pass",
+   "hash": "e6e699c9",
+   "configHash": "c12bb415",
+   "snapshot": "same",
+   "failed": [],
+   "record": {
+    "headingAt:1.25": 73.56,
+    "speedAt:1.25": 15.15,
+    "radius:0.25-1.25": 12.374
+   }
+  },
+  "TL-tap-p0-v17-right": {
+   "result": "pass",
+   "hash": "b0a8f027",
+   "configHash": "c12bb415",
+   "snapshot": "same",
+   "failed": [],
+   "record": {
+    "headingAt:0.65": 6.18,
+    "speedAt:0.65": 16.03
+   }
+  },
+  "TL-hold-p0-v17-left": {
+   "result": "pass",
+   "hash": "e6e699c9",
+   "configHash": "c12bb415",
+   "snapshot": "same",
+   "failed": [],
+   "record": {
+    "headingAt:1.25": -73.56,
+    "speedAt:1.25": 15.15,
+    "radius:0.25-1.25": 12.374
+   }
+  },
+  "TL-tap-p0-v17-left": {
+   "result": "pass",
+   "hash": "b0a8f027",
+   "configHash": "c12bb415",
+   "snapshot": "same",
+   "failed": [],
+   "record": {
+    "headingAt:0.65": -6.18,
+    "speedAt:0.65": 16.03
+   }
+  },
+  "TL-hold-p0-v25-right": {
+   "result": "pass",
+   "hash": "534110c3",
+   "configHash": "c12bb415",
+   "snapshot": "same",
+   "failed": [],
+   "record": {
+    "headingAt:1.25": 51.63,
+    "speedAt:1.25": 21.67,
+    "radius:0.25-1.25": 25.478
+   }
+  },
+  "TL-tap-p0-v25-right": {
+   "result": "pass",
+   "hash": "92d749da",
+   "configHash": "c12bb415",
+   "snapshot": "same",
+   "failed": [],
+   "record": {
+    "headingAt:0.65": 5.25,
+    "speedAt:0.65": 23.19
+   }
+  },
+  "TL-hold-p0-v25-left": {
+   "result": "pass",
+   "hash": "534110c3",
+   "configHash": "c12bb415",
+   "snapshot": "same",
+   "failed": [],
+   "record": {
+    "headingAt:1.25": -51.63,
+    "speedAt:1.25": 21.67,
+    "radius:0.25-1.25": 25.478
+   }
+  },
+  "TL-tap-p0-v25-left": {
+   "result": "pass",
+   "hash": "12d749da",
+   "configHash": "c12bb415",
+   "snapshot": "same",
+   "failed": [],
+   "record": {
+    "headingAt:0.65": -5.25,
+    "speedAt:0.65": 23.19
+   }
+  },
+  "TL-hold-p14-v10-right": {
+   "result": "out of scope",
+   "hash": "5eff8e27",
+   "configHash": "c12bb415",
+   "snapshot": "new",
+   "failed": [
+    [
+     "Stays carving (min carve >= 0.85)",
+     0.731,
+     ""
+    ],
+    [
+     "Within 95 deg of the fall line (if not: out of scope, not a fail)",
+     104.639,
+     "scope"
+    ],
+    [
+     "The overturn rule never acts",
+     1,
+     ""
+    ]
+   ],
+   "record": {
+    "headingAt:1.25": 104.64,
+    "speedAt:1.25": 10.65,
+    "radius:0.25-1.25": 5.941
+   }
+  },
+  "TL-tap-p14-v10-right": {
+   "result": "pass",
+   "hash": "75e9e4fa",
+   "configHash": "c12bb415",
+   "snapshot": "same",
+   "failed": [],
+   "record": {
+    "headingAt:0.65": 6.3,
+    "speedAt:0.65": 11.02
+   }
+  },
+  "TL-hold-p14-v10-left": {
+   "result": "out of scope",
+   "hash": "5eff8e27",
+   "configHash": "c12bb415",
+   "snapshot": "new",
+   "failed": [
+    [
+     "Stays carving (min carve >= 0.85)",
+     0.731,
+     ""
+    ],
+    [
+     "Within 95 deg of the fall line (if not: out of scope, not a fail)",
+     104.639,
+     "scope"
+    ],
+    [
+     "The overturn rule never acts",
+     1,
+     ""
+    ]
+   ],
+   "record": {
+    "headingAt:1.25": -104.64,
+    "speedAt:1.25": 10.65,
+    "radius:0.25-1.25": 5.941
+   }
+  },
+  "TL-tap-p14-v10-left": {
+   "result": "pass",
+   "hash": "75e9e4fa",
+   "configHash": "c12bb415",
+   "snapshot": "same",
+   "failed": [],
+   "record": {
+    "headingAt:0.65": -6.3,
+    "speedAt:0.65": 11.02
+   }
+  },
+  "TL-tap-p14-v17-left": {
+   "result": "pass",
+   "hash": "e3fb533c",
+   "configHash": "c12bb415",
+   "snapshot": "same",
+   "failed": [],
+   "record": {
+    "headingAt:0.65": -6.12,
+    "speedAt:0.65": 17.51
+   }
+  },
+  "TL-hold-p14-v25-right": {
+   "result": "pass",
+   "hash": "e12400be",
+   "configHash": "c12bb415",
+   "snapshot": "same",
+   "failed": [],
+   "record": {
+    "headingAt:1.25": 48.31,
+    "speedAt:1.25": 24.01,
+    "radius:0.25-1.25": 29.095
+   }
+  },
+  "TL-tap-p14-v25-right": {
+   "result": "pass",
+   "hash": "f148fad0",
+   "configHash": "c12bb415",
+   "snapshot": "same",
+   "failed": [],
+   "record": {
+    "headingAt:0.65": 5.16,
+    "speedAt:0.65": 24.64
+   }
+  },
+  "TL-hold-p14-v25-left": {
+   "result": "pass",
+   "hash": "e12400be",
+   "configHash": "c12bb415",
+   "snapshot": "same",
+   "failed": [],
+   "record": {
+    "headingAt:1.25": -48.31,
+    "speedAt:1.25": 24.01,
+    "radius:0.25-1.25": 29.095
+   }
+  },
+  "TL-tap-p14-v25-left": {
+   "result": "pass",
+   "hash": "f148fad0",
+   "configHash": "c12bb415",
+   "snapshot": "same",
+   "failed": [],
+   "record": {
+    "headingAt:0.65": -5.16,
+    "speedAt:0.65": 24.64
+   }
+  },
+  "TL-hold-p26-v10-right": {
+   "result": "pass",
+   "hash": "79010903",
+   "configHash": "c12bb415",
+   "snapshot": "same",
+   "failed": [],
+   "record": {
+    "headingAt:1.25": 94.63,
+    "speedAt:1.25": 12.1,
+    "radius:0.25-1.25": 7.284
+   }
+  },
+  "TL-tap-p26-v10-right": {
+   "result": "pass",
+   "hash": "d4561cd2",
+   "configHash": "c12bb415",
+   "snapshot": "same",
+   "failed": [],
+   "record": {
+    "headingAt:0.65": 6.3,
+    "speedAt:0.65": 12.24
+   }
+  },
+  "TL-hold-p26-v10-left": {
+   "result": "pass",
+   "hash": "26f52316",
+   "configHash": "c12bb415",
+   "snapshot": "same",
+   "failed": [],
+   "record": {
+    "headingAt:1.25": -94.63,
+    "speedAt:1.25": 12.1,
+    "radius:0.25-1.25": 7.284
+   }
+  },
+  "TL-tap-p26-v10-left": {
+   "result": "pass",
+   "hash": "d4561cd2",
+   "configHash": "c12bb415",
+   "snapshot": "same",
+   "failed": [],
+   "record": {
+    "headingAt:0.65": -6.3,
+    "speedAt:0.65": 12.24
+   }
+  },
+  "TL-hold-p26-v17-right": {
+   "result": "pass",
+   "hash": "59a52140",
+   "configHash": "c12bb415",
+   "snapshot": "same",
+   "failed": [],
+   "record": {
+    "headingAt:1.25": 62.63,
+    "speedAt:1.25": 19.1,
+    "radius:0.25-1.25": 17.097
+   }
+  },
+  "TL-tap-p26-v17-right": {
+   "result": "pass",
+   "hash": "98c9e051",
+   "configHash": "c12bb415",
+   "snapshot": "same",
+   "failed": [],
+   "record": {
+    "headingAt:0.65": 6.03,
+    "speedAt:0.65": 18.71
+   }
+  },
+  "TL-hold-p26-v17-left": {
+   "result": "pass",
+   "hash": "59a52140",
+   "configHash": "c12bb415",
+   "snapshot": "same",
+   "failed": [],
+   "record": {
+    "headingAt:1.25": -62.63,
+    "speedAt:1.25": 19.1,
+    "radius:0.25-1.25": 17.097
+   }
+  },
+  "TL-tap-p26-v17-left": {
+   "result": "pass",
+   "hash": "98c9e051",
+   "configHash": "c12bb415",
+   "snapshot": "same",
+   "failed": [],
+   "record": {
+    "headingAt:0.65": -6.03,
+    "speedAt:0.65": 18.71
+   }
+  },
+  "TL-hold-p26-v25-right": {
+   "result": "pass",
+   "hash": "60be9a26",
+   "configHash": "c12bb415",
+   "snapshot": "same",
+   "failed": [],
+   "record": {
+    "headingAt:1.25": 45.96,
+    "speedAt:1.25": 25.87,
+    "radius:0.25-1.25": 32.161
+   }
+  },
+  "TL-tap-p26-v25-right": {
+   "result": "pass",
+   "hash": "9cde837e",
+   "configHash": "c12bb415",
+   "snapshot": "same",
+   "failed": [],
+   "record": {
+    "headingAt:0.65": 5.08,
+    "speedAt:0.65": 25.82
+   }
+  },
+  "TL-hold-p26-v25-left": {
+   "result": "pass",
+   "hash": "60be9a26",
+   "configHash": "c12bb415",
+   "snapshot": "same",
+   "failed": [],
+   "record": {
+    "headingAt:1.25": -45.96,
+    "speedAt:1.25": 25.87,
+    "radius:0.25-1.25": 32.161
+   }
+  },
+  "TL-tap-p26-v25-left": {
+   "result": "pass",
+   "hash": "9cde837e",
+   "configHash": "c12bb415",
+   "snapshot": "same",
+   "failed": [],
+   "record": {
+    "headingAt:0.65": -5.08,
+    "speedAt:0.65": 25.82
+   }
+  },
+  "TL-overhold-p14-v14-right": {
+   "result": "pass",
+   "hash": "0c913669",
+   "configHash": "c12bb415",
+   "snapshot": "same",
+   "failed": [],
+   "record": {
+    "firstSkidTime": 1.6,
+    "mountainAngleAtSkid": 109.42,
+    "speedAtSkid": 13.87,
+    "speedAtSkid+1": 2.51
+   }
+  },
+  "TL-overhold-p14-v14-left": {
+   "result": "pass",
+   "hash": "edc3372b",
+   "configHash": "c12bb415",
+   "snapshot": "same",
+   "failed": [],
+   "record": {
+    "firstSkidTime": 1.6,
+    "mountainAngleAtSkid": -109.42,
+    "speedAtSkid": 13.87,
+    "speedAtSkid+1": 2.51
+   }
+  },
+  "TL-overhold-p14-v17-left": {
+   "result": "pass",
+   "hash": "b4999b7b",
+   "configHash": "c12bb415",
+   "snapshot": "same",
+   "failed": [],
+   "record": {
+    "firstSkidTime": 1.82,
+    "mountainAngleAtSkid": -108.69,
+    "speedAtSkid": 16.2,
+    "speedAtSkid+1": 0.9
+   }
+  },
+  "TL-overhold-p14-v20-right": {
+   "result": "pass",
+   "hash": "caaba8f4",
+   "configHash": "c12bb415",
+   "snapshot": "same",
+   "failed": [],
+   "record": {
+    "firstSkidTime": 2.03,
+    "mountainAngleAtSkid": 108.22,
+    "speedAtSkid": 18.29,
+    "speedAtSkid+1": 1.98
+   }
+  },
+  "TL-overhold-p14-v20-left": {
+   "result": "pass",
+   "hash": "56943cce",
+   "configHash": "c12bb415",
+   "snapshot": "same",
+   "failed": [],
+   "record": {
+    "firstSkidTime": 2.03,
+    "mountainAngleAtSkid": -108.22,
+    "speedAtSkid": 18.29,
+    "speedAtSkid+1": 1.98
+   }
+  },
+  "TL-release-p14-v14-right": {
+   "result": "pass",
+   "hash": "19dcd49c",
+   "configHash": "c12bb415",
+   "snapshot": "same",
+   "failed": [],
+   "record": {
+    "firstSkidTime": null,
+    "headingAt:4": 111.52,
+    "speedAt:4": 9.61,
+    "maxMountainAngle": 111.52
+   }
+  },
+  "TL-release-p14-v17-right": {
+   "result": "pass",
+   "hash": "86b5506e",
+   "configHash": "c12bb415",
+   "snapshot": "same",
+   "failed": [],
+   "record": {
+    "firstSkidTime": null,
+    "headingAt:4": 111.45,
+    "speedAt:4": 11.76,
+    "maxMountainAngle": 111.45
+   }
+  },
+  "TL-release-p14-v17-left": {
+   "result": "pass",
+   "hash": "86b5506e",
+   "configHash": "c12bb415",
+   "snapshot": "same",
+   "failed": [],
+   "record": {
+    "firstSkidTime": null,
+    "headingAt:4": -111.45,
+    "speedAt:4": 11.76,
+    "maxMountainAngle": 111.45
+   }
+  },
+  "TL-release-p14-v20-right": {
+   "result": "pass",
+   "hash": "91e85677",
+   "configHash": "c12bb415",
+   "snapshot": "same",
+   "failed": [],
+   "record": {
+    "firstSkidTime": null,
+    "headingAt:4": 111.58,
+    "speedAt:4": 13.72,
+    "maxMountainAngle": 111.58
+   }
+  },
+  "TL-nokey-p14-v10-h110": {
+   "result": "pass",
+   "hash": "09484836",
+   "configHash": "c12bb415",
+   "snapshot": "same",
+   "failed": [],
+   "record": {
+    "maxMountainAngle": 110,
+    "headingAt:3": 110,
+    "speedAt:3": 5.84,
+    "firstSkidTime": null
+   }
+  },
+  "TL-nokey-p14-v10-h150": {
+   "result": "pass",
+   "hash": "3c06983d",
+   "configHash": "c12bb415",
+   "snapshot": "same",
+   "failed": [],
+   "record": {
+    "maxMountainAngle": 150,
+    "headingAt:3": 150,
+    "speedAt:3": 2.36,
+    "firstSkidTime": null
+   }
+  },
+  "TL-nokey-p14-v17-h110": {
+   "result": "pass",
+   "hash": "efab76f7",
+   "configHash": "c12bb415",
+   "snapshot": "same",
+   "failed": [],
+   "record": {
+    "maxMountainAngle": 110,
+    "headingAt:3": 110,
+    "speedAt:3": 11.16,
+    "firstSkidTime": null
+   }
+  },
+  "TL-nokey-p14-v17-h150": {
+   "result": "pass",
+   "hash": "5f4f667c",
+   "configHash": "c12bb415",
+   "snapshot": "same",
+   "failed": [],
+   "record": {
+    "maxMountainAngle": 150,
+    "headingAt:3": 150,
+    "speedAt:3": 7.92,
+    "firstSkidTime": null
+   }
+  },
+  "TL-anglehold-p14-v17-h30-right": {
+   "result": "out of scope",
+   "hash": "7f5dfab3",
+   "configHash": "c12bb415",
+   "snapshot": "new",
+   "failed": [
+    [
+     "Within 95 deg of the fall line (if not: out of scope, not a fail)",
+     98.746,
+     "scope"
+    ]
+   ],
+   "record": {
+    "headingAt:1.25": 98.75,
+    "speedAt:1.25": 16.42,
+    "radius:0.25-1.25": 14.173
+   }
+  },
+  "TL-anglehold-p14-v17-hm30-left": {
+   "result": "out of scope",
+   "hash": "7f5dfab3",
+   "configHash": "c12bb415",
+   "snapshot": "new",
+   "failed": [
+    [
+     "Within 95 deg of the fall line (if not: out of scope, not a fail)",
+     98.746,
+     "scope"
+    ]
+   ],
+   "record": {
+    "headingAt:1.25": -98.75,
+    "speedAt:1.25": 16.42,
+    "radius:0.25-1.25": 14.173
+   }
+  },
+  "TL-anglehold-p14-v17-hm30-right": {
+   "result": "pass",
+   "hash": "8bfbaafe",
+   "configHash": "c12bb415",
+   "snapshot": "same",
+   "failed": [],
+   "record": {
+    "headingAt:1.25": 37.01,
+    "speedAt:1.25": 17.66,
+    "radius:0.25-1.25": 14.914
+   }
+  },
+  "TL-anglehold-p14-v25-h30-right": {
+   "result": "pass",
+   "hash": "d18b5f69",
+   "configHash": "c12bb415",
+   "snapshot": "same",
+   "failed": [],
+   "record": {
+    "headingAt:1.25": 79.07,
+    "speedAt:1.25": 23.23,
+    "radius:0.25-1.25": 28.2
+   }
+  },
+  "TL-anglehold-p14-v25-hm30-left": {
+   "result": "pass",
+   "hash": "d18b5f69",
+   "configHash": "c12bb415",
+   "snapshot": "same",
+   "failed": [],
+   "record": {
+    "headingAt:1.25": -79.07,
+    "speedAt:1.25": 23.23,
+    "radius:0.25-1.25": 28.2
+   }
+  },
+  "TL-anglehold-p14-v25-hm30-right": {
+   "result": "pass",
+   "hash": "b50a2eb5",
+   "configHash": "c12bb415",
+   "snapshot": "same",
+   "failed": [],
+   "record": {
+    "headingAt:1.25": 18.4,
+    "speedAt:1.25": 24.17,
+    "radius:0.25-1.25": 28.981
+   }
+  },
+  "SL-ride-v20-r20": {
+   "result": "pass",
+   "hash": "e6ed6ba5",
+   "configHash": "c12bb415",
+   "snapshot": "same",
+   "failed": [],
+   "record": {
+    "time": 9.49,
+    "speedOut": 18.78,
+    "maxMountainAngle": 46.24
+   }
+  },
+  "SL-ride-v17-r14": {
+   "result": "pass",
+   "hash": "5af015ab",
+   "configHash": "c12bb415",
+   "snapshot": "same",
+   "failed": [],
+   "record": {
+    "time": 12.62,
+    "speedOut": 14.09,
+    "maxMountainAngle": 53.23
+   }
+  },
+  "SL-ride-v20-r14": {
+   "result": "pass",
+   "hash": "581e820b",
+   "configHash": "c12bb415",
+   "snapshot": "same",
+   "failed": [],
+   "record": {
+    "time": 10.48,
+    "speedOut": 16.61,
+    "maxMountainAngle": 45.07
+   }
+  },
+  "BM-scripted-f18-30": {
+   "result": "pass",
+   "hash": "e1401c92",
+   "configHash": "c12bb415",
+   "snapshot": "same",
+   "failed": [],
+   "record": {
+    "gatesPassed": 5,
+    "ended": "finished",
+    "time": 6.57,
+    "skidStarts": 0,
+    "maxFallAngle": 82.3,
+    "maxMountainAngle": 65.92
+   }
+  },
+  "BM-scripted-f18-0": {
+   "result": "pass",
+   "hash": "fd4d2d03",
+   "configHash": "c12bb415",
+   "snapshot": "same",
+   "failed": [],
+   "record": {
+    "gatesPassed": 4,
+    "ended": "finished",
+    "time": 6.58,
+    "skidStarts": 0,
+    "maxFallAngle": 68.69,
+    "maxMountainAngle": 68.69
+   }
+  },
+  "BM-scripted-f18-15": {
+   "result": "pass",
+   "hash": "7ab28963",
+   "configHash": "c12bb415",
+   "snapshot": "same",
+   "failed": [],
+   "record": {
+    "gatesPassed": 5,
+    "ended": "finished",
+    "time": 6.46,
+    "skidStarts": 0,
+    "maxFallAngle": 74.57,
+    "maxMountainAngle": 66.94
+   }
+  },
+  "BM-scripted-f18-45": {
+   "result": "pass",
+   "hash": "80c0ff5d",
+   "configHash": "c12bb415",
+   "snapshot": "same",
+   "failed": [],
+   "record": {
+    "gatesPassed": 4,
+    "ended": "finished",
+    "time": 6.68,
+    "skidStarts": 0,
+    "maxFallAngle": 87.63,
+    "maxMountainAngle": 68.55
+   }
+  },
+  "BM-scripted-f14-30": {
+   "result": "pass",
+   "hash": "adafdd7b",
+   "configHash": "c12bb415",
+   "snapshot": "same",
+   "failed": [],
+   "record": {
+    "gatesPassed": 6,
+    "ended": "finished",
+    "time": 5.68,
+    "skidStarts": 0,
+    "maxFallAngle": 87.56,
+    "maxMountainAngle": 67.39
+   }
+  },
+  "BM-scripted-f14-0": {
+   "result": "pass",
+   "hash": "3bc490c7",
+   "configHash": "c12bb415",
+   "snapshot": "same",
+   "failed": [],
+   "record": {
+    "gatesPassed": 6,
+    "ended": "finished",
+    "time": 5.75,
+    "skidStarts": 0,
+    "maxFallAngle": 67.9,
+    "maxMountainAngle": 67.9
+   }
+  },
+  "BM-scripted-f14-15": {
+   "result": "pass",
+   "hash": "9a76bf96",
+   "configHash": "c12bb415",
+   "snapshot": "same",
+   "failed": [],
+   "record": {
+    "gatesPassed": 6,
+    "ended": "finished",
+    "time": 5.64,
+    "skidStarts": 0,
+    "maxFallAngle": 79.09,
+    "maxMountainAngle": 67.03
+   }
+  },
+  "BM-scripted-f14-45": {
+   "result": "pass",
+   "hash": "0af76cc5",
+   "configHash": "c12bb415",
+   "snapshot": "same",
+   "failed": [],
+   "record": {
+    "gatesPassed": 5,
+    "ended": "finished",
+    "time": 5.78,
+    "skidStarts": 0,
+    "maxFallAngle": 92.67,
+    "maxMountainAngle": 67.09
+   }
+  },
+  "BM-scripted-f22-30": {
+   "result": "pass",
+   "hash": "a4217125",
+   "configHash": "c12bb415",
+   "snapshot": "same",
+   "failed": [],
+   "record": {
+    "gatesPassed": 6,
+    "ended": "finished",
+    "time": 7.48,
+    "skidStarts": 0,
+    "maxFallAngle": 77.96,
+    "maxMountainAngle": 60.43
+   }
+  },
+  "BM-scripted-f22-0": {
+   "result": "pass",
+   "hash": "850d100d",
+   "configHash": "c12bb415",
+   "snapshot": "same",
+   "failed": [],
+   "record": {
+    "gatesPassed": 5,
+    "ended": "finished",
+    "time": 7.48,
+    "skidStarts": 0,
+    "maxFallAngle": 66.75,
+    "maxMountainAngle": 66.75
+   }
+  },
+  "BM-scripted-f22-15": {
+   "result": "pass",
+   "hash": "3a1f4b15",
+   "configHash": "c12bb415",
+   "snapshot": "same",
+   "failed": [],
+   "record": {
+    "gatesPassed": 6,
+    "ended": "finished",
+    "time": 7.38,
+    "skidStarts": 0,
+    "maxFallAngle": 70.56,
+    "maxMountainAngle": 60
+   }
+  },
+  "BM-scripted-f22-45": {
+   "result": "pass",
+   "hash": "213ff606",
+   "configHash": "c12bb415",
+   "snapshot": "same",
+   "failed": [],
+   "record": {
+    "gatesPassed": 3,
+    "ended": "finished",
+    "time": 7.68,
+    "skidStarts": 0,
+    "maxFallAngle": 83.78,
+    "maxMountainAngle": 67.23
+   }
+  },
+  "TL-mirror-hold-p14-v17": {
+   "result": "pass",
+   "failed": [],
+   "actual": {
+    "heading": 0,
+    "x": 0,
+    "speed": 0,
+    "samples": [
+     361,
+     361
+    ]
+   }
+  },
+  "TL-mirror-hold-p0-v10": {
+   "result": "pass",
+   "failed": [],
+   "actual": {
+    "heading": 0,
+    "x": 0,
+    "speed": 0,
+    "samples": [
+     361,
+     361
+    ]
+   }
+  },
+  "TL-mirror-tap-p0-v10": {
+   "result": "pass",
+   "failed": [],
+   "actual": {
+    "heading": 0,
+    "x": 0,
+    "speed": 0,
+    "samples": [
+     241,
+     241
+    ]
+   }
+  },
+  "TL-mirror-hold-p0-v17": {
+   "result": "pass",
+   "failed": [],
+   "actual": {
+    "heading": 0,
+    "x": 0,
+    "speed": 0,
+    "samples": [
+     361,
+     361
+    ]
+   }
+  },
+  "TL-mirror-tap-p0-v17": {
+   "result": "pass",
+   "failed": [],
+   "actual": {
+    "heading": 0,
+    "x": 0,
+    "speed": 0,
+    "samples": [
+     241,
+     241
+    ]
+   }
+  },
+  "TL-mirror-hold-p0-v25": {
+   "result": "pass",
+   "failed": [],
+   "actual": {
+    "heading": 0,
+    "x": 0,
+    "speed": 0,
+    "samples": [
+     361,
+     361
+    ]
+   }
+  },
+  "TL-mirror-tap-p0-v25": {
+   "result": "pass",
+   "failed": [],
+   "actual": {
+    "heading": 0,
+    "x": 0,
+    "speed": 0,
+    "samples": [
+     241,
+     241
+    ]
+   }
+  },
+  "TL-mirror-hold-p14-v10": {
+   "result": "pass",
+   "failed": [],
+   "actual": {
+    "heading": 0,
+    "x": 0,
+    "speed": 0,
+    "samples": [
+     361,
+     361
+    ]
+   }
+  },
+  "TL-mirror-tap-p14-v10": {
+   "result": "pass",
+   "failed": [],
+   "actual": {
+    "heading": 0,
+    "x": 0,
+    "speed": 0,
+    "samples": [
+     241,
+     241
+    ]
+   }
+  },
+  "TL-mirror-tap-p14-v17": {
+   "result": "pass",
+   "failed": [],
+   "actual": {
+    "heading": 0,
+    "x": 0,
+    "speed": 0,
+    "samples": [
+     241,
+     241
+    ]
+   }
+  },
+  "TL-mirror-hold-p14-v25": {
+   "result": "pass",
+   "failed": [],
+   "actual": {
+    "heading": 0,
+    "x": 0,
+    "speed": 0,
+    "samples": [
+     361,
+     361
+    ]
+   }
+  },
+  "TL-mirror-tap-p14-v25": {
+   "result": "pass",
+   "failed": [],
+   "actual": {
+    "heading": 0,
+    "x": 0,
+    "speed": 0,
+    "samples": [
+     241,
+     241
+    ]
+   }
+  },
+  "TL-mirror-hold-p26-v10": {
+   "result": "pass",
+   "failed": [],
+   "actual": {
+    "heading": 0,
+    "x": 0,
+    "speed": 0,
+    "samples": [
+     361,
+     361
+    ]
+   }
+  },
+  "TL-mirror-tap-p26-v10": {
+   "result": "pass",
+   "failed": [],
+   "actual": {
+    "heading": 0,
+    "x": 0,
+    "speed": 0,
+    "samples": [
+     241,
+     241
+    ]
+   }
+  },
+  "TL-mirror-hold-p26-v17": {
+   "result": "pass",
+   "failed": [],
+   "actual": {
+    "heading": 0,
+    "x": 0,
+    "speed": 0,
+    "samples": [
+     361,
+     361
+    ]
+   }
+  },
+  "TL-mirror-tap-p26-v17": {
+   "result": "pass",
+   "failed": [],
+   "actual": {
+    "heading": 0,
+    "x": 0,
+    "speed": 0,
+    "samples": [
+     241,
+     241
+    ]
+   }
+  },
+  "TL-mirror-hold-p26-v25": {
+   "result": "pass",
+   "failed": [],
+   "actual": {
+    "heading": 0,
+    "x": 0,
+    "speed": 0,
+    "samples": [
+     361,
+     361
+    ]
+   }
+  },
+  "TL-mirror-tap-p26-v25": {
+   "result": "pass",
+   "failed": [],
+   "actual": {
+    "heading": 0,
+    "x": 0,
+    "speed": 0,
+    "samples": [
+     241,
+     241
+    ]
+   }
+  },
+  "TL-mirror-overhold-p14-v14": {
+   "result": "pass",
+   "failed": [],
+   "actual": {
+    "heading": 0,
+    "x": 0,
+    "speed": 0,
+    "samples": [
+     481,
+     481
+    ]
+   }
+  },
+  "TL-mirror-overhold-p14-v17": {
+   "result": "pass",
+   "failed": [],
+   "actual": {
+    "heading": 0,
+    "x": 0,
+    "speed": 0,
+    "samples": [
+     481,
+     481
+    ]
+   }
+  },
+  "TL-mirror-overhold-p14-v20": {
+   "result": "pass",
+   "failed": [],
+   "actual": {
+    "heading": 0,
+    "x": 0,
+    "speed": 0,
+    "samples": [
+     481,
+     481
+    ]
+   }
+  },
+  "TL-hold-p14-v17-right-rule-off": {
+   "result": "pass",
+   "failed": [],
+   "actual": {
+    "a": "a2772988",
+    "b": "a2772988"
+   }
+  },
+  "TL-hold-p14-v17-left-rule-off": {
+   "result": "pass",
+   "failed": [],
+   "actual": {
+    "a": "d0bf03c1",
+    "b": "d0bf03c1"
+   }
+  },
+  "TL-tap-p14-v17-right-rule-off": {
+   "result": "pass",
+   "failed": [],
+   "actual": {
+    "a": "e3fb533c",
+    "b": "e3fb533c"
+   }
+  },
+  "TL-hold-p0-v10-right-rule-off": {
+   "result": "out of scope",
+   "failed": []
+  },
+  "TL-tap-p0-v10-right-rule-off": {
+   "result": "pass",
+   "failed": [],
+   "actual": {
+    "a": "745836cf",
+    "b": "745836cf"
+   }
+  },
+  "TL-hold-p0-v10-left-rule-off": {
+   "result": "out of scope",
+   "failed": []
+  },
+  "TL-tap-p0-v10-left-rule-off": {
+   "result": "pass",
+   "failed": [],
+   "actual": {
+    "a": "f45836cf",
+    "b": "f45836cf"
+   }
+  },
+  "TL-hold-p0-v17-right-rule-off": {
+   "result": "pass",
+   "failed": [],
+   "actual": {
+    "a": "e6e699c9",
+    "b": "e6e699c9"
+   }
+  },
+  "TL-tap-p0-v17-right-rule-off": {
+   "result": "pass",
+   "failed": [],
+   "actual": {
+    "a": "b0a8f027",
+    "b": "b0a8f027"
+   }
+  },
+  "TL-hold-p0-v17-left-rule-off": {
+   "result": "pass",
+   "failed": [],
+   "actual": {
+    "a": "e6e699c9",
+    "b": "e6e699c9"
+   }
+  },
+  "TL-tap-p0-v17-left-rule-off": {
+   "result": "pass",
+   "failed": [],
+   "actual": {
+    "a": "b0a8f027",
+    "b": "b0a8f027"
+   }
+  },
+  "TL-hold-p0-v25-right-rule-off": {
+   "result": "pass",
+   "failed": [],
+   "actual": {
+    "a": "534110c3",
+    "b": "534110c3"
+   }
+  },
+  "TL-tap-p0-v25-right-rule-off": {
+   "result": "pass",
+   "failed": [],
+   "actual": {
+    "a": "92d749da",
+    "b": "92d749da"
+   }
+  },
+  "TL-hold-p0-v25-left-rule-off": {
+   "result": "pass",
+   "failed": [],
+   "actual": {
+    "a": "534110c3",
+    "b": "534110c3"
+   }
+  },
+  "TL-tap-p0-v25-left-rule-off": {
+   "result": "pass",
+   "failed": [],
+   "actual": {
+    "a": "12d749da",
+    "b": "12d749da"
+   }
+  },
+  "TL-hold-p14-v10-right-rule-off": {
+   "result": "out of scope",
+   "failed": []
+  },
+  "TL-tap-p14-v10-right-rule-off": {
+   "result": "pass",
+   "failed": [],
+   "actual": {
+    "a": "75e9e4fa",
+    "b": "75e9e4fa"
+   }
+  },
+  "TL-hold-p14-v10-left-rule-off": {
+   "result": "out of scope",
+   "failed": []
+  },
+  "TL-tap-p14-v10-left-rule-off": {
+   "result": "pass",
+   "failed": [],
+   "actual": {
+    "a": "75e9e4fa",
+    "b": "75e9e4fa"
+   }
+  },
+  "TL-tap-p14-v17-left-rule-off": {
+   "result": "pass",
+   "failed": [],
+   "actual": {
+    "a": "e3fb533c",
+    "b": "e3fb533c"
+   }
+  },
+  "TL-hold-p14-v25-right-rule-off": {
+   "result": "pass",
+   "failed": [],
+   "actual": {
+    "a": "e12400be",
+    "b": "e12400be"
+   }
+  },
+  "TL-tap-p14-v25-right-rule-off": {
+   "result": "pass",
+   "failed": [],
+   "actual": {
+    "a": "f148fad0",
+    "b": "f148fad0"
+   }
+  },
+  "TL-hold-p14-v25-left-rule-off": {
+   "result": "pass",
+   "failed": [],
+   "actual": {
+    "a": "e12400be",
+    "b": "e12400be"
+   }
+  },
+  "TL-tap-p14-v25-left-rule-off": {
+   "result": "pass",
+   "failed": [],
+   "actual": {
+    "a": "f148fad0",
+    "b": "f148fad0"
+   }
+  },
+  "TL-hold-p26-v10-right-rule-off": {
+   "result": "pass",
+   "failed": [],
+   "actual": {
+    "a": "79010903",
+    "b": "79010903"
+   }
+  },
+  "TL-tap-p26-v10-right-rule-off": {
+   "result": "pass",
+   "failed": [],
+   "actual": {
+    "a": "d4561cd2",
+    "b": "d4561cd2"
+   }
+  },
+  "TL-hold-p26-v10-left-rule-off": {
+   "result": "pass",
+   "failed": [],
+   "actual": {
+    "a": "26f52316",
+    "b": "26f52316"
+   }
+  },
+  "TL-tap-p26-v10-left-rule-off": {
+   "result": "pass",
+   "failed": [],
+   "actual": {
+    "a": "d4561cd2",
+    "b": "d4561cd2"
+   }
+  },
+  "TL-hold-p26-v17-right-rule-off": {
+   "result": "pass",
+   "failed": [],
+   "actual": {
+    "a": "59a52140",
+    "b": "59a52140"
+   }
+  },
+  "TL-tap-p26-v17-right-rule-off": {
+   "result": "pass",
+   "failed": [],
+   "actual": {
+    "a": "98c9e051",
+    "b": "98c9e051"
+   }
+  },
+  "TL-hold-p26-v17-left-rule-off": {
+   "result": "pass",
+   "failed": [],
+   "actual": {
+    "a": "59a52140",
+    "b": "59a52140"
+   }
+  },
+  "TL-tap-p26-v17-left-rule-off": {
+   "result": "pass",
+   "failed": [],
+   "actual": {
+    "a": "98c9e051",
+    "b": "98c9e051"
+   }
+  },
+  "TL-hold-p26-v25-right-rule-off": {
+   "result": "pass",
+   "failed": [],
+   "actual": {
+    "a": "60be9a26",
+    "b": "60be9a26"
+   }
+  },
+  "TL-tap-p26-v25-right-rule-off": {
+   "result": "pass",
+   "failed": [],
+   "actual": {
+    "a": "9cde837e",
+    "b": "9cde837e"
+   }
+  },
+  "TL-hold-p26-v25-left-rule-off": {
+   "result": "pass",
+   "failed": [],
+   "actual": {
+    "a": "60be9a26",
+    "b": "60be9a26"
+   }
+  },
+  "TL-tap-p26-v25-left-rule-off": {
+   "result": "pass",
+   "failed": [],
+   "actual": {
+    "a": "9cde837e",
+    "b": "9cde837e"
+   }
+  },
+  "TL-mirror-release-p14-v17": {
+   "result": "pass",
+   "failed": [],
+   "actual": {
+    "heading": 0,
+    "x": 0,
+    "speed": 0,
+    "samples": [
+     481,
+     481
+    ]
+   }
+  },
+  "TL-nokey-p14-v10-h110-rule-off": {
+   "result": "pass",
+   "failed": [],
+   "actual": {
+    "a": "09484836",
+    "b": "09484836"
+   }
+  },
+  "TL-nokey-p14-v10-h150-rule-off": {
+   "result": "pass",
+   "failed": [],
+   "actual": {
+    "a": "3c06983d",
+    "b": "3c06983d"
+   }
+  },
+  "TL-nokey-p14-v17-h110-rule-off": {
+   "result": "pass",
+   "failed": [],
+   "actual": {
+    "a": "efab76f7",
+    "b": "efab76f7"
+   }
+  },
+  "TL-nokey-p14-v17-h150-rule-off": {
+   "result": "pass",
+   "failed": [],
+   "actual": {
+    "a": "5f4f667c",
+    "b": "5f4f667c"
+   }
+  },
+  "TL-anglehold-p14-v17-h30-right-rule-off": {
+   "result": "out of scope",
+   "failed": []
+  },
+  "TL-anglehold-p14-v17-hm30-left-rule-off": {
+   "result": "out of scope",
+   "failed": []
+  },
+  "TL-anglehold-p14-v17-hm30-right-rule-off": {
+   "result": "pass",
+   "failed": [],
+   "actual": {
+    "a": "8bfbaafe",
+    "b": "8bfbaafe"
+   }
+  },
+  "TL-mirror-anglehold-p14-v17": {
+   "result": "pass",
+   "failed": [],
+   "actual": {
+    "heading": 0,
+    "x": 0,
+    "speed": 0,
+    "samples": [
+     361,
+     361
+    ]
+   }
+  },
+  "TL-anglehold-p14-v25-h30-right-rule-off": {
+   "result": "pass",
+   "failed": [],
+   "actual": {
+    "a": "d18b5f69",
+    "b": "d18b5f69"
+   }
+  },
+  "TL-anglehold-p14-v25-hm30-left-rule-off": {
+   "result": "pass",
+   "failed": [],
+   "actual": {
+    "a": "d18b5f69",
+    "b": "d18b5f69"
+   }
+  },
+  "TL-anglehold-p14-v25-hm30-right-rule-off": {
+   "result": "pass",
+   "failed": [],
+   "actual": {
+    "a": "b50a2eb5",
+    "b": "b50a2eb5"
+   }
+  },
+  "TL-mirror-anglehold-p14-v25": {
+   "result": "pass",
+   "failed": [],
+   "actual": {
+    "heading": 0,
+    "x": 0,
+    "speed": 0,
+    "samples": [
+     361,
+     361
+    ]
+   }
+  },
+  "SL-ride-v20-r20-rule-off": {
+   "result": "pass",
+   "failed": [],
+   "actual": {
+    "a": "e6ed6ba5",
+    "b": "e6ed6ba5"
+   }
+  },
+  "SL-ride-v17-r14-rule-off": {
+   "result": "pass",
+   "failed": [],
+   "actual": {
+    "a": "5af015ab",
+    "b": "5af015ab"
+   }
+  },
+  "SL-ride-v20-r14-rule-off": {
+   "result": "pass",
+   "failed": [],
+   "actual": {
+    "a": "581e820b",
+    "b": "581e820b"
+   }
+  },
+  "BM-scripted-f18-30-rule-off": {
+   "result": "pass",
+   "failed": [],
+   "actual": {
+    "a": "e1401c92",
+    "b": "e1401c92"
+   }
+  },
+  "BM-scripted-f18-0-rule-off": {
+   "result": "pass",
+   "failed": [],
+   "actual": {
+    "a": "fd4d2d03",
+    "b": "fd4d2d03"
+   }
+  },
+  "BM-scripted-f18-15-rule-off": {
+   "result": "pass",
+   "failed": [],
+   "actual": {
+    "a": "7ab28963",
+    "b": "7ab28963"
+   }
+  },
+  "BM-scripted-f18-45-rule-off": {
+   "result": "pass",
+   "failed": [],
+   "actual": {
+    "a": "80c0ff5d",
+    "b": "80c0ff5d"
+   }
+  },
+  "BM-scripted-f14-30-rule-off": {
+   "result": "pass",
+   "failed": [],
+   "actual": {
+    "a": "adafdd7b",
+    "b": "adafdd7b"
+   }
+  },
+  "BM-scripted-f14-0-rule-off": {
+   "result": "pass",
+   "failed": [],
+   "actual": {
+    "a": "3bc490c7",
+    "b": "3bc490c7"
+   }
+  },
+  "BM-scripted-f14-15-rule-off": {
+   "result": "pass",
+   "failed": [],
+   "actual": {
+    "a": "9a76bf96",
+    "b": "9a76bf96"
+   }
+  },
+  "BM-scripted-f14-45-rule-off": {
+   "result": "pass",
+   "failed": [],
+   "actual": {
+    "a": "0af76cc5",
+    "b": "0af76cc5"
+   }
+  },
+  "BM-scripted-f22-30-rule-off": {
+   "result": "pass",
+   "failed": [],
+   "actual": {
+    "a": "a4217125",
+    "b": "a4217125"
+   }
+  },
+  "BM-scripted-f22-0-rule-off": {
+   "result": "pass",
+   "failed": [],
+   "actual": {
+    "a": "850d100d",
+    "b": "850d100d"
+   }
+  },
+  "BM-scripted-f22-15-rule-off": {
+   "result": "pass",
+   "failed": [],
+   "actual": {
+    "a": "3a1f4b15",
+    "b": "3a1f4b15"
+   }
+  },
+  "BM-scripted-f22-45-rule-off": {
+   "result": "pass",
+   "failed": [],
+   "actual": {
+    "a": "213ff606",
+    "b": "213ff606"
+   }
+  }
+ }
+}

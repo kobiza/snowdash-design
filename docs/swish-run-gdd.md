@@ -138,12 +138,13 @@ All numbers are **starting values for tuning**, and all of them are parameters i
 - ✅ **Not every crouch ends in a jump.** The effect of releasing the crouch (extending) depends on where the skier is:
   | Where you extend | Effect |
   |---|---|
-  | At a lip or on top of a crest | **Pop**: extra vertical speed (the current behavior) |
-  | On a backside: the ground falls away ahead (after a crest, or just after landing on a downslope) | **Terrain pump**: a push along the surface, so the skier gains speed and stays on the ground |
+  | At a lip, or on rising ground up to the top of a crest | **Pop**: extra vertical speed. Never after the top (phase 1l) |
+  | On a backside: the ground falls away (from the top of a crest onward, or just after landing on a downslope) | **Terrain pump**: a push along the surface, so the skier gains speed and stays on the ground |
   | On flat or uniform slope | Little or nothing. Spam gives no gain |
 - 💡 **Absorb over a crest:** holding crouch while passing over a crest raises the takeoff threshold, so the skier stays on the ground instead of being launched.
 - 💡 **Land and pump:** land crouched (absorb), then extend at the exact moment the slope drops away to turn the landing into speed.
 - 💡 Pump strength grows with crouch charge and with how well the extension matches the backside (timing window), similar to the turn pump.
+- 📝 **Every extend gets a cue (phase 1l):** a sound and a short text near the skier (PUMP! / pump · early / pump · late / POP), plus a short speed surge after a pump. Playtest #35: a +1.5 m/s pump with no cue can't be felt.
 - ✅ Automated test: crouch spam is never faster than rolling the same terrain with good timing, and extending on a backside is faster than not crouching at all.
 
 ### 13. Crash rules

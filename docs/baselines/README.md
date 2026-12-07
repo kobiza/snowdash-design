@@ -28,7 +28,7 @@ Format: `{"build","date","math","map","cells":{"L3 base v14-r28":"pass 5 <rideHa
 
 | File | Map | Config | Math fingerprint | Cells | Recorded |
 |---|---|---|---|---|---|
-| `slalom-ladder@54542a7d.math-6d935606.json` | Slalom ladder `54542a7d` | Built-in defaults, 6 built-in characters, L2 + L3 | `6d935606` (the user's Mac and the desktop app's browser) | 144 (L3 61/72 pass, L2 67/72) | 2026-12-03, build phase-1k.3; identical to the user's 1k.2 report |
+| `slalom-ladder@54542a7d.math-6d935606.json` | Slalom ladder `54542a7d` | Built-in defaults, 6 built-in characters, L2 + L3 | `6d935606` (the user's Mac and the desktop app's browser) | 144 (L3 61/72 pass, L2 67/72) | 2026-12-03, build phase-1k.3; identical to the user's 1k.2 report. **2026-12-05, phase-1l** (user's OK): 3 L3 cells re-recorded, hash only (L3 purple v17-r10 `0a439520`, L3 purple v20-r10 `a4948944`, L3 teal v20-r20 `4046262c`; tuning log #41). The game's built-in 6d935606 record was still phase-1k.3 on bundle index-DTjN-Ttv.js (the AI re-recorded only its Node `eb8640f0` record) |
 
 - A baseline only applies on a machine with the same math fingerprint. If the fingerprint differs, the game ignores it and says so in `warnings`.
 - The game also has its own built-in baseline for Node's fingerprint `eb8640f0`, which the platform AI uses in its check suite.

@@ -1,0 +1,330 @@
+<title>Swish Run Character Studio</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* Layout: the 3D stage fills the left, a gear rack panel sits on the right (stacks under the stage on phones). */
+:root {
+  --bg: #e9edf3;
+  --panel: #f8f9fb;
+  --fg: #182033;
+  --muted: #5b6579;
+  --line: #d3d9e3;
+  --chip: #eef1f5;
+  --chip-on: #182033;
+  --chip-on-fg: #f8f9fb;
+  --accent: #e8742a;
+  --leg: #7b3fd0;
+  --display: "Space Grotesk", "Inter", system-ui, sans-serif;
+  --body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #11151d; --panel: #171c26; --fg: #e6eaf2; --muted: #98a2b6; --line: #2a3242;
+    --chip: #222937; --chip-on: #e6eaf2; --chip-on-fg: #11151d; --accent: #f08a45; --leg: #b08cff; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #11151d; --panel: #171c26; --fg: #e6eaf2; --muted: #98a2b6; --line: #2a3242;
+  --chip: #222937; --chip-on: #e6eaf2; --chip-on-fg: #11151d; --accent: #f08a45; --leg: #b08cff; color-scheme: dark;
+}
+html, body { height: 100%; margin: 0; overflow: hidden; }
+body { background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 14px; }
+.app { display: grid; grid-template-columns: minmax(0, 1fr) 360px; height: 100vh; height: 100dvh; overflow: hidden; }
+#stage { position: relative; min-width: 0; min-height: 0; overflow: hidden; }
+#stage canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+.inset-label { position: absolute; font: 500 11px/1 var(--body); color: #fff; background: rgba(16, 20, 28, .55); padding: 3px 6px; border-radius: 3px; pointer-events: none; }
+.inset-frame { position: absolute; border: 1px solid rgba(255, 255, 255, .7); pointer-events: none; }
+.hint { position: absolute; top: 12px; left: max(12px, env(safe-area-inset-left, 0px)); font: 500 12px/1.3 var(--body); color: #fff; background: rgba(16, 20, 28, .45); padding: 6px 9px; border-radius: 4px; pointer-events: none; }
+.panel { background: var(--panel); border-left: 1px solid var(--line); overflow-y: auto; overscroll-behavior: contain; min-height: 0; padding-block: 18px 24px; padding-left: max(18px, env(safe-area-inset-left, 0px)); padding-right: max(18px, env(safe-area-inset-right, 0px)); display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+h1 { font: 700 22px/1.1 var(--display); margin: 0; letter-spacing: -.01em; }
+.sub { color: var(--muted); margin: 4px 0 0; line-height: 1.4; }
+.group { display: flex; flex-direction: column; gap: 8px; }
+.group-h { font: 600 11px/1 var(--body); letter-spacing: .09em; text-transform: uppercase; color: var(--muted); }
+.row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button.chip { font: 500 13px/1 var(--body); padding: 8px 11px; border-radius: 6px; border: 1px solid var(--line); background: var(--chip); color: var(--fg); cursor: pointer; }
+button.chip[aria-pressed="true"] { background: var(--chip-on); color: var(--chip-on-fg); border-color: var(--chip-on); }
+button.chip:focus-visible, button.sw:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.slot { display: flex; flex-direction: column; gap: 8px; padding-block: 12px; border-top: 1px solid var(--line); }
+.slot-h { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.slot-name { font: 600 14px/1 var(--display); }
+.cw-name { color: var(--muted); font-size: 12px; }
+.cw-name .rare { color: var(--accent); font-weight: 600; }
+button.sw { width: 30px; height: 30px; border-radius: 50%; border: 2px solid var(--line); cursor: pointer; position: relative; padding: 0; }
+button.sw[aria-pressed="true"] { border-color: var(--accent); box-shadow: 0 0 0 2px var(--panel), 0 0 0 4px var(--accent); }
+button.sw .star { position: absolute; top: -6px; right: -6px; width: 15px; height: 15px; border-radius: 50%; background: var(--accent); color: #fff; font: 700 9px/15px var(--body); text-align: center; }
+button.sw .star.leg { background: var(--leg); }
+.cw-name .rare.leg { color: var(--leg); }
+.stats { font-variant-numeric: tabular-nums; color: var(--muted); font-size: 12px; line-height: 1.5; }
+label.check { display: inline-flex; gap: 6px; align-items: center; cursor: pointer; }
+@media (max-width: 760px) {
+  .app { grid-template-columns: 1fr; grid-template-rows: 48vh minmax(0, 1fr); grid-template-rows: 48dvh minmax(0, 1fr); }
+  .panel { border-left: 0; border-top: 1px solid var(--line); }
+}
+</style>
+
+<div class="app">
+  <div id="stage">
+    <div class="hint">Drag to orbit · scroll to zoom</div>
+  </div>
+  <aside class="panel">
+    <div>
+      <h1>Character Studio</h1>
+      <p class="sub">Eight riders built from one gear collection: printed suits (flames, zebra, leopard, tiger, camo, galaxy and more), six ski shapes, three ski goggle shapes. Orange ★ is rare, purple ★ is legendary. Prints are drawn by a small shader; everything else is flat colour per face. Bottom left: the leaderboard portrait at 128 and 64 px.</p>
+    </div>
+    <div class="group">
+      <div class="group-h">Riders</div>
+      <div class="row" id="riders"></div>
+      <label class="check"><input type="checkbox" id="lineup"> Line-up (all riders)</label>
+    </div>
+    <div class="group">
+      <div class="group-h">Suit sets (jacket + pants)</div>
+      <div class="row" id="sets"></div>
+    </div>
+    <div class="group">
+      <div class="group-h">Pose</div>
+      <div class="row" id="poses"></div>
+    </div>
+    <div class="group">
+      <div class="group-h">View</div>
+      <div class="row" id="views"></div>
+      <label class="check"><input type="checkbox" id="turntable"> Turntable</label>
+    </div>
+    <div class="group">
+      <div class="group-h">Light</div>
+      <div class="row" id="lights"></div>
+    </div>
+    <div class="group">
+      <div class="group-h">Gear</div>
+      <div id="slots"></div>
+    </div>
+    <div class="group">
+      <div class="row"><button class="chip" id="copy">Copy look</button><button class="chip" id="reset">Reset rider</button></div>
+      <div class="stats" id="stats"></div>
+    </div>
+  </aside>
+</div>
+
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.184.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.184.0/examples/jsm/"
+} }
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { V, TAU, rng, hash3, vnoise, shade, cyl } from './kit/math.js';
+import { mesh } from './kit/paint.js';
+import { GEAR, RIDERS, cwList, cw, pick } from './kit/catalog.js';
+import { POSES, buildRider, riderStats, riderHash, toLoadout, swatchCss, KIT } from './kit/rider.js';
+
+/* =====================================================================
+   Scene
+   ===================================================================== */
+const stage = document.getElementById('stage');
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap;
+// Same renderer setup as the game Locker: Neutral tone mapping, PCF shadows, sun pi, hemisphere pi/2.
+renderer.toneMapping = THREE.NeutralToneMapping; renderer.toneMappingExposure = 1.0;
+stage.prepend(renderer.domElement);
+
+const scene = new THREE.Scene();
+const cam = new THREE.PerspectiveCamera(32, 1, 0.05, 200);
+const pcam = new THREE.PerspectiveCamera(26, 1, 0.05, 50);
+const controls = new OrbitControls(cam, renderer.domElement);
+controls.enableDamping = true; controls.minDistance = 0.8; controls.maxDistance = 20; controls.maxPolarAngle = Math.PI * 0.53;
+
+const hemi = new THREE.HemisphereLight(0xffffff, 0xffffff, 1); scene.add(hemi);
+const sun = new THREE.DirectionalLight(0xffffff, 3); sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.02;
+Object.assign(sun.shadow.camera, { left: -2.2, right: 2.2, top: 2.4, bottom: -1.6, near: 0.5, far: 25 });
+sun.target.position.set(0, 0.8, 0); scene.add(sun, sun.target);
+
+// snow
+{
+  const g = new THREE.PlaneGeometry(40, 40, 56, 56); g.rotateX(-Math.PI / 2);
+  const p = g.attributes.position;
+  for (let i = 0; i < p.count; i++) {
+    const x = p.getX(i), z = p.getZ(i), r = Math.hypot(x, z);
+    const k = THREE.MathUtils.smoothstep(r, 1.6, 4);
+    p.setY(i, (vnoise(x * 0.35, 0, z * 0.35) - 0.5) * 0.5 * k + (r > 9 ? (r - 9) * 0.05 : 0));
+  }
+  const m = mesh(g, (ctr, n, i) => shade('#f6f3f0', 0.97 + hash3(i, 1, 2) * 0.05), 'snow');
+  m.castShadow = false; scene.add(m);
+}
+// distant mountains and pines for context
+{
+  const R = rng(99);
+  for (let i = 0; i < 9; i++) {
+    const a = i / 9 * TAU + R() * 0.3, d = 26 + R() * 8, h = 6 + R() * 7;
+    const g = new THREE.ConeGeometry(5 + R() * 4, h, 6 + Math.floor(R() * 3), 3);
+    const pp = g.attributes.position; for (let k = 0; k < pp.count; k++) if (pp.getY(k) < h / 2 - 0.1) pp.setX(k, pp.getX(k) * (1 + (R() - 0.5) * 0.25));
+    const m = mesh(g, ctr => (ctr.y > h * 0.05 ? '#eef0f4' : '#7d8aa6'), 'snow');
+    m.position.set(Math.sin(a) * d, h / 2 - 0.6, Math.cos(a) * d); m.castShadow = false; scene.add(m);
+  }
+  for (let i = 0; i < 16; i++) {
+    const a = R() * TAU, d = 7 + R() * 9; const tree = new THREE.Group();
+    for (let k = 0; k < 3; k++) { const c = mesh(new THREE.ConeGeometry(0.75 - k * 0.18, 1.0, 6), k % 2 ? '#2f5a45' : '#27503d'); c.position.y = 0.8 + k * 0.55; tree.add(c); }
+    tree.add(mesh(cyl(0.08, 0.08, 0.5, 5), '#5a4636')).position.y = 0.4;
+    const s = 0.9 + R() * 0.8; tree.scale.setScalar(s); tree.position.set(Math.sin(a) * d, 0, Math.cos(a) * d); scene.add(tree);
+  }
+}
+
+const LIGHTS = {
+  'Late afternoon': { sun: '#ffd0a0', si: 3.1, pos: [-4, 3.0, 4.2], sky: '#a9c0ee', ground: '#efe0d2', hi: 1.15, grad: ['#3a63b6', '#87a8df', '#f1d2bd'] },
+  'Midday': { sun: '#fff5e8', si: 3.0, pos: [1.6, 7, 3.2], sky: '#bcd2f4', ground: '#f2f0ec', hi: 1.3, grad: ['#2c6bcf', '#7eaee9', '#e2ecf7'] },
+  'Morning': { sun: '#ffe1c4', si: 2.8, pos: [4.2, 3.4, 3], sky: '#b4c7ec', ground: '#eee5df', hi: 1.2, grad: ['#4a76c5', '#9bb9e6', '#f4e0d0'] },
+};
+function setLight(name) {
+  const L = LIGHTS[name];
+  sun.color.set(L.sun); sun.intensity = Math.PI; sun.position.set(...L.pos);
+  hemi.color.set(L.sky); hemi.groundColor.set(L.ground); hemi.intensity = Math.PI * 0.5;
+  const cv = document.createElement('canvas'); cv.width = 4; cv.height = 256;
+  const cx = cv.getContext('2d'); const gr = cx.createLinearGradient(0, 0, 0, 256);
+  gr.addColorStop(0, L.grad[0]); gr.addColorStop(0.55, L.grad[1]); gr.addColorStop(1, L.grad[2]);
+  cx.fillStyle = gr; cx.fillRect(0, 0, 4, 256);
+  const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace;
+  if (scene.background) scene.background.dispose();
+  scene.background = tex; scene.fog = new THREE.Fog(L.grad[2], 14, 48);
+  state.light = name;
+}
+
+const VIEWS = {
+  'Three-quarter': { pos: [2.2, 1.45, 2.9], tgt: [0, 0.9, 0] },
+  'Front': { pos: [0, 1.2, 3.6], tgt: [0, 0.92, 0] },
+  'Back': { pos: [0, 1.35, -3.6], tgt: [0, 0.92, 0] },
+  'Chase': { pos: [0, 2.3, -5.0], tgt: [0, 0.85, 1.6] },
+  'Portrait': { pos: [0.3, 1.52, 1.3], tgt: [0, 1.42, 0] },
+};
+function setView(name) { const v = VIEWS[name]; cam.position.set(...v.pos); controls.target.set(...v.tgt); controls.update(); state.view = name; }
+
+/* =====================================================================
+   State + UI
+   ===================================================================== */
+const state = { riders: RIDERS.map(r => structuredClone(r.look)), cur: 0, light: 'Late afternoon', view: 'Three-quarter', spin: false, pose: 'Standing', lineup: false };
+state.look = state.riders[0];
+let rider = null, crowd = null;
+function disposeTree(o) { o.traverse(m => { if (m.geometry) m.geometry.dispose(); }); }
+const ITEMS = (() => { let shapes = 0, cws = 0; for (const [slot, d] of Object.entries(GEAR)) for (const o of d.options) { shapes++; cws += cwList(slot, o.id).length; } return { shapes, cws }; })();
+function rebuild() {
+  if (crowd) { scene.remove(crowd); disposeTree(crowd); }
+  crowd = new THREE.Group();
+  const build = lk => buildRider(lk, state.pose).root;
+  if (state.lineup) {
+    const n = state.riders.length;
+    state.riders.forEach((lk, i) => { const r = build(lk); r.position.x = (i - (n - 1) / 2) * 0.95; crowd.add(r); if (i === state.cur) rider = r; });
+  } else { rider = build(state.look); crowd.add(rider); }
+  scene.add(crowd);
+  const hp = rider.userData.head.clone().add(rider.position);
+  pcam.position.set(hp.x + 0.12, hp.y + 0.06, hp.z + 1.0); pcam.lookAt(hp.x, hp.y - 0.03, hp.z);
+  VIEWS.Portrait = { pos: [hp.x + 0.3, hp.y + 0.08, hp.z + 1.25], tgt: [hp.x, hp.y - 0.03, hp.z] };
+  Object.assign(sun.shadow.camera, state.lineup ? { left: -4.6, right: 4.6, top: 3.2, bottom: -2.6 } : { left: -2.2, right: 2.2, top: 2.4, bottom: -1.6 });
+  sun.shadow.camera.updateProjectionMatrix();
+  const { triangles: tris, meshes } = riderStats(rider);
+  document.getElementById('stats').textContent = `${RIDERS[state.cur].name}: ${tris.toLocaleString()} triangles · ${meshes} meshes. Collection: ${ITEMS.shapes} shapes, ${ITEMS.cws} colourways.`;
+  renderSlots(); renderRiders();
+}
+
+function chipRow(el, names, current, onPick) {
+  el.innerHTML = '';
+  for (const n of names) {
+    const b = document.createElement('button'); b.className = 'chip'; b.textContent = n; b.type = 'button';
+    b.setAttribute('aria-pressed', String(n === current)); b.onclick = () => onPick(n); el.append(b);
+  }
+}
+function renderTop() {
+  chipRow(document.getElementById('poses'), Object.keys(POSES), state.pose, n => { state.pose = n; rebuild(); renderTop(); });
+  chipRow(document.getElementById('views'), Object.keys(VIEWS), state.view, n => { setView(n); renderTop(); });
+  chipRow(document.getElementById('lights'), Object.keys(LIGHTS), state.light, n => { setLight(n); renderTop(); });
+}
+const SETS = cwList('top', 'jacket').filter(c => c.pat && cwList('bottom', 'ski').some(d => d.name === c.name)).map(c => c.name);
+function renderRiders() {
+  chipRow(document.getElementById('riders'), RIDERS.map(r => r.name), RIDERS[state.cur].name, n => {
+    state.cur = RIDERS.findIndex(r => r.name === n); state.look = state.riders[state.cur]; rebuild();
+  });
+  const L = state.look, curSet = L.top.id === 'jacket' && L.bottom.id === 'ski' && cw(L, 'top').name === cw(L, 'bottom').name ? cw(L, 'top').name : null;
+  chipRow(document.getElementById('sets'), SETS, curSet, n => {
+    state.look.top = pick('top', 'jacket', n); state.look.bottom = pick('bottom', 'ski', n); rebuild();
+  });
+}
+const rarTag = r => (r ? ` · <span class="rare${r === 'legendary' ? ' leg' : ''}">${r}</span>` : '');
+function renderSlots() {
+  const host = document.getElementById('slots'); host.innerHTML = '';
+  for (const [slot, def] of Object.entries(GEAR)) {
+    const cur = state.look[slot], list = cwList(slot, cur.id), c = cw(state.look, slot);
+    const wrap = document.createElement('div'); wrap.className = 'slot';
+    wrap.innerHTML = `<div class="slot-h"><span class="slot-name">${def.label}</span><span class="cw-name">${c.name}${rarTag(c.rarity)}</span></div>`;
+    if (def.options.length > 1) {
+      const opts = document.createElement('div'); opts.className = 'row';
+      chipRow(opts, def.options.map(o => o.label), def.options.find(o => o.id === cur.id).label, lab => {
+        const prev = c.name; cur.id = def.options.find(o => o.label === lab).id;
+        const l2 = cwList(slot, cur.id), same = l2.findIndex(x => x.name === prev);
+        cur.cw = same >= 0 ? same : cur.cw < l2.length ? cur.cw : 0; rebuild();
+      });
+      wrap.append(opts);
+    } else {
+      const one = document.createElement('div'); one.className = 'cw-name'; one.textContent = def.options[0].label; wrap.append(one);
+    }
+    const sw = document.createElement('div'); sw.className = 'row';
+    list.forEach((cwy, i) => {
+      const b = document.createElement('button'); b.className = 'sw'; b.type = 'button'; b.title = cwy.name + (cwy.rarity ? ` (${cwy.rarity})` : ''); b.setAttribute('aria-label', `${def.label}: ${cwy.name}`);
+      b.style.background = swatchCss(slot, cwy); b.setAttribute('aria-pressed', String(i === Math.min(cur.cw, list.length - 1)));
+      if (cwy.rarity) b.innerHTML = `<span class="star${cwy.rarity === 'legendary' ? ' leg' : ''}">★</span>`;
+      b.onclick = () => { cur.cw = i; rebuild(); }; sw.append(b);
+    });
+    wrap.append(sw); host.append(wrap);
+  }
+}
+document.getElementById('turntable').onchange = e => { state.spin = e.target.checked; };
+document.getElementById('lineup').onchange = e => {
+  state.lineup = e.target.checked; rebuild();
+  if (state.lineup) { const d = Math.max(7, 4.3 / (Math.tan(cam.fov * Math.PI / 360) * cam.aspect)); cam.position.set(0, 1.4 + d * 0.06, d); controls.target.set(0, 0.85, 0); controls.update(); } else setView(state.view);
+};
+document.getElementById('reset').onclick = () => { state.riders[state.cur] = structuredClone(RIDERS[state.cur].look); state.look = state.riders[state.cur]; rebuild(); };
+document.getElementById('copy').onclick = async e => {
+  const txt = JSON.stringify({ ...toLoadout(state.look), rider: RIDERS[state.cur].name });
+  try { await navigator.clipboard.writeText(txt); e.target.textContent = 'Copied'; } catch { e.target.textContent = 'Copy failed'; }
+  setTimeout(() => { e.target.textContent = 'Copy look'; }, 1400);
+};
+
+// portrait insets
+const insets = [{ size: 128 }, { size: 64 }];
+for (const ins of insets) {
+  ins.frame = document.createElement('div'); ins.frame.className = 'inset-frame'; stage.append(ins.frame);
+  ins.label = document.createElement('div'); ins.label.className = 'inset-label'; ins.label.textContent = `${ins.size} px`; stage.append(ins.label);
+}
+
+
+function resize() {
+  const w = stage.clientWidth, h = stage.clientHeight;
+  renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix();
+  let x = 14;
+  for (const ins of insets) {
+    ins.x = x; ins.y = 14; x += ins.size + 10;
+    Object.assign(ins.frame.style, { left: `${ins.x}px`, bottom: `${ins.y}px`, width: `${ins.size}px`, height: `${ins.size}px` });
+    Object.assign(ins.label.style, { left: `${ins.x}px`, bottom: `${ins.y + ins.size + 4}px` });
+  }
+}
+new ResizeObserver(resize).observe(stage);
+
+let last = performance.now();
+function frame(t) {
+  const dt = Math.min(0.05, (t - last) / 1000); last = t;
+  if (state.spin && crowd) for (const r of crowd.children) r.rotation.y += dt * 0.6;
+  controls.update();
+  const w = stage.clientWidth, h = stage.clientHeight;
+  renderer.setScissorTest(false); renderer.setViewport(0, 0, w, h); renderer.render(scene, cam);
+  renderer.setScissorTest(true);
+  for (const ins of insets) { renderer.setViewport(ins.x, ins.y, ins.size, ins.size); renderer.setScissor(ins.x, ins.y, ins.size, ins.size); renderer.render(scene, pcam); }
+  renderer.setScissorTest(false);
+  requestAnimationFrame(frame);
+}
+
+setLight('Late afternoon'); setView('Three-quarter'); renderTop(); rebuild(); resize();
+requestAnimationFrame(frame);
+// Reference fingerprints for the hand-off check: every preset rider in every pose.
+const hashes = () => RIDERS.map(r => ({ rider: r.name, ...Object.fromEntries(Object.keys(POSES).map(p => { const b = buildRider(r.look, p); const h = riderHash(b.root); b.root.traverse(m => m.geometry && m.geometry.dispose()); return [p, `${h.hash} ${h.triangles}t ${h.meshes}m`]; })) }));
+window.studio = { state, rebuild, setView, setLight, RIDERS, GEAR, cam, controls, hashes, riderHash, riderStats, KIT };
+</script>

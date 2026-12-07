@@ -167,6 +167,40 @@ Note: the sandbox rollers are 1.5 m, and we ride them at 16–18 m/s. That cell 
 
 **Feel axes:** Air, Landing, Readability (did I know why that landing was hard?), Skill payoff.
 
+**Design notes (2026-12-05, with the user; build prompt: phase 1m):**
+- **Two families instead of one kicker.**
+  - **Hop & catch:** a small kicker (0.5–1 m, lip 12–15°), with a hill whose backside catches the landing, at 10–16 m/s.
+  - **Big air:** a lip of 20–28°, a long 25–32° landing and a long in-run, at 18–26 m/s, for distance.
+  - Both are ladders: size × gap × entry speed. Ballistics: distance grows with v² (lip 20°: 17 m at 16 m/s, 26 m at 20, 41 m at 25), so each big jump is built for one speed.
+- **Too slow is never a teleport forward.** Use table-tops and step-downs: a short landing hits the deck, costs speed and maybe a crash (GDD §7: fall, get up in place). Big jumps get a slower bypass line. A true gap, if ever, sends you back before the obstacle.
+- **What a jump rewards in a course** (shortcut, gate in the air, score) is decided later, when we build levels. For now, the physics and the skill set.
+- **Landing grade = impact (decided 2026-12-05, tuning log #46).** Perfect ≤ 3.0 m/s and good ≤ 5.5 m/s of speed into the snow, not the angle. On a straight landing an angle grade gives perfect only within ±0.2% of lip speed. The player controls the landing mainly through the lip speed (and pop, tuck in the air); crouching only raises the crash threshold. A lip-speed readout shows lip vs. design speed.
+- **Skill = the landing.** The better the trajectory matches the landing slope, the more speed you keep. It's hard to be perfect every time, so experts win on the margins. Landing quality should be measurable per landing: the angle mismatch, the impact, and the speed kept.
+- **Camera:** scale with speed, not with jumps. Today the camera moves closer and lower with speed (`camSpeedDist` −0.07, `camSpeedHeight` −0.04) and only the FOV widens. Tune it in the visual lab at high speed.
+- **Cues** (recommended-speed sign or flag) come later.
+- **Flats and surfaces (decided with the user):** no long flats in courses. Short decks and run-outs are fine, but nothing where a player can get stuck (no skating or poling is planned). One surface (packed) for now.
+- **Big-air speed rule (2026-12-05, changed during 1m):** landings 30–35° (not the 39–53° the first calibration gave). At −15%, a landing on the deck or the knuckle is fine (hard), as long as an absorbed landing survives. Design speed with a pop grades perfect, and +15% absorbed survives on the slope. On a table-top the window below the design speed is narrow (~5% on 22° lips, tuning log #43), so the design-speed cue matters. Built at 33° (b16-22 34.7°), max drop 29 m (1m report). Standing landings are not protected: a standing rider flies shorter (more drag than the tuck) and may land hard or crash, as on b24-22 (8.6 at design speed, 9.3 at −15%). The biggest jump teaches absorb.
+- **Prerequisite:** the kicker lip pops (tuning log #41: the last ~2.7 m before the lip read as flat).
+
+
+## 4.1 Map F (2026-12-05; build prompt: phase 1m): Berms (banked turns)
+
+**Question:** does a banked turn let a skilled player carve at a speed that would skid on a flat slope, and does riding the berm well (line height, timing of the exit) pay?
+
+**Real skiing:** skier-cross and boardercross courses use berms of about 30–45° so riders keep speed through tight turns. On a bank of angle θ, gravity supplies g·sinθ of the turning force (1.9 m/s² at 11°, 4.9 at 30°, 6.9 at 45°), and the normal force grows in the turn.
+
+**What the physics does today** (tuning log #42): it already responds to camber in the right direction. On Test Mountain's side slope (11°), the same turn into the bank peaks at edge load 0.98, against 1.13 for the off-camber turn (−13%), and keeps more speed (21.9 → 22.1 vs. 21.1). On flat ground both directions are identical. Still unknown: whether grip grows with the normal force in a steep berm (`gripNow` is in m/s², not proportional to load), and how a heightfield berm of 30–45° rides (camera, wall contact).
+
+**Layout idea:** a ladder of berm angle (0 / 15 / 30 / 45°) × turn radius × entry speed, each a single 90–180° turn. A 0° cell is the control.
+- **Expected:** at the same speed and radius, the skid on flat becomes a carve on a 30° berm.
+- **Technique:** enter high, carve along the berm, and drop low on the exit (a pump out of the berm).
+
+**Measured:** peak edge load, minimum carve, speed in and out, line height on the berm.
+
+**Bots:** L2/L3 need a rule for line height on a berm, in the same spirit as `technique.md`.
+
+**Fast entry (user, 2026-12-06; prompt `phase-1s-berm-load-and-fast-entry.md`):** 12 more segments on the Berms map, `fe22-0` … `fe30-45`. Each starts at 12 m/s, runs down a steep descent into one 120° berm (radius v²/28, 1.4 × the flat limit), and has a soft back bank over the top of the wall, so a line that's too high costs time and never ends in a crash. At gain 0 the design margins are 0.71 / 0.82 / 1.03 / 1.55 (0 / 15 / 30 / 45°): 30° is the "just right at the limit" wall. Question: does entering a berm at speed feel like being pressed into the snow (tuning log #66)?
+
 ---
 
 ## 5. Order and use

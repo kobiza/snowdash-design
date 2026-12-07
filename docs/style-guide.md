@@ -49,9 +49,9 @@ Tone: teens, flowing and fun, not childish (GDD §4). The fun comes from motion,
 
 ## 6. Characters
 
-- **Small and simple.** A low polygon count, flat colour blocks, and no face (helmet and goggles). Detail goes into the **silhouette and the animation**, not into the model.
+- **Small and simple.** A low polygon count and flat colour blocks. No facial features beyond a small nose block: the face is bare skin, a beard, or covered (gaiter, bandana, balaclava) under helmet and goggles. Detail goes into the **silhouette and the animation**, not into the model. The models come from the rider kit (`character-studio/kit/`, `character-system.md`).
 - **Slightly stylized proportions:** slightly bigger hands (gloves), boots and helmet, so the pose reads at a distance. No chibi proportions.
-- **Clear colour blocks:** jacket (the character's colour), pants (darker), helmet and goggles (accent). The jacket is never white, red or blue.
+- **Clear colour blocks:** jacket (the character's colour), pants (darker), helmet and goggles (accent). The main solid colour of a jacket or pants is never white, red or blue. High-contrast prints from the kit's print shader (zebra, flames, camo…) are allowed: they count as flat colour, not textures.
 - **Personality through motion:** stance, lean, crouch, how the skier recovers from a skid, a short finish gesture. Several characters share one skeleton and pose system and differ by build, outfit pieces and colours (see the character plan in `config-layers.md`).
 - They are part of the same lit world: the same flat shading, the same sun and shadow, contact AO at the boots, and no outlines.
 

@@ -1,15 +1,73 @@
 {
   "format": "swish-run.working/v1",
   "about": "The one working config: an overlay on top of the baseline build (Built-in defaults). Claude improves it in loops; the user decides when to promote it (README section 6). History is append-only: each step says what changed, why, and the result.",
-  "baselineBuild": {"build": "phase-1q", "simCode": "88b11a05"},
-  "overlay": {"steerCarveCap": 1.05, "steerRamp": 0.15, "overturnAngle": 100, "overturnFade": 15},
+  "baselineBuild": {
+    "build": "phase-1q",
+    "simCode": "88b11a05"
+  },
+  "overlay": {
+    "steerCarveCap": 1.05,
+    "steerRamp": 0.15,
+    "overturnAngle": 100,
+    "overturnFade": 15,
+    "gripLoadGain": 0.25
+  },
+  "pendingPromote": {
+    "prompt": "docs/prompts/phase-1r-promote-steering-defaults.md",
+    "date": "2026-12-06",
+    "frozenConfigHash": "5453302f",
+    "status": "prompt written, build not published"
+  },
   "baselineKnownGaps": [
-    {"tests": "TL-overhold-*", "why": "overturnAngle is 0 (off) in Built-in defaults, so the over-long hold never breaks on the baseline (G1b)"},
-    {"tests": "TL-hold-*", "why": "Built-in defaults have no carve cap (steerCarveCap 0): holds of 0.4 s and longer skid or nearly skid (G1 1/9 on catalog 01)"},
-    {"tests": "SL-ride-*", "why": "The one-hold-per-gate plans were made for the capped turn; without the cap they over-turn (run 1: v20-r20 1/5 gates, a skid, 124 deg). Added 2026-12-06 after run 1"}
+    {
+      "tests": "TL-overhold-*",
+      "why": "overturnAngle is 0 (off) in Built-in defaults, so the over-long hold never breaks on the baseline (G1b)"
+    },
+    {
+      "tests": "TL-hold-*",
+      "why": "Built-in defaults have no carve cap (steerCarveCap 0): holds of 0.4 s and longer skid or nearly skid (G1 1/9 on catalog 01)"
+    },
+    {
+      "tests": "SL-ride-*",
+      "why": "The one-hold-per-gate plans were made for the capped turn; without the cap they over-turn (run 1: v20-r20 1/5 gates, a skid, 124 deg). Added 2026-12-06 after run 1"
+    }
   ],
   "history": [
-    {"step": 1, "date": "2026-12-05", "overlay": {"steerCarveCap": 1.05, "steerRamp": 0.15}, "why": "Hold = arc (G1) without losing the tap (G5); the user rode it (tuning log #49)", "result": "G1 9/9, G5 3/3, G1b 0/6 (catalog 01)"},
-    {"step": 2, "date": "2026-12-05", "overlay": {"steerCarveCap": 1.05, "steerRamp": 0.15, "overturnAngle": 100, "overturnFade": 15}, "why": "G1b: the over-long hold must break (phase 1p / 1p.1 rule)", "result": "G1b 6/6 at 109.0-110.6 deg mountain, 60 level rides unchanged (tuning log #61, #64)"}
+    {
+      "step": 1,
+      "date": "2026-12-05",
+      "overlay": {
+        "steerCarveCap": 1.05,
+        "steerRamp": 0.15
+      },
+      "why": "Hold = arc (G1) without losing the tap (G5); the user rode it (tuning log #49)",
+      "result": "G1 9/9, G5 3/3, G1b 0/6 (catalog 01)"
+    },
+    {
+      "step": 2,
+      "date": "2026-12-05",
+      "overlay": {
+        "steerCarveCap": 1.05,
+        "steerRamp": 0.15,
+        "overturnAngle": 100,
+        "overturnFade": 15
+      },
+      "why": "G1b: the over-long hold must break (phase 1p / 1p.1 rule)",
+      "result": "G1b 6/6 at 109.0-110.6 deg mountain, 60 level rides unchanged (tuning log #61, #64)"
+    },
+    {
+      "step": 3,
+      "date": "2026-12-06",
+      "overlay": {
+        "steerCarveCap": 1.05,
+        "steerRamp": 0.15,
+        "overturnAngle": 100,
+        "overturnFade": 15,
+        "gripLoadGain": 0.25
+      },
+      "why": "Berms: grip grows with the snow's push (1s); the user asked for the bank to press you in and give grip (tuning log #66). Bots show a bank ladder at 0.25 (L2 old berms 0/15/30/45: 3/6/14/17 of 18, was 3/4/5/5); 0.5 makes 15 deg easy. User accepted it (\"didn't feel a big difference, take it if it improves things\")",
+      "result": "Turn lab and Slalom: every saved hash unchanged (test-set run 6). Berms frozen presses: 3 same (0 deg), 7 changed (rules pass), 2 fail (f14-45, f18-45 over-turn: the presses were timed for grip 20). Triage open in runs.md",
+      "build": "phase-1s live (label phase-1r), simCode e490620e"
+    }
   ]
 }

@@ -48,6 +48,7 @@ Related files:
 | Level | When | Spec | Expect | Time (11 workers) |
 |---|---|---|---|---|
 | **T0 Smoke** | every session that tests, and every new build | `specs/smoke.json` and `await swishRunChecks()` | `swishRunChecks` all pass (8/8 in 1k.3); `context.build` as expected | ~1 s + ~7 s |
+| **T0b Full suite** | every new build (from 1k.4) | `await swish.checks()` | 94/94, 0 skipped (count by `status`) | ~14–24 s |
 | **T1 Bot regression** | every new build; before any tuning analysis on a new build | `specs/baseline-check-ladder.json` with the baseline file inline as `baseline` | `report.baseline.cells` = `{same: 144, changed: 0, none: 0}`, no warnings | ~10 s |
 | **T2 Tuning sweep** | when we evaluate config changes (variants) | a spec built for the question, e.g. `specs/ramp-sweep-cap12.json` | compared to the previous sweep or to the tuning log | ~47 s for 1,080 cells |
 | **T3 Full maps** | after map or bot changes | all test maps × built-in characters × levels 1–3, Built-in defaults | report-only for now (no baseline for Tempo ladder / Arc track / Rollers yet) | minutes |
@@ -61,6 +62,14 @@ const r = await swishRun(spec);
   changed: r.variants.flatMap(v => v.maps.flatMap(m => m.cells)).filter(c => c.baseline === 'changed').map(c => [c.cell, c.status, c.rideHash])})
 ```
 If `warnings` says the baseline's math differs from this machine, the baseline wasn't used. Find or record the right one (§5).
+
+**After phase 1k.4** (`window.swish`): also compare the game's built-in baseline with our file, `JSON.stringify(sortKeys(await swish.baselines.export(fp)))` against the repo file. A difference means the platform AI changed a built-in baseline without asking. Report it to the user; don't accept it silently. With 1k.4, use `swish.checks()` for the full suite, `swish.exportMap(id)` to refresh `maps/`, and `swish.exportGlossary()` to refresh the glossary, instead of asking the user to paste them.
+
+**Expected suite result on `6d935606`** (phase-1k.4, bundle `index-mUV8k1r7.js`, 2026-12-03): **94/94 pass, 0 skipped**, including a first run in fresh storage started right after load. The *live state untouched* check now compares only the state the API can change (11 keys); the game's own keys, such as `swish-run.quality`, are left out.
+
+The four checks that used to fail on this machine (*No regression* ×2, *Neutral values*, *Purple (1j) others unchanged*) now have expected hashes per fingerprint and pass here. Reference values on `6d935606`: Repeatable state `3765e5aa`, Test Mountain replay `7dd7b940`, ladder v20-r20 replay `1a1fb07a`, Rollers `b3b7592c`, scripted rides `3eabb4d0` / `fc2a3dd0`, neutral values `7dd7b940`, Purple-check others base `7f278d32/24a1db44`, green `215ca372/cf601cf0`, orange `729b5737/a37ab35f`, yellow `8ab615f8/c3cd40db`, teal `12e0518d/8d750a66`.
+
+**Skipped checks:** on a fingerprint with no recorded hashes, the four fingerprint checks come back `status: "skipped"` ("no reference for this machine"). They still have `pass: true`, so count by `status`, not by `pass`. `swish.checks()` returns `skipped` totals. On a new machine, a skipped check means "not compared": record references for it (with the user's OK) before relying on the suite there.
 
 ## 5. Baselines
 **What a baseline is:** for one map and one machine fingerprint, with Built-in defaults and the 6 built-in characters, it stores every level 2 and 3 cell as `status gatesPassed rideHash`.
@@ -92,7 +101,7 @@ Format (the game's own, also the format of **Results › Copy bot baseline**):
 
 ## 7. Reporting
 - Tell the user, in Hebrew: build, fingerprint, the T0/T1 result in one line, then the T2 findings with a small table.
-- Add a row to the tuning log in `tuning-workflow.md` §7 for T2 runs and for any T1 `changed`.
+- Add a row to the tuning log in `tuning-workflow.md` §9 for T2 runs and for any T1 `changed`.
 - Update `queue.md` when a test verifies a phase.
 - Name UI things by their glossary labels.
 
@@ -105,8 +114,10 @@ Format (the game's own, also the format of **Results › Copy bot baseline**):
 | Baseline ignored (math warning) | a different fingerprint. Use or record the matching baseline |
 | Run seems stuck | read `swishRunStatus`, `swishRunProgress` and `swishRunError`. Don't wait blindly |
 | Claude in Chrome isn't connected | use the built-in browser and say so in one line |
+| `swish.visual.perf` or plain `requestAnimationFrame` locked at exactly 33.3 ms/frame (30 FPS), even with no work | an artifact of the desktop app's browser pane at its default (responsive) size, not the game. Set a fixed viewport (e.g. 1000×750 with `resize_window`), measure, then reset to `desktop`. Seen 2026-12-03: 30 FPS in responsive mode vs. 118 at a 2000×1500 canvas on the same build. Confirmed in the user's Chrome via Claude in Chrome the same day: 116–118 FPS at a full-window 3456×1814 canvas for every swish style. Prefer Claude in Chrome for FPS measurements |
 
 ## 9. Limits
 - The user publishes each build; Claude can't publish.
 - Baselines exist only for the Slalom ladder on fingerprint `6d935606` so far.
 - Fingerprints that differ may still give equal rides (seen in 1k.3: `67a6dd00` matched `6d935606` on the small spec). Until the cross-machine math phase, still compare only equal fingerprints.
+- `swish.simulate` logs have no cue layer: `cueHiss` / `cueShake` are always 0 there (seen on phase 1p, 2026-12-05). Check warnings with `swish.replay(log)` (`cues.warnedSkids`, `averageLead`, `shortestLead`).
