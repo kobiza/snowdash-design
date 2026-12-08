@@ -38,6 +38,8 @@ Related: GDD §10 (Tuck) and §12 (Air and landing), `test-maps.md` §3 (Rollers
 | Backside | **Release just after the top, 1–2 m down the backside.** Since phase 1l, a release at or before the top pops and any release after it pumps. The window is **0.37 s** (z 621–624 on v12-h2.5, top at 620.1). The best moment is ~0.1–0.15 s after the top: the cue says **PUMP!**, or *pump · early* / *pump · late* (tuning log #41) |
 | Trough | Stand. Get ready to crouch on the next up face |
 
+- **"The top" is the game's top, not the visible crest** (phase 1t). The pump window opens when the snow under the skis stops climbing (`groundFallsAway`) or, on rollers that never level out, when the ground gets 4° steeper than behind it (`backsideStart`). On a downhill base that is **2–4 m before the visible crest**. The best moment is 0.12 s (14 ticks) after the window opens. Read the `pumpWindow` event and the `pumpWin` field instead of computing it (`map-building.md` lesson 1, `map-recipes.md` §9–10).
+
 - **Expect:** no takeoff, and a forward push on every roller. Since phase 1l (`terrainPumpImpulse` 1.5), a best pump adds ~+1.4 m/s, and on v12-h2.5 roller 1 you reach the trough at 13.2 m/s against 12.2 with no input. The rhythm is **down on the way up, up on the way down**, like a pump.
 - **Mistakes:**
   - Releasing on the crest gives a pop. The flight (~15 m at 11 m/s) lands on the next roller's up face, and you lose about half your speed (13.4 → 7.1 m/s in #30).
@@ -63,7 +65,7 @@ Related: GDD §10 (Tuck) and §12 (Air and landing), `test-maps.md` §3 (Rollers
 - **Pop size:** `popMax` is 2.5 m/s since phase 1l (was 4.2, which added ~0.9 m of height on any feature; a real ski ollie is ~0.3–0.5 m). A full early pop on v12-h2.5 now costs ~2.4 m/s at the trough instead of ~5.5.
 - ⚠️ **No map has a real kicker yet.** Map C (Jumps and landings) is still "coming soon".
 - ~~The lip itself doesn't pop~~: fixed in phase 1m (the skis now leave at the visible lip, plus a 0.125 s late-pop grace; tuning log #44–#45).
-- **Landing on a big jump (Map C):** tuck in the air, because it flies farther than standing (less drag) and the landings are built for it. Crouch before touchdown. The grade (perfect ≤ 4°, good ≤ 10°) depends on the lip speed. ⚠️ Today perfect holds only within ~0.1 m/s of the cell's calibrated lip speed (tuning log #45).
+- **Landing on a big jump (Map C):** tuck in the air, because it flies farther than standing (less drag) and the landings are built for it. Crouch before touchdown. The grade depends on the lip speed. Since the 1m addendum it is graded by impact, not angle: perfect ≤ 3.0 m/s, good ≤ 5.5 m/s into the snow on big jumps, and perfect holds within about ±3% of the design lip speed (tuning log #46, #54; the first angle grade, perfect ≤ 4°, held only within ~0.1 m/s, #45).
 
 ### 2.4 Landing
 | Phase | Do |
@@ -77,6 +79,7 @@ Related: GDD §10 (Tuck) and §12 (Air and landing), `test-maps.md` §3 (Rollers
   - Landing on a downslope keeps your speed. Landing on flat or on an up face loses a lot (`landingLoss`, plus the impact component).
   - Land and pump turns the landing into speed.
 - **Mistake:** standing at touchdown. A hard landing crashes you above 8.5.
+- **What decides the impact** (physics, 2026-12-04): the speed along the snow is kept; the speed into it is the impact = v · sin(mismatch). The mismatch is the angle between the **motion** at touchdown and the snow, not the body's pitch. A crouch raises the crash threshold but doesn't lower the impact. A tuck in the air flies slightly farther (less drag). Air steering only turns sideways (skis > 45° off the motion at touchdown = crash). There is no pitch control in the air, so the player's main control is **the speed at the lip**. See `physics-model.md` §6.
 
 ### 2.5 Long or straight descent: tuck for speed
 - **Do:** hold the crouch while you don't need to turn.
@@ -89,6 +92,21 @@ Related: GDD §10 (Tuck) and §12 (Air and landing), `test-maps.md` §3 (Rollers
   | 20 m/s | ~0.67 m/s² (≈ +3 m/s over 5 s) |
 - **Cost:** steering ×0.45 (`tuckSteerMult`). Releasing on a straight does nothing.
 - ⚠️ No test map isolates the tuck yet.
+
+### 2.6 Berms, banks and walls (since phase 1y: `surfaceSteer` 1, `gripLoadGain` 0.25)
+| Phase | Do |
+|---|---|
+| Approach | Enter at the planned line height. Don't set up with a big outward press: on an 8 m lane it puts you over the outside lip |
+| In the turn | **Hold less than on flat.** The wall turns you by itself (≈ g·tan(tilt)/v: 22 °/s on 45° at 26 m/s), and the key adds to it. Release earlier than on a flat turn of the same radius |
+| Exit | Crouch over the exit if the wall top or exit launches you at speed (lesson 11 in `map-building.md`) |
+
+- **Expect:**
+  - The bank presses you into the snow (`loadN` 2–3 g on 30–45°) and grip grows with it, so a steep bank holds a turn that would skid on flat. The load cue (squat, camera dip, deep press sound) shows it.
+  - Slower on a steep wall = the wall turns you more; faster = it turns you less, and you climb. Too fast for the wall (above the balanced speed, tan θ = v²/(g·R)) and a hands-off rider goes over the top.
+  - With no key you follow the snow like a sled (the Newton line). On a canyon or quarter pipe you swing from wall to wall.
+- **Mistakes:** holding a turn timed for flat snow on a 45° wall over-turns (presses recorded at grip 20 spun to 180° from the fall line at gain 0.25, tuning log #68); a small outward correction before a steep bank throws you over the outside edge (#77).
+- On gentle slopes the same push pulls a released turn back toward the fall line, a little. That is accepted (fun log #19).
+- ❓ No bot or recipe rule for line height on a berm yet (`test-maps.md` §4.1).
 
 ---
 
@@ -134,3 +152,5 @@ The bots act only through player input (`turn`, `crouch`), so a bot run is an or
 - How the player tells a roller from a kicker (feature language, readability): to design next. Roller relief readability: Visual Pass 2.4.
 - Pop strength vs. timing and size (`popMax`, a timing curve at the lip).
 - A test map for the tuck, and Map C for kickers and landings.
+- Never tested (proposed 2026-12-04, still open; `physics-model.md` §10): a crouch to absorb a crest **mid-turn** costs steering ×0.45 like a full tuck, so it kills the turn (real skiers absorb and turn together); **moguls** (3–5 m wavelength) to see if the pump window is too long for a fast rhythm; **compressions** (steep-to-flat); **angled landings** after straightening in the air; control at **25+ m/s**.
+- Pump feel after 1l: the user never re-rode to confirm the "momentum from a good release" (fun log #8–#11). The bigger pump `{"terrainPumpImpulse": 2.5}` (≈ 2.45 m/s per pump) was proposed and never ridden.

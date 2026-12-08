@@ -114,7 +114,21 @@ Format (the game's own, also the format of **Results › Copy bot baseline**):
 | Baseline ignored (math warning) | a different fingerprint. Use or record the matching baseline |
 | Run seems stuck | read `swishRunStatus`, `swishRunProgress` and `swishRunError`. Don't wait blindly |
 | Claude in Chrome isn't connected | use the built-in browser and say so in one line |
+| A tool result comes back blocked or cut | Claude in Chrome blocks JS results that contain `?`, `&`, `=`, `#` or base64-like text, and truncates results at ~1,000–3,000 characters. Return compact JSON with those characters replaced, or save the data out through the local save server (§8.1) |
+| A call times out at ~45 s | CDP limit. Start long loops without `await` (into `window.__x`) and poll in calls under ~39 s |
+| Every sim suddenly takes ~3 s | several old loops are still running in the page (a re-inject doesn't stop them). Reload the page, run one loop |
+| A Watch link opens the old ride | a hash-only change on an open page doesn't reload it. Reload after navigating |
+| `\uXXXX` in a script breaks the tool input | write the backslash as `\x5c` |
 | `swish.visual.perf` or plain `requestAnimationFrame` locked at exactly 33.3 ms/frame (30 FPS), even with no work | an artifact of the desktop app's browser pane at its default (responsive) size, not the game. Set a fixed viewport (e.g. 1000×750 with `resize_window`), measure, then reset to `desktop`. Seen 2026-12-03: 30 FPS in responsive mode vs. 118 at a 2000×1500 canvas on the same build. Confirmed in the user's Chrome via Claude in Chrome the same day: 116–118 FPS at a full-window 3456×1814 canvas for every swish style. Prefer Claude in Chrome for FPS measurements |
+
+### 8.1 Moving big data in and out of the page (2026-12-06/07)
+- **In:** send large payloads (test suites, player code, a map) as gzip + base64 and decode them in the page with `DecompressionStream('gzip')` (a small helper, e.g. `__gunz(b64)`); the gzip CRC proves the copy is exact. A closure-free player function can be installed with `(0, eval)('(' + src + ')')`.
+- **Out, and in from files:** run a tiny local HTTP server as a background task that serves the scratchpad on `http://127.0.0.1:8765` (with CORS) and accepts `POST /save?name=X`, writing the body to `scratchpad/out/`. The page `fetch`es suite files from it and POSTs results to it; then parse them with Python. This is how test-set runs (`tests/results/run-<n>.json`) and big sweeps come out without hitting the output limits. Start it again in each new session; nothing in the repo depends on it.
+
+### 8.2 Hashes and fingerprints, in short
+- `simCode` is an FNV-1a hash of the step function's source text, so the preview (unminified) and the published (minified) build show different `simCode` values for the same physics. Compare `simCode` only between published builds.
+- Reference rides on `6d935606`: Slalom ladder v20-r20 with inputs `[[1,0,0],[60,1,0],[180,0,0]]`, `ticks` 400 → `95fb3765` on the old defaults (cap 0) and `016b9856` with cap 1.05 + ramp 0.15 (both from 1p.1/1q). After 1y the acceptance and regression hashes live in the closed test set (`tests/`) and the 1y prompt.
+- Two built-in bot baselines exist: Node `eb8640f0` (the AI's) and `6d935606` (the user's machine). The AI tends to re-record only its own: check the `6d935606` one after each build.
 
 ## 9. Limits
 - The user publishes each build; Claude can't publish.

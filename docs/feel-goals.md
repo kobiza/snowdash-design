@@ -19,6 +19,8 @@ Related: [`feel-probes.md`](feel-probes.md) (profiles, metrics, tools), [`fun-lo
 - **Test:** from each Slalom ladder spawn (14 / 17 / 20 m/s), both directions, hold one key for T = 0.2 / 0.4 / 0.6 / 0.8 / 1.0 / 1.5 s, then release.
 - **Pass (provisional):** every hold that turns less than 90° stays clean (no `skidStart`, min carve ≥ 0.85). Past 90° is not scored (open question: skid or clean, see G1b).
 - **Also checked:** the turn grows with hold time (strictly monotonic).
+- **Why (2026-12-04):** keyboard racers that give full lock at any speed make players drum the keys; most games fix that with speed-dependent steering and input smoothing, so a long press is one arc, and skill is timing and line, with quick taps for corrections. The risk on the other side is **"on rails"** (cap ≤ 1.0: nothing ever breaks, skill disappears). So every candidate is checked both ways: one press per turn rides clean (G1, G2), **and** a 0.1–0.2 s timing error still costs (G3), **and** an over-long hold breaks (G1b).
+- **Status:** shipped. Cap 1.05 + ramp 0.15 + overturn 100/15 became the Built-in defaults in phase 1r (2026-12-06), and the closed test set (`tests/`) pins them down. Model: `physics-model.md` §1–2.
 
 ### G1b Over-long hold breaks into a skid (decided by the user, 2026-12-04)
 - **Intent:** a hold that's too long turns you around and **breaks into a skid**. The user rode cap 1.05, held too long on purpose, and said it "felt a bit weird that it didn't break into a skid" (tuning log #49, fun log #13).
@@ -56,6 +58,12 @@ Related: [`feel-probes.md`](feel-probes.md) (profiles, metrics, tools), [`fun-lo
 | Skid is warned | Every skid is preceded by the hiss ≥ 0.3 s | phase 1k |
 | Pump pays | On rollers, timed technique beats no input and holding | `technique.md` §4 |
 | Landings are absorbed | Every planned landing with a crouch survives | `technique.md` §2.4, Map C |
+| Walls follow Newton | A no-key ride on a wall stays within 1 m of the Newton reference (`physics-model.md` §8) | user 2026-12-07, tuning log #73–#84; checked today by `swish.checks()` "Wall steer" |
+| The bank is a ladder | On Berms 0/15/30/45°, the turn gets easier as the wall steepens (L2 pass rises with the wall) | tuning log #68 (gain 0.25: 3/6/14/17 of 18) |
+| Smooth banks | On the 7 line-on-hill Berms cells the load stays ≥ 0.7 g and changes ≤ 0.5 g in 0.2 s (0.1 s average) | phase 1x.1, tuning log #86 |
+| Pressed into the snow | On a bank the load cue grows with `loadN`, and the edge cues stay quiet unless near the grip limit | user 2026-12-06, fun log #14, phase 1s |
+| Gentle snow unharmed | A physics change for walls doesn't hurt the Turn lab, Slalom, Tempo, Arc or Rollers (test set, bots L3 within noise) | user 2026-12-07, tuning log #79 |
+| Overturn is not too harsh | ❓ The break after an over-long hold: today 17.8 → 3.8 m/s within 1 s at 20 m/s. The user never ruled on it; `overturnFade` softens it | tuning log #61 |
 
 ## 3. Scores
 | Date | Build / simCode | Config | G1 | G2 | G5 | G6 | Notes |

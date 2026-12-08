@@ -175,6 +175,7 @@ Note: the sandbox rollers are 1.5 m, and we ride them at 16–18 m/s. That cell 
 - **Too slow is never a teleport forward.** Use table-tops and step-downs: a short landing hits the deck, costs speed and maybe a crash (GDD §7: fall, get up in place). Big jumps get a slower bypass line. A true gap, if ever, sends you back before the obstacle.
 - **What a jump rewards in a course** (shortcut, gate in the air, score) is decided later, when we build levels. For now, the physics and the skill set.
 - **Landing grade = impact (decided 2026-12-05, tuning log #46).** Perfect ≤ 3.0 m/s and good ≤ 5.5 m/s of speed into the snow, not the angle. On a straight landing an angle grade gives perfect only within ±0.2% of lip speed. The player controls the landing mainly through the lip speed (and pop, tuck in the air); crouching only raises the crash threshold. A lip-speed readout shows lip vs. design speed.
+  - Basis (2026-12-04): a terrain park's **equivalent fall height**, h = impact² / 2g. Perfect 3.0 m/s ≈ a 0.46 m drop, good 5.5 m/s ≈ 1.5 m, the crash threshold 8.5 ≈ 3.7 m (12.3 crouched ≈ 7.7 m).
 - **Skill = the landing.** The better the trajectory matches the landing slope, the more speed you keep. It's hard to be perfect every time, so experts win on the margins. Landing quality should be measurable per landing: the angle mismatch, the impact, and the speed kept.
 - **Camera:** scale with speed, not with jumps. Today the camera moves closer and lower with speed (`camSpeedDist` −0.07, `camSpeedHeight` −0.04) and only the FOV widens. Tune it in the visual lab at high speed.
 - **Cues** (recommended-speed sign or flag) come later.
@@ -196,6 +197,8 @@ Note: the sandbox rollers are 1.5 m, and we ride them at 16–18 m/s. That cell 
 - **Technique:** enter high, carve along the berm, and drop low on the exit (a pump out of the berm).
 
 **Measured:** peak edge load, minimum carve, speed in and out, line height on the berm.
+
+**Why a steep tight berm can't be held hands-off (2026-12-04, from the user's f14-45 ride):** at 14 m/s the cell's 8.3 m radius needs 23.6 m/s² (~2.4 g). A 45° bank with no grip balances only g·tan 45° = 9.8 m/s² (R ≈ 20 m); holding 8.3 m with no edge needs ~67°. So any passive rider climbs that wall and leaves over the lip. A real rider adds balance (stands square to the resultant, so the skis carve into the berm); the game models that since 1u/1s with surface steer and grip by load. Statics and the balanced-bank table: `physics-model.md` §4.1.
 
 **Bots:** L2/L3 need a rule for line height on a berm, in the same spirit as `technique.md`.
 

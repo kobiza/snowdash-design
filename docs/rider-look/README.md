@@ -1,6 +1,6 @@
 # Rider Look: riders, gear and the Locker
 
-Status: 2026-12-08. Kit 1.0.0 is in the game (3.2a, 3.2b, verified): the Locker runs on the kit, the panda costume included. Next: 3.2c. The race skier is still the old one until visual pass 3.
+Status: 2026-12-08. Kit 1.0.0 is in the game (3.2a, 3.2b, verified): the Locker runs on the kit, the panda costume included. 3.2c (Create rider) is verified. Kit drop 1.0.1 (neck gap fix) is ready to send. The race skier is still the old one until visual pass 3.
 
 Goal: riders that look good and personal (man or woman, skin, hair or beard) and a gear collection that grows over time, built by us and shown in the game exactly as we built them. The world around them is a separate project (`docs/world-look/`).
 
@@ -33,8 +33,8 @@ User decision: no shortcuts (no stiff Ski-stance rider in the race first).
 | 3.0 | The Locker screen (rig, gear registry, loadout, `swish.locker`) | `prompts/visual-pass-3-0.md` | done (its models are replaced by 3.2) |
 | 3.2a | Kit 1.0.0 part 1: copy math, paint, parts, types; sets the kit protocol | `prompts/visual-pass-3-2a.md` | done (2026-12-08) |
 | 3.2b | Kit 1.0.0 part 2: copy catalog, rider, manifest; the Locker on the kit | `prompts/visual-pass-3-2b.md` | done, verified by Claude (2026-12-08) |
-| 3.2c | Create rider in the Locker (guided steps behind a button; no first-run screen yet) and the Front/Back framing fix | `prompts/visual-pass-3-2c.md` | not run (send next) |
-| drops | New gear as kit drops | `prompts/kit-drop-<version>.md` | none yet |
+| 3.2c | Create rider in the Locker (guided steps behind a button; no first-run screen yet) and the Front/Back framing fix | `prompts/visual-pass-3-2c.md` | done, verified by Claude (2026-12-08). Open: the Portrait camera (Skin and Beard steps, View › Portrait) is far too close in the wide frame; fix in the next Locker prompt or a small bug prompt |
+| drops | New gear and fixes as kit drops | `prompts/kit-drop-<version>.md` | 1.0.1 (neck gap in Ski stance and Crouch, `rider.js` only): not run |
 | R0 | Pose recordings from the game: `swish.pose.fromRunLog`, `start/stop/last`, Copy pose recording (`swish-run.pose-recording/v1`); dev tool only | `prompts/visual-pass-3-r0-pose-recording.md` | not run (after 3.2c) |
 | R1 | The posable rig in the Character Studio: build once, `setPose(channels)` every frame, skis on the snow from the physics, legs by IK; channel sliders, pose presets, playback of R0 recordings | – (our work) | not started |
 | R2 | Kit drop 1.1.0: the rig in the game; the Locker plays a recording; slot labels exported from `rider.js` | `prompts/kit-drop-1.1.0.md` (generated) | not started |
@@ -42,5 +42,12 @@ User decision: no shortcuts (no stiff Ski-stance rider in the race first).
 | R4 | Crash tumble on the new rig, finish gesture, ghosts wearing their rider's loadout | – | later |
 | later | Loadout in run logs, ghosts and the leaderboard portrait; earning and unlocks | – | design decided in `rewards.md`; no prompts yet |
 | on hold | 3.1 LED skis | `prompts/visual-pass-3-1.md` | on hold, see `ideas.md` |
+
+## The Character Studio: where it lives and how to run it
+- **Source:** `character-studio/index.html` plus `character-studio/kit/*.js`. The repo files are the truth; the published page is only a copy.
+- **Published copy:** a claude.ai artifact (link in `character-system.md` §2, "We build the riders ourselves"). It belongs to the **old Claude account** (until 2026-12-08). A session on another account can't update it: republish the studio from the repo files as a new multi-file artifact (`index.html` as the page, `kit/math.js`, `kit/paint.js`, `kit/parts.js`, `kit/catalog.js`, `kit/rider.js` as files at the same relative paths), then write the new link in `character-system.md`.
+- **Run locally:** `.claude/launch.json` entry `studio-repo` (port 8793) serves `character-studio/` straight from the repo; open `http://127.0.0.1:8793/index.html`. The entries `studio` and `studio-panda` point at old scratchpad folders that no longer exist; ignore them. Without the launch file: `python3 -m http.server 8793 --bind 127.0.0.1 --directory docs/rider-look/character-studio`.
+- **Module cache:** the browser caches the kit modules, so after editing `kit/` a reload can still show the old look. Before trusting a screenshot or a hash, load the kit fresh (see `character-studio/README.md`, Previewing changes).
+- **Screenshots** go to `docs/screens/`, which git ignores: they stay on this machine only.
 
 Other files in `prompts/`: `ask-rider-kit-handoff.md`, the question we asked the platform AI about how to hand the kit over (answered; it led to 3.2).

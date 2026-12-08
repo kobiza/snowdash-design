@@ -17,6 +17,8 @@ medal ──► trophies ──► rider level ──► level-up reward (box or
 ```
 
 Why this shape: medals measure skill, so all progress comes from skill (design principle: status is earned). Flakes and box prices give us three knobs to shape the progress curve. Boxes are cosmetic, so their randomness never touches a race result (principle 17).
+- The first draft gave a fixed, visible item per medal. The user chose currency and boxes instead, because then the progress curve is set by three numbers (Flakes per medal, box price, box odds) instead of by hand for every map.
+- Trophies and Flakes are two things on purpose. Trophies feel like an achievement, and spending them would feel like deleting one. Flakes are money, made to be spent.
 
 ## 2. Medals
 - ✅ Four medals per map: **bronze, silver, gold, Platinum**. Platinum is the GDD's secret "dev" time (GDD §6), renamed for players. It sits near the best run that is possible (the perfect bot profile) and stays hidden until the player has gold. Not "Legend", which clashes with the legendary rarity.
@@ -47,6 +49,7 @@ v1 income: 150 trophies and 3,960 Flakes in total. All gold (no Platinum) is 90 
 | **Peak** | **120** | after 5 gold medals | 0% | 95% | 5% |
 | **Summit** | 300 | after every Academy map has gold | 0% | 75% | 25% |
 
+- Why the floors and locks: the user's rule is that a dearer box you saved for never gives a standard item. Snow has no legendary, so luck in the cheap box never gives one early. Summit waits for the whole Academy at gold; otherwise a player could save 300 Flakes after about 1.5 h and get a legendary far too early.
 - ✅ **No duplicates.** A box first rolls the rarity, then draws only from items the player doesn't own.
 - ✅ **Pity:** the 8th Summit box without a legendary gives a legendary.
 - ✅ **Odds are shown** on the box screen.
@@ -73,7 +76,7 @@ v1 income: 150 trophies and 3,960 Flakes in total. All gold (no Platinum) is 90 
   - Standard and rare sets: `head`, `top`, `bottom`, `gloves`, `boots` (5).
   - Legendary sets add matching `skis` and `poles` (7).
 - ✅ **Outside sets:** `goggles` (loose items only), `neck` (no new neck items for now; it hides the beard), and skis and poles outside legendary sets.
-- ✅ **Mixed legendary sets:** in a legendary set, `top`, `bottom` and `skis` are legendary, and `head`, `gloves`, `boots` and `poles` are rare. So a legendary set needs 3 legendary drops, not 7.
+- ✅ **Mixed legendary sets:** in a legendary set, `top`, `bottom` and `skis` are legendary, and `head`, `gloves`, `boots` and `poles` are rare. So a legendary set needs 3 legendary drops, not 7. With all 7 legendary, one set would take about 5 hours of Platinum medals alone; the mixed rule keeps legendary for the pieces seen from far away.
 - ✅ **Set bonus = the set's background.** It shows behind the avatar **everywhere the avatar is shown** (leaderboard, ghosts, results, the Locker) while the rider wears the whole set. The Locker shows a small portrait preview: "how others see you".
 - ✅ **A set's item list is frozen once it ships.** A new slot (a new accessory) only joins **new** sets, so nobody's finished set turns incomplete.
 - ✅ **Helping players close sets:**
@@ -106,7 +109,7 @@ Rarity changes in the catalogue: under the mixed rule, Galaxy head and Galaxy bo
 Saved for later sets: Aurora (legendary), Tiger, Retro 80s (rare), Arctic pixel, Dots (standard). Also the Galaxy, Inferno and Tiger hoodies; they are loose items until a Street set needs them.
 
 ### The item bank
-- ✅ **An item = one colourway** in its slot's list. Jacket and hoodie have separate lists, so they are separate items.
+- ✅ **An item = one colourway** in its slot's list. Jacket and hoodie have separate lists, so they are separate items. Why: counting shape × colour gives about 210 items, 78 of them skis (6 shapes × 13 colours), which inflates the bank without the player feeling they got something new.
 - 💡 Where a colourway list is shared by shapes (`head`: helmet and beanie; `skis`: 6 shapes; `goggles`: 3 shapes), an item gives that colourway on every shape the player owns. Shapes (beanie, mitten, extra ski and goggle shapes) are loose standard items. Confirm when the bank is built.
 
 | | standard | rare | legendary | total |
@@ -118,6 +121,7 @@ Saved for later sets: Aurora (legendary), Tiger, Retro 80s (rare), Arctic pixel,
 **Each new chapter** needs about **30 items**, about 20 of them new: 1 legendary set, 1 rare set, 1–2 standard sets, loose items and their backgrounds. It goes out as a kit drop.
 
 ## 6. Rider level
+- Why levels, not collection milestones: the chat first proposed a wildcard at 25 / 50 / 75 % of the collection. Percentages drop every time a kit drop adds items (a player at 50% falls to 40%), and fixed item counts still tie the pace to box luck. The user proposed levels from trophies instead: the pace follows skill, and the level itself is a status symbol.
 - ✅ **Every 10 trophies is a level.** The level shows next to the avatar (leaderboard, profile). It is cosmetic only, so it is an allowed exception to "XP and levels" in GDD §29, which was about levels that give power.
 - ✅ **Level-up rewards:**
 
@@ -155,6 +159,10 @@ Time per map: bronze about 2 min, silver about 5, gold about 15, Platinum about 
 
 ## 9. Simulation (`rewards-sim.mjs`)
 The simulation runs 5,000 completionist players through all 30 v1 maps, with level-up rewards and the box rules above. The player buys Snow until the standard sets are done, then Peak until the rare set pieces are done, then Summit. The defaults are the decided model: Peak 120, set focus 80%, and a direct purchase at 100 for the last 5 standard set pieces.
+
+**How to run:** `node docs/rider-look/rewards-sim.mjs`. Environment variables change one knob each: `PK` (Peak price), `FO` (set focus, 0..1), `SF=1` (draw set items before loose items), `DB` (direct price of a standard item, `0` = no shop), `DL` (buy directly when this many standard set pieces are left). For example `PK=150 DB=0 node docs/rider-look/rewards-sim.mjs`. It prints averages over 5,000 players: items owned by rarity (`std`, `rare`, `leg`), `allSR` (share who finish every standard and rare set), `legSets` (legendary sets done, average), first legendary in hours (`firstLegMedianH`, 10% and 90%), standard sets done in hours (median and slowest 10%), final level and hours. With the defaults on 2026-12-08: `allSR` 0.990, `leg` 2.49, `legSets` 0.20, first legendary median 15.2 h, standard sets done 4.1 h (slowest 10%: 5.7 h).
+
+**Limits:** the hours come from the pacing estimates in §7, not from play data. The item pool is hard-coded in `pool()` and `sets` (57 / 38 / 11 earnable items and the 7 v1 sets). When the starter pack and the rarities are decided, update those counts and run it again before any price is changed. The model is a completionist; it does not simulate a player who stops early or buys loose items.
 
 Without the shop:
 
@@ -202,7 +210,7 @@ Without the set-completing spend order (Summit as soon as it opens), only 5–14
   - §29: the cosmetic rider level and the daily map are exceptions.
   - `character-system.md` §2: "Where status comes from" is now answered here.
 
-  These updates are still to do.
+  Done 2026-12-08.
 
 ## 11. Lessons from other games
 Researched 2026-12-07. These are general lessons; we copy no game's content.

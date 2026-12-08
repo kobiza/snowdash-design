@@ -46,14 +46,16 @@ Every human profile also has an **aim margin**: how far from the pole it aims. T
 8. Later: `swish.feel(runLog)`, rating after a run, a blind A/B trial link, parametric micro-scenarios.
 
 ### Roadmap (agreed direction, 2026-12-04)
+Note (2026-12-08): the phase numbers 1r and 1s planned here were used for other prompts (1r promoted the steering defaults, 1s added berm load). The feel-tool steps below are renamed Feel A–C; they get a real phase number when written. None of them is built yet.
+
 | Step | Contents | Needs a build | Status |
 |---|---|---|---|
-| **1o** | Scenario tests (precomputed inputs + notes + expectations, batch run), sample rate, Watch mode, Try it, marks | yes | prompt written, not run |
+| **1o** | Scenario tests (precomputed inputs + notes + expectations, batch run), sample rate, Watch mode, Try it, marks | yes | done (phase 1o; `swish.scenario.run`, Watch links) |
 | Agent side, now | Scenario catalog per feel goal and player level (`scenarios/`, catalog 01 turning done, #57); expectation thresholds with the user; experiment ledger; scores in `feel-goals.md` | no | running |
-| **1r** | Stepper with snapshot/restore, observation (+ oracle), controller in run specs (workers), `entrySpeed`/start state (start state comes in 1q), named player presets | yes | not written; write after 1o is used and its gaps are known |
-| **1s** | The user's feel as data: run history (last 50), rating after a run (feel axes + 1–5), blind A/B trial link (`#trial=`), reading them from the user's Chrome tab | yes | not written |
-| **1r** | `swish.feel(runLog)` metrics computed in game, parametric micro-scenarios (one turn of R at v, one kicker of h), feel baselines per build | yes | not written |
-| Physics | G1b: the over-turn itself breaks the edge (from tuning log #49). Catalog 01 (#57): cap 1.2 passes G1b but makes the slalom less forgiving, so G1b needs its own mechanism | yes | design decision pending |
+| **Feel A** (was "1r") | Stepper with snapshot/restore, observation (+ oracle), controller in run specs (workers), `entrySpeed`/start state (start state came in 1q), named player presets | yes | not written; write after 1o is used and its gaps are known |
+| **Feel B** (was "1s") | The user's feel as data: run history (last 50), rating after a run (feel axes + 1–5), blind A/B trial link (`#trial=`), reading them from the user's Chrome tab | yes | not written |
+| **Feel C** (was "1r") | `swish.feel(runLog)` metrics computed in game, parametric micro-scenarios (one turn of R at v, one kicker of h), feel baselines per build | yes | not written |
+| Physics | G1b: the over-turn itself breaks the edge (from tuning log #49). Catalog 01 (#57): cap 1.2 passes G1b but makes the slalom less forgiving, so G1b needs its own mechanism | yes | done: phase 1p/1p.1 (overturn rule), default since 1r |
 
 ## 5. Probe catalog
 | Probe | Scenario | Metrics | Targets (to agree with the user) |

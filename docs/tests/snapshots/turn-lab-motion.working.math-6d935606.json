@@ -2,19 +2,21 @@
   "format": "swish-run.testsnapshot/v1",
   "suite": "turn-lab-motion",
   "config": "working",
-  "overlay": {
-    "steerCarveCap": 1.05,
-    "steerRamp": 0.15,
-    "overturnAngle": 100,
-    "overturnFade": 15
-  },
-  "configHash": "5453302f",
+  "overlay": {},
+  "configHash": "8bd4bd17",
   "math": "6d935606",
-  "build": "phase-1q",
-  "simCode": "88b11a05",
-  "recorded": "2026-12-06",
-  "run": 1,
-  "approved": "user, 2026-12-06 (stage 1 calibration, 6/6 cards agreed)",
+  "build": "phase-1y",
+  "simCode": "f5018d65",
+  "recorded": "2026-12-08",
+  "run": 12,
+  "approved": "user, 2026-12-08 (\"Yes, write baseline\" after run 11 triage: new defaults surfaceSteer 1, gripLoadGain 0.25)",
+  "previous": {
+    "build": "phase-1q",
+    "simCode": "88b11a05",
+    "configHash": "5453302f",
+    "run": 1,
+    "tests": 53
+  },
   "tests": {
     "TL-straight-p14": {
       "hash": "4c79b608",
@@ -24,65 +26,13 @@
         "speedAt:10": 21.16
       }
     },
-    "TL-hold-p14-v17-right": {
-      "hash": "a2772988",
-      "record": {
-        "headingAt:1.25": 67.04,
-        "speedAt:1.25": 17.34,
-        "radius:0.25-1.25": 14.902
-      }
-    },
-    "TL-hold-p14-v17-left": {
-      "hash": "d0bf03c1",
-      "record": {
-        "headingAt:1.25": -67.04,
-        "speedAt:1.25": 17.34,
-        "radius:0.25-1.25": 14.902
-      }
-    },
-    "TL-tap-p14-v17-right": {
-      "hash": "e3fb533c",
-      "record": {
-        "headingAt:0.65": 6.12,
-        "speedAt:0.65": 17.51
-      }
-    },
-    "TL-overhold-p14-v17-right": {
-      "hash": "b4999b7b",
-      "record": {
-        "firstSkidTime": 1.82,
-        "mountainAngleAtSkid": 108.69,
-        "speedAtSkid": 16.2,
-        "speedAtSkid+1": 0.9,
-        "hissLead": 0.37
-      }
-    },
-    "TL-hold-p26-v10-right": {
-      "hash": "79010903",
-      "record": {
-        "headingAt:1.25": 94.63,
-        "speedAt:1.25": 12.1,
-        "radius:0.25-1.25": 7.284
-      },
-      "approved": "user, run 2 (2026-12-06): accepted as physics"
-    },
-    "TL-hold-p26-v10-left": {
-      "hash": "26f52316",
-      "record": {
-        "headingAt:1.25": -94.63,
-        "speedAt:1.25": 12.1,
-        "radius:0.25-1.25": 7.284
-      },
-      "approved": "user, run 2 (2026-12-06): accepted as physics"
-    },
     "TL-straight-p0": {
       "hash": "5c68b450",
       "record": {
         "speedAt:2": 14.27,
         "speedAt:5": 11.21,
         "speedAt:10": 7.65
-      },
-      "approved": "user, run 2 (2026-12-06)"
+      }
     },
     "TL-straight-p26": {
       "hash": "373bb716",
@@ -90,24 +40,69 @@
         "speedAt:2": 21.76,
         "speedAt:5": 26.29,
         "speedAt:10": 29.5
-      },
-      "approved": "user, run 2 (2026-12-06)"
+      }
+    },
+    "TL-hold-p14-v17-right": {
+      "hash": "0c9a3dc0",
+      "record": {
+        "headingAt:1.25": 63.25,
+        "speedAt:1.25": 17.47,
+        "radius:0.25-1.25": 15.826
+      }
+    },
+    "TL-hold-p14-v17-left": {
+      "hash": "0c9a3dc0",
+      "record": {
+        "headingAt:1.25": -63.25,
+        "speedAt:1.25": 17.47,
+        "radius:0.25-1.25": 15.826
+      }
+    },
+    "TL-tap-p14-v17-right": {
+      "hash": "d7838266",
+      "record": {
+        "headingAt:0.65": 5.85,
+        "speedAt:0.65": 17.51
+      }
+    },
+    "TL-overhold-p14-v17-right": {
+      "hash": "1364159e",
+      "record": {
+        "firstSkidTime": 1.97,
+        "mountainAngleAtSkid": 110.02,
+        "speedAtSkid": 16.42,
+        "speedAtSkid+1": 3.96
+      }
+    },
+    "TL-hold-p0-v10-right": {
+      "hash": "6ad2f7b7",
+      "record": {
+        "headingAt:1.25": 117.81,
+        "speedAt:1.25": 8.94,
+        "radius:0.25-1.25": 4.58
+      }
     },
     "TL-tap-p0-v10-right": {
       "hash": "745836cf",
       "record": {
         "headingAt:0.65": 6.3,
         "speedAt:0.65": 9.52
-      },
-      "approved": "user, run 2 (2026-12-06)"
+      }
+    },
+    "TL-hold-p0-v10-left": {
+      "hash": "6ad2f7b7",
+      "record": {
+        "headingAt:1.25": -117.81,
+        "speedAt:1.25": 8.94,
+        "radius:0.25-1.25": 4.58
+      }
     },
     "TL-tap-p0-v10-left": {
       "hash": "f45836cf",
       "record": {
         "headingAt:0.65": -6.3,
         "speedAt:0.65": 9.52
-      },
-      "approved": "user, run 2 (2026-12-06)"
+      }
     },
     "TL-hold-p0-v17-right": {
       "hash": "e6e699c9",
@@ -115,16 +110,14 @@
         "headingAt:1.25": 73.56,
         "speedAt:1.25": 15.15,
         "radius:0.25-1.25": 12.374
-      },
-      "approved": "user, run 2 (2026-12-06)"
+      }
     },
     "TL-tap-p0-v17-right": {
       "hash": "b0a8f027",
       "record": {
         "headingAt:0.65": 6.18,
         "speedAt:0.65": 16.03
-      },
-      "approved": "user, run 2 (2026-12-06)"
+      }
     },
     "TL-hold-p0-v17-left": {
       "hash": "e6e699c9",
@@ -132,368 +125,366 @@
         "headingAt:1.25": -73.56,
         "speedAt:1.25": 15.15,
         "radius:0.25-1.25": 12.374
-      },
-      "approved": "user, run 2 (2026-12-06)"
+      }
     },
     "TL-tap-p0-v17-left": {
       "hash": "b0a8f027",
       "record": {
         "headingAt:0.65": -6.18,
         "speedAt:0.65": 16.03
-      },
-      "approved": "user, run 2 (2026-12-06)"
+      }
     },
     "TL-hold-p0-v25-right": {
-      "hash": "534110c3",
+      "hash": "c9175a2f",
       "record": {
         "headingAt:1.25": 51.63,
         "speedAt:1.25": 21.67,
         "radius:0.25-1.25": 25.478
-      },
-      "approved": "user, run 2 (2026-12-06)"
+      }
     },
     "TL-tap-p0-v25-right": {
       "hash": "92d749da",
       "record": {
         "headingAt:0.65": 5.25,
         "speedAt:0.65": 23.19
-      },
-      "approved": "user, run 2 (2026-12-06)"
+      }
     },
     "TL-hold-p0-v25-left": {
-      "hash": "534110c3",
+      "hash": "c9175a2f",
       "record": {
         "headingAt:1.25": -51.63,
         "speedAt:1.25": 21.67,
         "radius:0.25-1.25": 25.478
-      },
-      "approved": "user, run 2 (2026-12-06)"
+      }
     },
     "TL-tap-p0-v25-left": {
       "hash": "12d749da",
       "record": {
         "headingAt:0.65": -5.25,
         "speedAt:0.65": 23.19
-      },
-      "approved": "user, run 2 (2026-12-06)"
+      }
+    },
+    "TL-hold-p14-v10-right": {
+      "hash": "2e1f477e",
+      "record": {
+        "headingAt:1.25": 96.08,
+        "speedAt:1.25": 10.97,
+        "radius:0.25-1.25": 6.516
+      }
     },
     "TL-tap-p14-v10-right": {
-      "hash": "75e9e4fa",
+      "hash": "ad78da71",
       "record": {
-        "headingAt:0.65": 6.3,
+        "headingAt:0.65": 5.87,
         "speedAt:0.65": 11.02
-      },
-      "approved": "user, run 2 (2026-12-06)"
+      }
+    },
+    "TL-hold-p14-v10-left": {
+      "hash": "d8cae4a7",
+      "record": {
+        "headingAt:1.25": -96.08,
+        "speedAt:1.25": 10.97,
+        "radius:0.25-1.25": 6.516
+      }
     },
     "TL-tap-p14-v10-left": {
-      "hash": "75e9e4fa",
+      "hash": "ad78da71",
       "record": {
-        "headingAt:0.65": -6.3,
+        "headingAt:0.65": -5.87,
         "speedAt:0.65": 11.02
-      },
-      "approved": "user, run 2 (2026-12-06)"
+      }
     },
     "TL-tap-p14-v17-left": {
-      "hash": "e3fb533c",
+      "hash": "d7838266",
       "record": {
-        "headingAt:0.65": -6.12,
+        "headingAt:0.65": -5.85,
         "speedAt:0.65": 17.51
-      },
-      "approved": "user, run 2 (2026-12-06)"
+      }
     },
     "TL-hold-p14-v25-right": {
-      "hash": "e12400be",
+      "hash": "d7cb16c5",
       "record": {
-        "headingAt:1.25": 48.31,
-        "speedAt:1.25": 24.01,
-        "radius:0.25-1.25": 29.095
-      },
-      "approved": "user, run 2 (2026-12-06)"
+        "headingAt:1.25": 46.29,
+        "speedAt:1.25": 24.08,
+        "radius:0.25-1.25": 30.388
+      }
     },
     "TL-tap-p14-v25-right": {
-      "hash": "f148fad0",
+      "hash": "86597553",
       "record": {
-        "headingAt:0.65": 5.16,
+        "headingAt:0.65": 5,
         "speedAt:0.65": 24.64
-      },
-      "approved": "user, run 2 (2026-12-06)"
+      }
     },
     "TL-hold-p14-v25-left": {
-      "hash": "e12400be",
+      "hash": "d7cb16c5",
       "record": {
-        "headingAt:1.25": -48.31,
-        "speedAt:1.25": 24.01,
-        "radius:0.25-1.25": 29.095
-      },
-      "approved": "user, run 2 (2026-12-06)"
+        "headingAt:1.25": -46.29,
+        "speedAt:1.25": 24.08,
+        "radius:0.25-1.25": 30.388
+      }
     },
     "TL-tap-p14-v25-left": {
-      "hash": "f148fad0",
+      "hash": "86597553",
       "record": {
-        "headingAt:0.65": -5.16,
+        "headingAt:0.65": -5,
         "speedAt:0.65": 24.64
-      },
-      "approved": "user, run 2 (2026-12-06)"
+      }
+    },
+    "TL-hold-p26-v10-right": {
+      "hash": "1b244b7d",
+      "record": {
+        "headingAt:1.25": 81.35,
+        "speedAt:1.25": 12.84,
+        "radius:0.25-1.25": 8.601
+      }
     },
     "TL-tap-p26-v10-right": {
-      "hash": "d4561cd2",
+      "hash": "581f52ca",
       "record": {
-        "headingAt:0.65": 6.3,
+        "headingAt:0.65": 5.59,
         "speedAt:0.65": 12.24
-      },
-      "approved": "user, run 2 (2026-12-06)"
+      }
+    },
+    "TL-hold-p26-v10-left": {
+      "hash": "1b244b7d",
+      "record": {
+        "headingAt:1.25": -81.35,
+        "speedAt:1.25": 12.84,
+        "radius:0.25-1.25": 8.601
+      }
     },
     "TL-tap-p26-v10-left": {
-      "hash": "d4561cd2",
+      "hash": "581f52ca",
       "record": {
-        "headingAt:0.65": -6.3,
+        "headingAt:0.65": -5.59,
         "speedAt:0.65": 12.24
-      },
-      "approved": "user, run 2 (2026-12-06)"
+      }
     },
     "TL-hold-p26-v17-right": {
-      "hash": "59a52140",
+      "hash": "13bdc9a1",
       "record": {
-        "headingAt:1.25": 62.63,
-        "speedAt:1.25": 19.1,
-        "radius:0.25-1.25": 17.097
-      },
-      "approved": "user, run 2 (2026-12-06)"
+        "headingAt:1.25": 56.72,
+        "speedAt:1.25": 19.42,
+        "radius:0.25-1.25": 18.963
+      }
     },
     "TL-tap-p26-v17-right": {
-      "hash": "98c9e051",
+      "hash": "2c6a78a9",
       "record": {
-        "headingAt:0.65": 6.03,
+        "headingAt:0.65": 5.59,
         "speedAt:0.65": 18.71
-      },
-      "approved": "user, run 2 (2026-12-06)"
+      }
     },
     "TL-hold-p26-v17-left": {
-      "hash": "59a52140",
+      "hash": "13bdc9a1",
       "record": {
-        "headingAt:1.25": -62.63,
-        "speedAt:1.25": 19.1,
-        "radius:0.25-1.25": 17.097
-      },
-      "approved": "user, run 2 (2026-12-06)"
+        "headingAt:1.25": -56.72,
+        "speedAt:1.25": 19.42,
+        "radius:0.25-1.25": 18.963
+      }
     },
     "TL-tap-p26-v17-left": {
-      "hash": "98c9e051",
+      "hash": "2c6a78a9",
       "record": {
-        "headingAt:0.65": -6.03,
+        "headingAt:0.65": -5.59,
         "speedAt:0.65": 18.71
-      },
-      "approved": "user, run 2 (2026-12-06)"
+      }
     },
     "TL-hold-p26-v25-right": {
-      "hash": "60be9a26",
+      "hash": "dda65961",
       "record": {
-        "headingAt:1.25": 45.96,
-        "speedAt:1.25": 25.87,
-        "radius:0.25-1.25": 32.161
-      },
-      "approved": "user, run 2 (2026-12-06)"
+        "headingAt:1.25": 42.78,
+        "speedAt:1.25": 26.04,
+        "radius:0.25-1.25": 34.615
+      }
     },
     "TL-tap-p26-v25-right": {
-      "hash": "9cde837e",
+      "hash": "6fb19932",
       "record": {
-        "headingAt:0.65": 5.08,
+        "headingAt:0.65": 4.81,
         "speedAt:0.65": 25.82
-      },
-      "approved": "user, run 2 (2026-12-06)"
+      }
     },
     "TL-hold-p26-v25-left": {
-      "hash": "60be9a26",
+      "hash": "dda65961",
       "record": {
-        "headingAt:1.25": -45.96,
-        "speedAt:1.25": 25.87,
-        "radius:0.25-1.25": 32.161
-      },
-      "approved": "user, run 2 (2026-12-06)"
+        "headingAt:1.25": -42.78,
+        "speedAt:1.25": 26.04,
+        "radius:0.25-1.25": 34.615
+      }
     },
     "TL-tap-p26-v25-left": {
-      "hash": "9cde837e",
+      "hash": "6fb19932",
       "record": {
-        "headingAt:0.65": -5.08,
+        "headingAt:0.65": -4.81,
         "speedAt:0.65": 25.82
-      },
-      "approved": "user, run 2 (2026-12-06)"
+      }
     },
     "TL-overhold-p14-v14-right": {
-      "hash": "0c913669",
+      "hash": "9574173e",
       "record": {
-        "firstSkidTime": 1.6,
-        "mountainAngleAtSkid": 109.42,
-        "speedAtSkid": 13.87,
-        "speedAtSkid+1": 2.51
-      },
-      "approved": "user, run 2 (2026-12-06)",
-      "note": "hissLead not kept in run 2 (its rule, >= 0.3 s, passed)"
+        "firstSkidTime": 1.73,
+        "mountainAngleAtSkid": 110.02,
+        "speedAtSkid": 14.14,
+        "speedAtSkid+1": 4.75
+      }
     },
     "TL-overhold-p14-v14-left": {
-      "hash": "edc3372b",
+      "hash": "bc58eaa8",
       "record": {
-        "firstSkidTime": 1.6,
-        "mountainAngleAtSkid": -109.42,
-        "speedAtSkid": 13.87,
-        "speedAtSkid+1": 2.51
-      },
-      "approved": "user, run 2 (2026-12-06)",
-      "note": "hissLead not kept in run 2 (its rule, >= 0.3 s, passed)"
+        "firstSkidTime": 1.73,
+        "mountainAngleAtSkid": -110.02,
+        "speedAtSkid": 14.14,
+        "speedAtSkid+1": 4.75
+      }
     },
     "TL-overhold-p14-v17-left": {
-      "hash": "b4999b7b",
+      "hash": "6e1dca38",
       "record": {
-        "firstSkidTime": 1.82,
-        "mountainAngleAtSkid": -108.69,
-        "speedAtSkid": 16.2,
-        "speedAtSkid+1": 0.9
-      },
-      "approved": "user, run 2 (2026-12-06)",
-      "note": "hissLead not kept in run 2 (its rule, >= 0.3 s, passed)"
+        "firstSkidTime": 1.97,
+        "mountainAngleAtSkid": -110.02,
+        "speedAtSkid": 16.42,
+        "speedAtSkid+1": 3.96
+      }
     },
     "TL-overhold-p14-v20-right": {
-      "hash": "caaba8f4",
+      "hash": "ab441522",
       "record": {
-        "firstSkidTime": 2.03,
-        "mountainAngleAtSkid": 108.22,
-        "speedAtSkid": 18.29,
-        "speedAtSkid+1": 1.98
-      },
-      "approved": "user, run 2 (2026-12-06)",
-      "note": "hissLead not kept in run 2 (its rule, >= 0.3 s, passed)"
+        "firstSkidTime": 2.2,
+        "mountainAngleAtSkid": 110.4,
+        "speedAtSkid": 18.45,
+        "speedAtSkid+1": 4.35
+      }
     },
     "TL-overhold-p14-v20-left": {
-      "hash": "56943cce",
+      "hash": "44de2912",
       "record": {
-        "firstSkidTime": 2.03,
-        "mountainAngleAtSkid": -108.22,
-        "speedAtSkid": 18.29,
-        "speedAtSkid+1": 1.98
-      },
-      "approved": "user, run 2 (2026-12-06)",
-      "note": "hissLead not kept in run 2 (its rule, >= 0.3 s, passed)"
+        "firstSkidTime": 2.2,
+        "mountainAngleAtSkid": -110.4,
+        "speedAtSkid": 18.45,
+        "speedAtSkid+1": 4.35
+      }
     },
     "TL-release-p14-v14-right": {
-      "hash": "19dcd49c",
+      "hash": "add7e6f5",
       "record": {
         "firstSkidTime": null,
-        "headingAt:4": 111.52,
-        "speedAt:4": 9.61,
-        "maxMountainAngle": 111.52
-      },
-      "approved": "user, run 4 (2026-12-06)"
+        "headingAt:4": 86.7,
+        "speedAt:4": 11.03,
+        "maxMountainAngle": 111.59
+      }
     },
     "TL-release-p14-v17-right": {
-      "hash": "86b5506e",
+      "hash": "c2617bed",
       "record": {
         "firstSkidTime": null,
-        "headingAt:4": 111.45,
-        "speedAt:4": 11.76,
-        "maxMountainAngle": 111.45
-      },
-      "approved": "user, run 4 (2026-12-06)"
+        "headingAt:4": 91.83,
+        "speedAt:4": 13,
+        "maxMountainAngle": 110.68
+      }
     },
     "TL-release-p14-v17-left": {
-      "hash": "86b5506e",
+      "hash": "4effb502",
       "record": {
         "firstSkidTime": null,
-        "headingAt:4": -111.45,
-        "speedAt:4": 11.76,
-        "maxMountainAngle": 111.45
-      },
-      "approved": "user, run 4 (2026-12-06)"
+        "headingAt:4": -91.83,
+        "speedAt:4": 13,
+        "maxMountainAngle": 110.68
+      }
     },
     "TL-release-p14-v20-right": {
-      "hash": "91e85677",
+      "hash": "d1e9144d",
       "record": {
         "firstSkidTime": null,
-        "headingAt:4": 111.58,
-        "speedAt:4": 13.72,
-        "maxMountainAngle": 111.58
-      },
-      "approved": "user, run 4 (2026-12-06)"
+        "headingAt:4": 96.36,
+        "speedAt:4": 14.82,
+        "maxMountainAngle": 110.91
+      }
     },
     "TL-nokey-p14-v10-h110": {
-      "hash": "09484836",
+      "hash": "51d0a793",
       "record": {
-        "maxMountainAngle": 110.0,
-        "headingAt:3": 110.0,
-        "speedAt:3": 5.84,
+        "maxMountainAngle": 110,
+        "headingAt:3": 63.03,
+        "speedAt:3": 8.39,
         "firstSkidTime": null
-      },
-      "approved": "user, run 4 (2026-12-06)"
+      }
     },
     "TL-nokey-p14-v10-h150": {
-      "hash": "3c06983d",
+      "hash": "500efafa",
       "record": {
-        "maxMountainAngle": 150.0,
-        "headingAt:3": 150.0,
-        "speedAt:3": 2.36,
+        "maxMountainAngle": 150,
+        "headingAt:3": 96.62,
+        "speedAt:3": 4.01,
         "firstSkidTime": null
-      },
-      "approved": "user, run 4 (2026-12-06)"
+      }
     },
     "TL-nokey-p14-v17-h110": {
-      "hash": "efab76f7",
+      "hash": "816f8459",
       "record": {
-        "maxMountainAngle": 110.0,
-        "headingAt:3": 110.0,
-        "speedAt:3": 11.16,
+        "maxMountainAngle": 110,
+        "headingAt:3": 81.04,
+        "speedAt:3": 12.61,
         "firstSkidTime": null
-      },
-      "approved": "user, run 4 (2026-12-06)"
+      }
     },
     "TL-nokey-p14-v17-h150": {
-      "hash": "5f4f667c",
+      "hash": "77580ae9",
       "record": {
-        "maxMountainAngle": 150.0,
-        "headingAt:3": 150.0,
-        "speedAt:3": 7.92,
+        "maxMountainAngle": 150,
+        "headingAt:3": 127.79,
+        "speedAt:3": 8.55,
         "firstSkidTime": null
-      },
-      "approved": "user, run 4 (2026-12-06)"
+      }
+    },
+    "TL-anglehold-p14-v17-h30-right": {
+      "hash": "59e542cb",
+      "record": {
+        "headingAt:1.25": 90.81,
+        "speedAt:1.25": 16.7,
+        "radius:0.25-1.25": 15.854
+      }
+    },
+    "TL-anglehold-p14-v17-hm30-left": {
+      "hash": "e4f6c19c",
+      "record": {
+        "headingAt:1.25": -90.81,
+        "speedAt:1.25": 16.7,
+        "radius:0.25-1.25": 15.854
+      }
     },
     "TL-anglehold-p14-v17-hm30-right": {
-      "hash": "8bfbaafe",
+      "hash": "0d003037",
       "record": {
-        "headingAt:1.25": 37.01,
-        "speedAt:1.25": 17.66,
-        "radius:0.25-1.25": 14.914
-      },
-      "approved": "user, run 4 (2026-12-06)"
+        "headingAt:1.25": 37.78,
+        "speedAt:1.25": 17.67,
+        "radius:0.25-1.25": 14.962
+      }
     },
     "TL-anglehold-p14-v25-h30-right": {
-      "hash": "d18b5f69",
+      "hash": "9d8e35c7",
       "record": {
-        "headingAt:1.25": 79.07,
-        "speedAt:1.25": 23.23,
-        "radius:0.25-1.25": 28.2
-      },
-      "approved": "user, run 4 (2026-12-06)"
+        "headingAt:1.25": 73.96,
+        "speedAt:1.25": 23.41,
+        "radius:0.25-1.25": 31.081
+      }
     },
     "TL-anglehold-p14-v25-hm30-left": {
-      "hash": "d18b5f69",
+      "hash": "9c34e4cd",
       "record": {
-        "headingAt:1.25": -79.07,
-        "speedAt:1.25": 23.23,
-        "radius:0.25-1.25": 28.2
-      },
-      "approved": "user, run 4 (2026-12-06)"
+        "headingAt:1.25": -73.96,
+        "speedAt:1.25": 23.41,
+        "radius:0.25-1.25": 31.081
+      }
     },
     "TL-anglehold-p14-v25-hm30-right": {
-      "hash": "b50a2eb5",
+      "hash": "b9edc74f",
       "record": {
-        "headingAt:1.25": 18.4,
-        "speedAt:1.25": 24.17,
-        "radius:0.25-1.25": 28.981
-      },
-      "approved": "user, run 4 (2026-12-06)"
+        "headingAt:1.25": 19.72,
+        "speedAt:1.25": 24.15,
+        "radius:0.25-1.25": 28.595
+      }
     }
-  },
-  "runs": [
-    1,
-    2,
-    4
-  ]
+  }
 }

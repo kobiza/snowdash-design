@@ -49,7 +49,7 @@ All numbers are **starting values for tuning**, and all of them are parameters i
 ### 6. Levels and medals
 - ✅ Hand-designed levels, not procedural.
 - ✅ Level length: 20–60 seconds.
-- ✅ Bronze, silver and gold medals by time. 💡 A secret "dev" time above them.
+- ✅ Bronze, silver and gold medals by time. ✅ A fourth medal, **Platinum** (decided 2026-12-07, `rider-look/rewards.md`): the secret "dev" time, near the best possible run, hidden until the player has gold. Never called "Legend" (clashes with the legendary rarity).
 - ✅ Each level teaches one new element, followed by levels that combine elements.
 - 💡 Bronze is easy in the first levels. The first intended wall is gold.
 - 💡 Levels with splits in the route: a safe, slow path vs. a risky shortcut.
@@ -243,6 +243,19 @@ Goal: the same game on every screen. The sim never reads the viewport; these rul
 - ✅ **A ghost is stored as state samples** (position and heading, 💡 20–30 times per second), not as a list of inputs. That way it works on any device.
 - ✅ No real-time multiplayer at this stage.
 
+### 19a. Game direction beyond the core time trial
+💡 **Proposal (2026-12-03, not answered by the user yet).** The user asked which way to grow: (1) many 3-star challenges you retry until you succeed, (2) multiplayer competitions with friends, maybe real-time tournaments by rank at a set hour with valuable prizes, or (3) something else. The proposal:
+- 💡 **Option 1 is the core:** short hard maps with medals. Everything built so far (instant restart, determinism, ghosts, splits, medals) serves it, and the fun found so far (`fun-log.md`: "a bit hard", near the limit) is this kind.
+- 💡 **Take the competitive side of option 2, asynchronously:**
+  1. Friend ghosts through a challenge link ("beat my time"): the cheapest and strongest social link.
+  2. A **daily or weekly map**: the same map for everyone, with a leaderboard and a 24-hour or one-week window. Tournament excitement without everyone online at once. (`rider-look/rewards.md` §8 sketches a daily map built from bot-checked map pieces, and 6-player async challenges.)
+  3. **Ranks by percentile** on those maps, not by absolute place.
+  4. **Cosmetic prizes only** (skins, trails, the swish effect). Prizes of real value bring legal risk (gambling / lottery rules) and invite cheaters.
+- 💡 **No real-time for now.** A live tournament needs many players online at the same hour (with 20 players it looks empty), network sync, servers and anti-cheat, and in a time trial riders never touch, so racing live ghosts gives almost the same feeling. Reconsider a fixed-hour "live window" only with a large community; even then it can stay async inside.
+- 💡 **"Something else": no change of direction.** Keep Free Ride (§3) as a possible relaxed mode later.
+- 💡 **Timing gate:** build meta systems (leaderboards, daily map, ranks) only after one course is fun every time (design principle 3). Until then the direction only steers map design: short 20–60 s maps made for repeating and ranking.
+- ❓ What the platform supports server-side (leaderboards, stored ghosts, validation, streaming positions) sets when any of this can start. See §20 and §31.
+
 ### 20. Data
 💡 A `LevelRecord` table on the platform:
 `userId`, `levelId`, `timeMs`, `splits`, `physicsVersion`, `configHash`, a compressed ghost for records.
@@ -317,13 +330,14 @@ See `old-game-extraction.md` for the full code.
 ### 29. What's out
 ✅ The skill system, Pro-Evolutions, Prize Wheel, Lucky Socks, Secret Portal, XP and levels, HP, endless procedural course generation.
 (They serve randomness and builds, and clash with Challenge in a time trial. A roguelike could be considered as a separate mode in the future.)
+- ✅ **Exceptions (2026-12-07, `rider-look/rewards.md`):** a **cosmetic rider level** (from trophies; it never touches the race) and the **daily map** are allowed. Neither adds randomness or builds to the ride itself.
 
 ### 30. Development phases
 1. **Phase 1: Movement Sandbox.** A new project. A skier, a heightfield with a slope and some terrain, a few gates and trees, controls, camera, trail, basic sound, tuning panel, debug visuals, determinism and physics-rule tests.
    **Exit criterion:** skiing with no goal is fun for at least a minute, including for someone who doesn't know the game (questionnaire, section 8.1).
 2. **Phase 2: First level.** Timer, splits, medals, restart, crash rules, personal ghost, a level design tool.
 3. **Phase 3: Campaign.** 10–15 levels from the element catalog, bots for level checks. (💡 pulled forward: a bot test runner for tuning and test maps, see `bot-test-runner.md`.)
-4. **Phase 4: Competition.** Leaderboards, challenge links, other players' ghosts.
+4. **Phase 4: Competition.** Leaderboards, challenge links, other players' ghosts. 💡 (2026-12-03) Plus a daily or weekly map with percentile ranks and cosmetic prizes, all async (§19a). Needs cross-machine determinism first (`queue.md`, "Later").
 5. **Phase 5: Graphics and polish.** Models, ragdoll, postfx, music.
 
 ---
@@ -337,4 +351,7 @@ See `old-game-extraction.md` for the full code.
 - ❓ Skis only, or a snowboard later as well? 💡 Characters (`config-layers.md`) may cover this: a snowboard-like character via side asymmetry, edge switch time and cheaper skids.
 - ❓ Level design tool: an in-game editor, a data file, or an external tool?
 - ❓ Backend functions on the platform, for validating times.
+- ❓ **Game direction (§19a):** confirm or change the 2026-12-03 proposal: challenges as the core, async competition on top, no real-time for now. Then: daily or weekly map (or both)? Ranks by percentile? Prizes cosmetic only? Hand-made map of the week vs. a daily map built from bot-checked pieces vs. player maps?
+- ❓ **Platform capabilities for competition:** leaderboards per map, storing ghosts on the server, server-side validation (replaying inputs), streaming positions at 10–20 Hz. Known from the previous game: platform sign-in and data tables with access rules worked (a leaderboard and a challenge invite were built); no backend functions were used (`old-game-extraction.md`). Ask the platform AI.
+- ❓ **External playtest:** when to run the first one, and with what build. The 2026-12-03 plan (three small surveys in order: core feel, then maps, then gear; pass tests in `fun-questionnaire.md` §8) needs a playtest build first (controls screen, guided A/B runs, rating after each run, "copy results", dev tools hidden) and one game-like 30–45 s map. The user said on 2026-12-08 it is not critical now.
 - ❓ Physics starting values: tune in Phase 1.

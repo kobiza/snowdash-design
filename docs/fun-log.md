@@ -59,3 +59,7 @@ A map like a canyon, where you swing from the right wall to the left wall and ba
 - No keys, `surfaceSteer` 1, `gripLoadGain` 0.25: the rider swings from wall to wall (tilt ±39°, ±32°, ±27°), the load breathes between 0.77 and 1.36 g, no air, no skid, for 10 s. The user: it feels good, the way they expect.
 - The same ride with the defaults (σ 0, grip 0) on the published page: straight up the wall, airborne for 0.72 s over the top, then straight on. It's the same build; only the saved tuning differed (preview and published keep separate "My current tuning").
 - Keep: σ 1 on walls. This is a strong vote for σ 1 in the σ decision.
+
+## 19. The new defaults feel right everywhere (user, 2026-12-08, phase-1y published)
+- After 1y made `surfaceSteer` 1 and `gripLoadGain` 0.25 the Built-in defaults, the user rode the published build and said everything feels fine. Suggested rides were Slalom, Tempo, Arc a17-r25, and Berms f22-15 / fe26-30. No complaint about the pull toward the fall line on gentle slopes, nor about Arc's tight 17 m/s arcs, where bot L3 lost 4 of 36 cells.
+- Keep: σ 1 and grip 0.25 as the shipped feel. The σ decision is closed.

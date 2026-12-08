@@ -1,6 +1,6 @@
 {
   "kit": "swish-run.rider-kit/v1",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "files": {
     "math.js": {
       "bytes": 6741,
@@ -23,8 +23,8 @@
       "sha256": "30e569b81304ba57710f81fee6fd54072a56fc09f9cbb9e3e2f314fa53ed2ac8"
     },
     "rider.js": {
-      "bytes": 16222,
-      "sha256": "d3cd6b982ce12f0f00a25e006aff0962138c7d3c5980995fdc7e94f659f0bd1d"
+      "bytes": 16461,
+      "sha256": "66378ab497fd9d7893f30da9ad3a17a580b97162e0465b3b83ee900810f06308"
     }
   }
 }

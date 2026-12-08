@@ -4,6 +4,8 @@ Draft classification of every config key into layers, as the basis for character
 
 Status: **built in phase 1f** (`prompts/phase-1f-config-layers-characters.md`). Note: the platform AI can't read this file; the prompt is the spec it built from. That prompt is the build spec: starter characters (Base, Green, Orange, Purple, Yellow, Teal; no red/blue, the gate colours), environments (packed, ice, powder), and the final names of the new keys (`steerCarveCap`, `steerRateHiMult`, `carveGripHiMult`, `steerCarry`, `steerSideBias`, `carveGripSideBias`, `edgeSwitchTime`, `skidLossMult`, `crashToughness`, `surfaceGrip`, `surfaceDrag`). §3 below is the earlier working list.
 
+**Values are stale by design:** the tables below are the 2026-12-02 export. Since then defaults changed (`popMax` 2.5, `terrainPumpImpulse` 1.5, `terrainPumpWindow` 0.25 in 1l; `steerCarveCap` 1.05, `steerRamp` 0.15, `overturnAngle` 100 in 1r; `surfaceSteer` 1, `gripLoadGain` 0.25 in 1y) and keys were added (`overturnAngle` / `overturnFade` character keys in 1p; `gripLoadGain` / `gripLoadMin` / `gripLoadMax` and the `loadCue*` display keys in 1s; `surfaceSteer` in Tune › Rules › Grip in 1u). The current model and numbers: [`physics-model.md`](physics-model.md) §9. Live values: `swish.exportConfig()`.
+
 ---
 
 ## 1. The layers

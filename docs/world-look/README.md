@@ -1,10 +1,12 @@
 # World Look: pre-release graphics project
 
-Status: plan draft, 2026-12-07. Nothing sent yet.
+Status: plan draft, 2026-12-07 (updated 2026-12-08). Nothing sent yet. Visual pass 2 is closed (user, 2026-12-08); all world graphics work continues here. Handoff: `docs/handoff/2-world-look.md`.
 
 Goal: make the world (snow surface, terrain, rocks, trees, backgrounds, atmosphere) look as rich as the reference, without hurting readability at speed or FPS. Characters and animation are a separate project (`docs/rider-look/`, visual pass 3.x).
 
-Reference: *Lonely Mountains: Snow Riders* (gameplay video, frames in `docs/screens/terrain-compare-2026-12-07/lm-*.png|jpg`). Our build at the same date: `ours-*.jpg` in the same folder. We take the approach only, never their assets or exact look (see `style-guide.md`).
+Reference: *Lonely Mountains: Snow Riders* (gameplay video https://www.youtube.com/watch?v=SWDmBK3uGx0, frames in `docs/screens/terrain-compare-2026-12-07/lm-*.png|jpg`). Our build at the same date: `ours-*.jpg` in the same folder (Slalom ladder and Rollers in Free ride). We take the approach only, never their assets or exact look (see `style-guide.md`).
+
+**`docs/screens/` is gitignored**, so these frames exist only on the user's Mac. If they are missing: the `lm-*` frames are YouTube screenshots (with the streamer's webcam in a corner) of a high camera looking down on a snowy slope: white snow, deep blue-violet shade, big grey faceted rocks with snow on top, dark and snowy pines in groups, a frozen stream, falling snow. The `ours-*` frames show a low chase camera with half the frame in a saturated blue sky, cream snow almost everywhere, perfect cream pyramid mountains, single green cones spread evenly, and orange nets along the whole course. The gap list below is the written record of the comparison.
 
 ## How we work
 
@@ -13,6 +15,27 @@ Reference: *Lonely Mountains: Snow Riders* (gameplay video, frames in `docs/scre
 - Every new look value is a `kind: cosmetic` key in `Tune › Visuals`, so Claude can try variants with `#visual=` trial links and the visual lab before asking for a new build.
 - **Fixed shot set** (package W0): the same frames are taken before and after every package, in all three light presets, plus an FPS sample. A package is accepted from the side-by-side, not from the AI's report.
 - Prompts for this project live in this folder as `w<n>-<slug>.md` and are listed in `docs/queue.md` under their own section.
+- Before any prompt, try the look with the existing keys first (`swish.visual.keys()` lists them). Write a prompt only for what no key can do, and ask the AI for 2–3 structural variants behind one choice key when the shape itself is in question (this is how `swishStyle` dots / sheet / clumps was settled in visual pass 2.3).
+
+## Tools (visual lab, built in visual pass 2.3)
+
+All behind `?dev` on the published build. Check `swish.help()` for the exact options, they may have grown since.
+- `swish.visual.keys()`: every cosmetic key (Visuals and Camera) with default, current, range, unit, description.
+- `swish.visual.shot({map, segment, character, light, quality, ride, at, values, width, height, hud})`: one rendered frame. `light` is morning / midday / late-afternoon; `ride` is `carve`, `light-carve`, `skid`, `{runLog}` (and other scripted rides added later, such as Rollers). Cosmetic values apply to that shot only; physics keys are rejected. `hud` defaults to false. Same call, same image.
+- `swish.visual.sheet(...)`: a labelled contact sheet, e.g. `vary: {key: [a, b, c], light: [...]}`. Cells are small: crop around the skier or the area you judge.
+- `swish.visual.perf({seconds, ...})`: real-time FPS (mean, min, p5), frame times, fx, draw calls, triangles, pixel ratio. `throttled: true` means a hidden tab, numbers worthless.
+- `swish.visual.apply(values, {apply: true})`: writes to My current tuning. Avoid; use trial links.
+- `swish.visual.surfaceGap({map, x, z})` (bug 3): drawn snow vs. sim snow.
+- Links: `?shot&map=…&seg=…&light=1|2|3&ride=…&at=…&q=1` for a still; `?dev#visual=<url-encoded JSON>` is a trial link the user rides without saving anything.
+- **Measure FPS in the user's Chrome (Claude in Chrome), not in the app's built-in browser pane.** At its default responsive size the pane locks at exactly 33.3 ms/frame, which is not the game (`automated-testing.md` troubleshooting). Reference: 118–120 FPS on high at a full 3456×1814 canvas on the user's M2 Pro, 120 Hz.
+- The game draws in a fixed 16:9 frame (phase 1n): vertical FOV `camFov` 55°, +`camFovMaxAdd` up to 20 at speed, render budget 8.3 MP. Shots and perf are comparable across screens.
+
+## Lessons from visual pass 2 (keep)
+
+- **Light alone can't make 1.5 m rollers readable without making the snow dull** (visual pass 2.4 trials, 2026-12-03): a lower sun with less fill showed the crests but turned the course grey and showed a checker pattern. Terrain shape needs its own cues (curvature shading, crest rim, groomer lines; built in 2.4). Keep this in mind for W2: palette changes must not undo relief readability.
+- **Dark makes snow look like gravel.** Darkening spray or snow pushes it toward grey stones. Contrast should come from a cool blue-violet shaded side, not from grey.
+- **Shadows under effects must stay subtle** (user, 2026-12-03: the swish shadow stood out too much). A shadow helps white read against white; it is never an object of its own.
+- The AI's report is not verification: twice the published build was still the previous one. Check `swish.info()` and the defaults before judging.
 
 ## Gaps found (2026-12-07 comparison)
 

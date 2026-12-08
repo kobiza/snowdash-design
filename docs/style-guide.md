@@ -1,6 +1,6 @@
 # Swish Run: Visual Style Guide
 
-Status: draft, 2026-12-02. Chosen references: **Lonely Mountains: Downhill** (main) and **Grand Mountain Adventure** (second). We take their *approach*, never their assets, characters or exact look.
+Status: draft, 2026-12-02; references updated 2026-12-07. Main reference for the world: **Lonely Mountains: Snow Riders** (the same studio's skiing game). It replaced *Lonely Mountains: Downhill* as the main reference, because it is a snow game: its snow, rocks, trees and atmosphere answer our questions directly. Downhill stays as the source of the original "light does the work" approach, and **Grand Mountain Adventure** is second. We take their *approach*, never their assets, characters or exact look. The world-look project (`world-look/README.md`) turns the Snow Riders comparison into packages W0–W10.
 
 Tone: teens, flowing and fun, not childish (GDD §4). The fun comes from motion, light and flow, not from cute faces.
 
@@ -10,6 +10,7 @@ Tone: teens, flowing and fun, not childish (GDD §4). The fun comes from motion,
 
 | Reference | What we take |
 |---|---|
+| Lonely Mountains: Snow Riders (main, from 2026-12-07) | The world: white snow in the sun with strong blue-violet shade, and real darks (cool-grey rocks, dark forest) that anchor the frame. Faceted rocks with **snow caps on their upward faces**, everywhere. Varied vegetation in clusters (snowy and green pines, dead trees, logs, bushes, grass tufts). Objects sunk into the snow with mounds or wells at their base. Natural course edges (forest, rock, drops) instead of nets. Irregular rocky ridges in depth layers. Atmosphere: falling snow, a light tilt-shift blur, vignette, valley haze. Its camera is high and looks down at ~45°; ours is a chase camera, and the choice is open (W1, §8). |
 | Lonely Mountains: Downhill | Faceted low-poly forms with **no textures**, where **light does all the work**: a warm low sun, cool shadows, soft ambient occlusion and atmospheric depth. A small rider whose charm comes from motion, not detail. A premium look made of very few elements. |
 | Grand Mountain Adventure | It's already close to our build: the ski-resort setting and clean, bright snow with soft shading. It shows the world can feel alive (tracks in the snow, small details) without clutter. |
 
@@ -49,7 +50,7 @@ Tone: teens, flowing and fun, not childish (GDD §4). The fun comes from motion,
 
 ## 6. Characters
 
-- **Small and simple.** A low polygon count and flat colour blocks. No facial features beyond a small nose block: the face is bare skin, a beard, or covered (gaiter, bandana, balaclava) under helmet and goggles. Detail goes into the **silhouette and the animation**, not into the model. The models come from the rider kit (`rider-look/character-studio/kit/`, `rider-look/character-system.md`).
+- **Small and simple.** A low polygon count and flat colour blocks. No facial features beyond a small nose block: the face is bare skin, a beard, or covered (neck gaiter or bandana) under helmet and goggles. Detail goes into the **silhouette and the animation**, not into the model. The models come from the rider kit (`rider-look/character-studio/kit/`, `rider-look/character-system.md`).
 - **Slightly stylized proportions:** slightly bigger hands (gloves), boots and helmet, so the pose reads at a distance. No chibi proportions.
 - **Clear colour blocks:** jacket (the character's colour), pants (darker), helmet and goggles (accent). The main solid colour of a jacket or pants is never white, red or blue. High-contrast prints from the kit's print shader (zebra, flames, camo…) are allowed: they count as flat colour, not textures.
 - **Personality through motion:** stance, lean, crouch, how the skier recovers from a skid, a short finish gesture. Several characters share one skeleton and pose system and differ by build, outfit pieces and colours (see the character plan in `config-layers.md`).
@@ -64,8 +65,10 @@ Tone: teens, flowing and fun, not childish (GDD §4). The fun comes from motion,
 
 ## 8. Camera and framing
 
-- Keep the current chase camera and its speed feel. Framing must leave the 2.5–3 s readable view ahead (design principle 11).
-- Atmosphere and depth layering should work from this camera, not only from an overhead one.
+- **Pending: world-look package W1 (camera trial).** Until W1 decides, keep the current chase camera and its speed feel. W1 tries the current framing, a slightly higher one tilted down, and a clearly higher top-down view (like Snow Riders), with the existing `cam*` keys. The chosen framing is written here.
+- Whatever W1 picks: the framing must leave the 2.5–3 s readable view ahead (design principle 11), and the skier stays inside a safe box in the frame on every map, walls and canyons included (the aim follows the rider's line, not the snow straight ahead).
+- The game draws in a fixed 16:9 frame (phase 1n): the vertical FOV (`camFov` 55°, up to +`camFovMaxAdd` 20 at speed) gives the same view on every screen.
+- Atmosphere and depth layering should work from the chosen camera, not only from an overhead one.
 
 ## 9. Avoid
 

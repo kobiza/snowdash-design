@@ -56,6 +56,9 @@ Simple controls (two sides and a crouch), with a high skill ceiling that comes f
 **15. Sharp controls, physics that make you think ahead.**
 Input responds on the same frame. The challenge comes from inertia, drift and turn radius, not from slow response.
 
+**15a. Physics is real first, and sensible on every surface.** (user, 2026-12-07)
+Order: realism first, then fun by riding, then balance. A mechanic must look like physics, not like something unrelated to it. A change made for an edge case (steep berm walls, a canyon) must not spoil ordinary snow: every physics candidate is judged on the gentle maps too (Turn lab, Slalom, Rollers, the test set, bots). The check for realism is the Newton reference (`physics-model.md` §8).
+
 **16. Skill is visible.**
 The difference between a beginner and an expert shows: in the trail, the sound, the splits and the ghost. Players can see for themselves that they're improving.
 
@@ -70,6 +73,9 @@ Each level teaches one new element, and only then are elements combined. Hard le
 
 **20. Every part serves the whole.**
 A system that pulls in another direction (for example build randomness inside a time trial) hurts the game, even if it's fun on its own.
+
+**20a. Rewards never touch the race; status is earned.**
+Cosmetics never change physics, and progress comes from medals, so from skill (decided in `rider-look/character-system.md` and `rider-look/rewards.md`, 2026-12-07). Randomness in rewards (boxes) is allowed because it never affects a result (principle 17).
 
 ---
 

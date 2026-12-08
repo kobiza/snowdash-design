@@ -13,3 +13,9 @@ Ideas the user wants to keep but not work on now. Each one says when to pick it 
 - A player who collects every item of a set **completes the set**. What completing a set gives (a title, a badge, a bonus colourway, wearing the whole set at once) is still open.
 - Sets fit the kit: a suit is already a matching top + pants (`SUITS`), so a set could be a wider group across slots (head, goggles, top, pants, gloves, skis, poles).
 - Pick up: when we design the shop, rewards and unlocks. Open questions then: how items are earned (runs, medals, streaks), duplicates, rarity per set, and whether sets live in the kit's catalogue (so the Locker shows them with no glue).
+
+## Costumes and a Panda set (parked 2026-12-08)
+- The Panda costume (hood, onesie as the "Panda costume" suit, paws) is a prototype in kit 1.0.0. The user likes it. A few more animal costumes may come later; riders stay real people.
+- Notes from building it, not decided: in the game the onesie should probably act as one item (in the studio its top and pants can still be split like any suit); a full Panda set (`rewards.md`) would need panda boots, skis, poles and a set background; a gaiter or bandana under the hood was not checked.
+- All four pieces are marked legendary as a placeholder. Rarity per item and the starter pack are not decided (`character-system.md` §2).
+- Pick up: when the user asks for more costumes, or when we fix rarities and sets before the shop.

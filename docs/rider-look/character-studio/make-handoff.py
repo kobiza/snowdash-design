@@ -10,6 +10,8 @@ Usage:
   python3 make-handoff.py            # writes the first hand-off: visual-pass-3-2a/b/c.md
   python3 make-handoff.py drop       # writes a kit drop (only the files changed since the last
                                      # sent release): rider-look/prompts/kit-drop-<version>.md
+  python3 make-handoff.py drop "fix"  # the same, for a fix to existing parts: the text says what was wrong
+                                     # and what changed; it goes into Why and What's new
   python3 make-handoff.py sent       # after the user sends a hand-off or drop: records the current
                                      # files and catalogue as the release the game has (sent/<version>.json)
 
@@ -322,11 +324,15 @@ def drop():
                 if add: news.append(f'- `{slot}` / `{oid}`: new colourways {", ".join(add)}')
     gone = [f'`{s}` / `{o}`' for s, opts in old.items() if s != 'suits' for o in opts if o not in cat.get(s, {})]
     if gone: news.append(f'- Removed options: {", ".join(gone)} (saved loadouts that use them fall back to the preset; `fromLoadout` does this)')
+    fix = sys.argv[2] if len(sys.argv) > 2 else ''
+    if fix: news.insert(0, f'- Fix: {fix}')
+    why = 'A fix to existing parts from our Character Studio.' if fix and len(news) == 1 else 'New gear from our Character Studio.'
+    items_done = '' if fix and len(news) == 1 else '- The new items appear in the Locker with their colourways and rarity badges, with no change outside `riderkit/` (or the glue gap is reported and fixed generically).\n'
     name = f'kit-drop-{VERSION.replace(".", "-")}.md'
     text = f"""# Swish Run — Rider Kit Drop {VERSION}
 
 ## Why
-New gear from our Character Studio. The game runs kit {prev['version']}; this drop brings it to {VERSION}. It follows the rider kit protocol (3.2a): copy the changed files verbatim, check every file against the new manifest, no glue changes, no redesign.
+{why} The game runs kit {prev['version']}; this drop brings it to {VERSION}. It follows the rider kit protocol (3.2a): copy the changed files verbatim, check every file against the new manifest, no glue changes, no redesign.
 
 ## What's new
 {chr(10).join(news) if news else '- Changes to the existing parts (shapes or colours); no new items.'}
@@ -347,8 +353,7 @@ The other kit files stay as they are; after the copy, every file must match the 
 
 ## Done when
 - Every kit file matches `MANIFEST.json`, and `swish.locker.kit().version` is `{VERSION}`.
-- The new items appear in the Locker with their colourways and rarity badges, with no change outside `riderkit/` (or the glue gap is reported and fixed generically).
-- Triangles and meshes per rider match this table, in every pose:
+{items_done}- Triangles and meshes per rider match this table, in every pose:
 
 {counts_table()}
 

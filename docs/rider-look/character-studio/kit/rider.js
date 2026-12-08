@@ -91,8 +91,10 @@ function assemble(look, poseName = 'Standing') {
   PATS.head = patSpec(look, 'head', hpos.y - 0.07);
   // the hair swings back with the pose, and further over a hoodie's hood
   const head = bHead(look); head.position.copy(hpos); head.rotation.x = P.head; if (head.userData.hairPivot) head.userData.hairPivot.rotation.x = P.hairSwing + (look.top.id === 'hoodie' ? 0.35 : 0); root.add(head); root.userData.head = head.position.clone();
-  // neck: runs from inside the collar to inside the head, so it follows the lean and never sticks out in front of the collar
-  const nTop = hpos.clone().add(V(0, -0.1, 0).applyAxisAngle(V(1, 0, 0), P.head)), nBot = toW(V(0, 0.47, -0.004));
+  // neck: runs from inside the collar to inside the head, so it follows the lean and never sticks out in front of the collar.
+  // Its open top end sits 6 cm below the head centre: when the neck leans back (head forward in Ski stance and Crouch),
+  // the tilted rim stays inside the head instead of dropping below the chin and leaving a see-through gap (1.0.1).
+  const nTop = hpos.clone().add(V(0, -0.06, 0).applyAxisAngle(V(1, 0, 0), P.head)), nBot = toW(V(0, 0.47, -0.004));
   PATS.slot = head.userData.neckSlot; const neckG = new THREE.Group();
   neckG.add(mesh(limb(nTop.distanceTo(nBot), [{ t: -0.15, rx: 0.064, rz: 0.066 }, { t: 1.0, rx: 0.062, rz: 0.064 }], 8, { phase: BP, n: 6, capTop: false, capBot: false }), head.userData.neckCol));
   place(neckG, nTop, nBot); root.add(neckG);
@@ -104,7 +106,7 @@ function assemble(look, poseName = 'Standing') {
 /* ---------------- public API ---------------- */
 export const KIT = 'swish-run.rider-kit/v1';
 // Kit release. Every kit drop sent to the game bumps it; riderkit/MANIFEST.json carries the same value.
-export const KIT_VERSION = '1.0.0';
+export const KIT_VERSION = '1.0.1';
 export { RIDERS, SUITS, STARTER };
 // A new player's look: the starter outfit for that body, with any character slots given (skin, hair, face) on top.
 export function newRider(body = 'man', character = {}) {

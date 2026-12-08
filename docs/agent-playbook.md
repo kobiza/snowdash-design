@@ -19,11 +19,22 @@ Default stance: **verify and pre-test before you ask.** Never ask the user for s
 | Bot runs (run spec) | `swish.run(spec)` | How do bots do across maps × characters × levels × config variants? | ~1 s per 24 cells; full ladder sweep 47 s |
 | Bot regression | `swish.run` with `baseline` | Did any default-config bot ride change? | ~10 s |
 | Replay | `swish.replay(runLog)` | Does this run log reproduce here? What were its cues? | < 1 s |
-| **Simulate** | `swish.simulate({map, segment, character, environment, config, inputs})` | **The same presses under a different config**: what changes in path, speed, skid, gates? | < 1 s per ride |
-| Scripted run | `swish.scriptedRun({map, segment, config})` | How does the ideal scripted line do under a config? | < 1 s |
+| **Simulate** | `swish.simulate({map, segment, character, environment, overlay, inputs, ticks, entrySpeed, entryHeading, sampleHz})` | **The same presses under a different config**: what changes in path, speed, skid, gates? | 6–17 ms per ride |
+| Scripted run | `swish.scriptedRun({map, segment, overlay})` | How does the ideal scripted line do under a config? Test-map segments only; returns a timeline with its inputs | < 1 s |
+| Scenarios | `swish.scenario.validate(sc)`, `swish.scenario.run([sc], {logs:'all', sampleHz:120})`, `swish.scenario.watchLink(sc, {at, compare})` | Exact inputs + expectations (the closed test set, feel probes); a Watch link for the user | ~0.1 s per ride, ~2 s on Berms |
+| Surface | `await swish.surfaceAt({map, x, z})` → `{y, normal}`; `swish.visual.surfaceGap` | The sim's own snow (Newton reference, wall shapes); drawn snow vs sim snow | instant |
 | Cell run log | `swish.cellRunLog(report, cell)` | The exact bot ride of a cell, as a run log to analyze | < 1 s |
 | Exports | `swish.exportMap(id)`, `exportConfig()`, `exportCharacter(id)`, `exportEnvironment(id)`, `exportGlossary()`, `listMaps()` | Current maps, config layers, characters, UI names | instant |
 | Tuning, presets, characters, maps, baselines (writes) | `swish.tuning.set/reset`, `presets.*`, `characters.*`, `maps.recalibrate/accept`, `baselines.record` | Dry run by default: what *would* change | instant |
+
+**API gotchas** (learned 2026-12-06/07):
+- **Pass tuning keys as `overlay`, never `config`.** `simulate` and `scriptedRun` ignore `config` keys silently (this voided a whole sweep and tuning log #66's first numbers). Check `configHash` in the result if in doubt.
+- `simulate` always runs from the spawn: there is **no `start` option** (scenarios have `start {speed, heading}`; `simulate` has `entrySpeed` / `entryHeading`). `sampleHz` takes only 10 / 12 / 15 / 20 / 24 / 30 / 40 / 60 / 120; at 120 the sample index is the tick. Samples are rounded to 2 decimals, so count by tick, not by rounded time.
+- With no tick limit, `simulate` rides past the segment and counts the next segment's gates. Count only the segment's own gates (z range from `exportMap(id).sections`).
+- Scenarios reject unknown fields (e.g. a `note` on a rule): strip them first. Scenario `notes` don't change the hash.
+- On Berms `scenario.run` is ~2 s per ride: search with `simulate`, use `scenario.run` only for final numbers.
+- `swish.info()` is async, and its build **label can lag** (1s showed "phase-1r", 1x showed "bug-4"): trust `simCode`.
+- Timeline fields since 1y include `loadN`, `crossTilt`, `surfaceTurn`, `skiTurn`, `skiDir`, `mountainAngle`, `overturn`, `pumpWin`. On tilted snow compare `skiDir` (not `heading`) with `velDir`. See `physics-model.md`.
 
 Writes with `{apply: true}` change only the agent's own browser storage. They never affect the user's game, but they do change what later agent runs see as "My current tuning". Avoid them; prefer configs passed in specs and simulations.
 
@@ -53,6 +64,7 @@ Caveat: simulating the same inputs under a new config shows how the physics answ
 4. **User's rides:** replay a saved run log under each candidate (`simulate`) for the human angle.
 5. Pick the **one or two** candidates worth the user's ride. Log the sweep in the tuning log (`tuning-workflow.md` §9).
 6. Only a value that holds up in bots **and** in the user's ride becomes a default, through a build prompt.
+7. **Definition of done for a feel change** (2026-12-05, used for 1r and 1y): (1) safety green: `swish.checks()`, bot baseline, the closed test set; (2) the target feel goal passes; (3) no other goal drops; (4) the user rides it and confirms the feel; (5) only then a **defaults-only** prompt promotes it, quoting frozen hashes the new build must reproduce with no overlay; (6) the test-set baseline and bot baselines are re-recorded with the user's OK (`tests/README.md` §6). New mechanics go in behind a knob that defaults to off, so hashes hold until the promote.
 
 ### 3.4 Before writing a build prompt
 1. **Can the panel do it?** If the change is a config value, prototype it with overlays in specs and simulations first. Usually no build is needed until the value is chosen.
@@ -93,6 +105,10 @@ The user asks a question ("how do fast turns feel?", "how do jumps feel?"). The 
 
 When you escalate, say what you ran, what came out, why it is ambiguous, and give one replay or trial link to decide on.
 
+**Links you send the user** (lessons 2026-12-05):
+- **Send real rides, not mechanism probes.** A lab probe (e.g. a 3 s hold from a spawn already 30° across the hill) looks broken to a viewer ("runs off right, comes back at 6 s", tuning log #62). Send a ride a player could make, with the "before" as a ghost (`compare`).
+- **Check every Watch link before sending:** the link copied exactly (Chrome blocks or truncates long outputs; build links locally with `tests/watch.py` or `pro-rides.py`), open it, the hash matches, and look at the moment you name (`&at=`). A hash-only change on an open page doesn't reload it: reload.
+
 ## 4. Rules
 1. **Verify before you ask.** If the API can answer it, don't ask the user.
 2. **Numbers from runs, not from memory.** Every claim about bots, hashes or a build comes from a run in this session or from a logged run (`queue.md`, the tuning log), with its build and fingerprint.
@@ -103,6 +119,11 @@ When you escalate, say what you ran, what came out, why it is ambiguous, and giv
 7. **Log it:** sweeps and findings go to the tuning log, build checks to `queue.md`, fun to `fun-log.md`, maps to `maps/`.
 8. **Keep runs small first.** Try one segment and one character to check the spec, then run the full sweep.
 9. **Don't dump big JSON into the chat.** Extract counts, failures and the few cells that matter inside the page. Bring large exports out through the oversized-result file and parse them in Python.
+10. **Read what the user rode before diagnosing.** Every run log carries `context.tuning` (source, `differsFromDefaults`, value sources). The user's rides often carry a pasted override still in "My current tuning", and **the preview site and the published site keep separate "My current tuning"** (fun log #18: the same canyon felt right in preview at σ 1 and wrong on published at σ 0).
+11. **Comparisons run on Base with the map's default environment**, unless the question is about a character (characters change keys, e.g. Purple's ramp). Say so in the report.
+12. **Ride instructions name everything:** map, segment, character, environment, and the exact Tune field. For a panel change say which field, `=1.5` vs `×1.5` (× on a key whose neutral value is 0 does nothing), and check the effective column. When a new paste replaces an earlier one, say "this replaces the previous".
+13. **Ask before every test run** (`AGENTS.md`). When the user says "published, run it / check it" after you proposed runs, that is the yes for the runs you just proposed, not for new ones.
+14. **One step at a time.** The user wants an orderly process: say what the step is, what done looks like, run it, report, and stop for approval before the next stage (user, 2026-12-05/06, after "I feel we're in a loop").
 
 ## 5. What still needs the user
 - **Riding, feel, fun** (the core of the game), and the run logs of their rides.
