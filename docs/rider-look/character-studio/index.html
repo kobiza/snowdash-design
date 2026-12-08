@@ -70,16 +70,16 @@ label.check { display: inline-flex; gap: 6px; align-items: center; cursor: point
   <aside class="panel">
     <div>
       <h1>Character Studio</h1>
-      <p class="sub">Eight riders built from one gear collection: printed suits (flames, zebra, leopard, tiger, camo, galaxy and more), six ski shapes, three ski goggle shapes. Orange ★ is rare, purple ★ is legendary. Prints are drawn by a small shader; everything else is flat colour per face. Bottom left: the leaderboard portrait at 128 and 64 px.</p>
+      <p class="sub">Set up a character (man or woman, skin, hair, beard; a new rider starts in the starter outfit for the body), then dress it from one gear collection: suits or a separate top and pants, poles, printed suits (flames, zebra, leopard, tiger, camo, galaxy and more), six ski shapes, three ski goggle shapes. Orange ★ is rare, purple ★ is legendary. Prints are drawn by a small shader; everything else is flat colour per face. Bottom left: the leaderboard portrait at 128 and 64 px.</p>
     </div>
     <div class="group">
-      <div class="group-h">Riders</div>
+      <div class="group-h">Example riders</div>
       <div class="row" id="riders"></div>
       <label class="check"><input type="checkbox" id="lineup"> Line-up (all riders)</label>
     </div>
     <div class="group">
-      <div class="group-h">Suit sets (jacket + pants)</div>
-      <div class="row" id="sets"></div>
+      <div class="group-h">New rider (starter outfit for the body)</div>
+      <div class="row" id="newrider"></div>
     </div>
     <div class="group">
       <div class="group-h">Pose</div>
@@ -95,7 +95,11 @@ label.check { display: inline-flex; gap: 6px; align-items: center; cursor: point
       <div class="row" id="lights"></div>
     </div>
     <div class="group">
-      <div class="group-h">Gear</div>
+      <div class="group-h">Character (picked at the start)</div>
+      <div id="slots-character"></div>
+    </div>
+    <div class="group">
+      <div class="group-h">Gear (worn and won)</div>
       <div id="slots"></div>
     </div>
     <div class="group">
@@ -117,7 +121,7 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { V, TAU, rng, hash3, vnoise, shade, cyl } from './kit/math.js';
 import { mesh } from './kit/paint.js';
 import { GEAR, RIDERS, cwList, cw, pick } from './kit/catalog.js';
-import { POSES, buildRider, riderStats, riderHash, toLoadout, swatchCss, KIT } from './kit/rider.js';
+import { POSES, buildRider, riderStats, riderHash, toLoadout, swatchCss, allowed, newRider, fitBody, suitOf, wearSuit, SUITS, KIT } from './kit/rider.js';
 
 /* =====================================================================
    Scene
@@ -209,6 +213,7 @@ let rider = null, crowd = null;
 function disposeTree(o) { o.traverse(m => { if (m.geometry) m.geometry.dispose(); }); }
 const ITEMS = (() => { let shapes = 0, cws = 0; for (const [slot, d] of Object.entries(GEAR)) for (const o of d.options) { shapes++; cws += cwList(slot, o.id).length; } return { shapes, cws }; })();
 function rebuild() {
+  fitBody(state.look);
   if (crowd) { scene.remove(crowd); disposeTree(crowd); }
   crowd = new THREE.Group();
   const build = lk => buildRider(lk, state.pose).root;
@@ -239,40 +244,54 @@ function renderTop() {
   chipRow(document.getElementById('views'), Object.keys(VIEWS), state.view, n => { setView(n); renderTop(); });
   chipRow(document.getElementById('lights'), Object.keys(LIGHTS), state.light, n => { setLight(n); renderTop(); });
 }
-const SETS = cwList('top', 'jacket').filter(c => c.pat && cwList('bottom', 'ski').some(d => d.name === c.name)).map(c => c.name);
 function renderRiders() {
   chipRow(document.getElementById('riders'), RIDERS.map(r => r.name), RIDERS[state.cur].name, n => {
     state.cur = RIDERS.findIndex(r => r.name === n); state.look = state.riders[state.cur]; rebuild();
   });
-  const L = state.look, curSet = L.top.id === 'jacket' && L.bottom.id === 'ski' && cw(L, 'top').name === cw(L, 'bottom').name ? cw(L, 'top').name : null;
-  chipRow(document.getElementById('sets'), SETS, curSet, n => {
-    state.look.top = pick('top', 'jacket', n); state.look.bottom = pick('bottom', 'ski', n); rebuild();
+  chipRow(document.getElementById('newrider'), ['Start as man', 'Start as woman'], null, n => {
+    const L = state.look; state.riders[state.cur] = newRider(n.endsWith('woman') ? 'woman' : 'man', { skin: L.skin, hair: L.hair, face: L.face });
+    state.look = state.riders[state.cur]; rebuild();
   });
+}
+function suitRow() {
+  const cur = suitOf(state.look), s = SUITS.find(x => x.name === cur);
+  const wrap = document.createElement('div'); wrap.className = 'slot';
+  wrap.innerHTML = `<div class="slot-h"><span class="slot-name">Suit</span><span class="cw-name">${cur ? cur + rarTag(s.rarity) : 'mixed (top and pants apart)'}</span></div>`;
+  const row = document.createElement('div'); row.className = 'row';
+  chipRow(row, SUITS.map(x => x.name), cur, n => { wearSuit(state.look, n); rebuild(); });
+  wrap.append(row); return wrap;
 }
 const rarTag = r => (r ? ` · <span class="rare${r === 'legendary' ? ' leg' : ''}">${r}</span>` : '');
 function renderSlots() {
-  const host = document.getElementById('slots'); host.innerHTML = '';
+  const hosts = { character: document.getElementById('slots-character'), gear: document.getElementById('slots') };
+  hosts.character.innerHTML = ''; hosts.gear.innerHTML = '';
   for (const [slot, def] of Object.entries(GEAR)) {
+    const host = hosts[def.group || 'gear'];
+    if (slot === 'top') host.append(suitRow());
     const cur = state.look[slot], list = cwList(slot, cur.id), c = cw(state.look, slot);
+    const opts = def.options.filter(o => allowed(state.look, slot, o.id));
+    if (opts.length < 2 && list.length < 2) continue;
     const wrap = document.createElement('div'); wrap.className = 'slot';
-    wrap.innerHTML = `<div class="slot-h"><span class="slot-name">${def.label}</span><span class="cw-name">${c.name}${rarTag(c.rarity)}</span></div>`;
-    if (def.options.length > 1) {
-      const opts = document.createElement('div'); opts.className = 'row';
-      chipRow(opts, def.options.map(o => o.label), def.options.find(o => o.id === cur.id).label, lab => {
+    wrap.innerHTML = `<div class="slot-h"><span class="slot-name">${def.label}</span><span class="cw-name">${list.length > 1 ? c.name + rarTag(c.rarity) : ''}</span></div>`;
+    if (opts.length > 1) {
+      const row = document.createElement('div'); row.className = 'row';
+      chipRow(row, opts.map(o => o.label), def.options.find(o => o.id === cur.id).label, lab => {
         const prev = c.name; cur.id = def.options.find(o => o.label === lab).id;
         const l2 = cwList(slot, cur.id), same = l2.findIndex(x => x.name === prev);
         cur.cw = same >= 0 ? same : cur.cw < l2.length ? cur.cw : 0; rebuild();
+        if (slot === 'hair') { setView('Back'); renderTop(); }
       });
-      wrap.append(opts);
+      wrap.append(row);
     } else {
       const one = document.createElement('div'); one.className = 'cw-name'; one.textContent = def.options[0].label; wrap.append(one);
     }
+    if (list.length < 2) { host.append(wrap); continue; }
     const sw = document.createElement('div'); sw.className = 'row';
     list.forEach((cwy, i) => {
       const b = document.createElement('button'); b.className = 'sw'; b.type = 'button'; b.title = cwy.name + (cwy.rarity ? ` (${cwy.rarity})` : ''); b.setAttribute('aria-label', `${def.label}: ${cwy.name}`);
       b.style.background = swatchCss(slot, cwy); b.setAttribute('aria-pressed', String(i === Math.min(cur.cw, list.length - 1)));
       if (cwy.rarity) b.innerHTML = `<span class="star${cwy.rarity === 'legendary' ? ' leg' : ''}">★</span>`;
-      b.onclick = () => { cur.cw = i; rebuild(); }; sw.append(b);
+      b.onclick = () => { cur.cw = i; rebuild(); if (slot === 'hair') { setView('Back'); renderTop(); } }; sw.append(b);
     });
     wrap.append(sw); host.append(wrap);
   }

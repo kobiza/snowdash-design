@@ -14,3 +14,4 @@ Limits (pilot, phase-1l): each candidate is a full `simulate` from the spawn (~6
 **Fix, 2026-12-05:** the next-gate angle in `one-press.js` and `closed-ride.js` read the gate's height (`center[2]`) as its z. Gate centres are `[x, z, y]`, so it is `center[1]`. Results before this date (G2 table, #48) ranked candidates with a wrong angle term; the pass/fail rules were unaffected.
 
 Why the release is by eye: a player that releases by the clock misses gates with only ±0.04 s of spread (#48, G3). A human watches the next gate and lets go when the line looks right, so start errors are corrected by the release. With release by eye, the skilled player rides v17-r14 5/5.
+- [`newton-line.js`](newton-line.js): the Newton reference line (a point mass on `swish.surfaceAt`, no skis) to compare with a no-key ride at `surfaceSteer` 1. Phase 1v, tuning log #75.

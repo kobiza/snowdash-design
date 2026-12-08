@@ -171,7 +171,7 @@ All numbers are **starting values for tuning**, and all of them are parameters i
 
 | Parameter | Starting value |
 |---|---|
-| FOV | ✅ **Fixed vertical** (Hor+), 💡 about 55° |
+| FOV | ✅ **Fixed vertical**, 💡 about 55°, inside a fixed 16:9 game frame (see "Screens and display" below). Hor+ only in the dev `Fill screen` mode |
 | Base height / distance | 💡 Similar to the previous game (15 / 17 m), tuned from there |
 | Pull-back with speed | ✅ Height and distance grow with speed |
 | Aim point | ✅ Speed × 💡 1.5–2 seconds ahead, along the direction of travel |
@@ -183,6 +183,15 @@ All numbers are **starting values for tuning**, and all of them are parameters i
 - ✅ **2.5–3 seconds of readable view** at any speed.
 - ✅ Distant fog (💡 150 m and beyond), aesthetic only. The whole level exists up front, so there's no pop-in.
 - ✅ On mobile in portrait: a "rotate your device" screen (iOS Safari doesn't support orientation lock).
+
+#### Screens and display (built in phases 1n and 1n.1, 2026-12)
+Goal: the same game on every screen. The sim never reads the viewport; these rules make the picture match too.
+- ✅ **Fixed 16:9 game frame.** All gameplay renders in the largest 16:9 rectangle that fits, centred, with calm dark bars (left/right on wide screens and phones, top/bottom on 16:10 laptops). So the view of the course is identical everywhere: a wider screen never sees side gates earlier. Bars carry no gameplay info. Safe areas on phones. Dev option `Tune › Display › Screen fit` = `Fill screen (dev)` restores Hor+ for comparison only.
+- ✅ **Landscape gate on every device.** A non-landscape window pauses the run and shows the rotate / widen message. Returning from it adds no sim tick.
+- ✅ **Render budget 8.3 MP** (`renderBudget`): the pixel ratio drops on very large frames, so frame rate doesn't fall with screen size.
+- ✅ **Only the in-game HUD scales** (`hudScale`, lesson from 1n, fixed in 1n.1). HUD text over the gameplay scales with the frame: desktop `clamp(frameHeight/1080, 1, 2.5)` (never smaller than before), touch `clamp(frameHeight/1080, 0.55, 1)`. Buttons, menus, panels, Tune, dev stats and Watch controls stay at fixed CSS size: their size is for the hand and eye, and the browser's own density scaling already keeps it right. Scaling everything (1n) made laptop UI too small.
+- ✅ Every export carries `context.display`; `swish.display.info/layout` report the frame.
+- **Frame rate on phones (finding, 2026-12-04).** A phone showing 60 FPS while the desktop shows 120 is the screen, not the game: a plain iPhone has a 60 Hz screen, Safari caps pages near 60 FPS by default even on ProMotion models, and Low Power Mode drops it to 30. The sim runs at a fixed 120 Hz step, so rides are the same. Check with the `?dev` FPS line.
 
 ### 15. Readability
 - ✅ Tall gates, in colors that appear nowhere else.

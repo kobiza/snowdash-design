@@ -25,12 +25,48 @@ const pj = (name, p, trim, rarity, o = {}) => ({ name, body: p.c0, top: p.c0, sl
 const phd = (name, p, hood, rarity, o = {}) => ({ name, body: p.c0, sleeve: p.c0, hood, trim: hood, pat: { ...p, ...o }, rarity });
 const pp = (name, p, band, rarity, o = {}) => ({ name, base: p.c0, pocket: p.c1, band, pat: { ...p, ...o }, rarity });
 const cp = (name, p, rarity) => ({ name, base: p.c0, pocket: p.c1, pat: p, rarity });
+// Costumes (prototype): animal onesies worn over the normal body, never a new body. Panda cream is not white
+// (the colour rule), and the black limbs, yoke, ears and patches carry the silhouette on snow.
+const PANDA = { cream: '#e6dcc3', ink: '#1c1d21' };
 export const SKIN = [{ name: 'Light', a: '#efc9a4', b: '#d9ad86' }, { name: 'Tan', a: '#d29d72', b: '#b98559' }, { name: 'Brown', a: '#a06a45', b: '#86563a' }, { name: 'Deep', a: '#6b4430', b: '#553424' }];
 
+// Slots in group 'character' are picked once when the player starts (body, skin, hair, facial hair).
+// Every other slot is gear: worn, won and swapped later. Every gear item fits both bodies.
 export const GEAR = {
+  body: {
+    label: 'Body', group: 'character',
+    options: [{ id: 'man', label: 'Man' }, { id: 'woman', label: 'Woman' }],
+    colorways: [{ name: 'Body' }],
+  },
+  skin: {
+    label: 'Skin', group: 'character',
+    options: [{ id: 'skin', label: 'Skin tone' }],
+    colorways: [
+      { name: 'Pale', a: '#f6dcc4', b: '#e6c6a8' }, ...SKIN.slice(0, 2), { name: 'Olive', a: '#c49a6c', b: '#a9825a' }, ...SKIN.slice(2),
+    ],
+  },
+  hair: {
+    label: 'Hair', group: 'character',
+    // Style (the chips) and colour (the swatches) are picked apart. The colour also colours the beard and moustache.
+    // Men keep short hair (their pick is the beard); women pick a tail style. A woman starts with a ponytail.
+    options: [{ id: 'short', label: 'Short', bodies: ['man'] }, { id: 'ponytail', label: 'Ponytail', bodies: ['woman'] }, { id: 'braid', label: 'Braid', bodies: ['woman'] },
+      { id: 'pigtails', label: 'Pigtails', bodies: ['woman'] }, { id: 'bun', label: 'Low bun', bodies: ['woman'] }],
+    colorways: [
+      { name: 'Black', a: '#1f1a17' }, { name: 'Dark brown', a: '#3b2a1e' }, { name: 'Brown', a: '#6b4a2e' }, { name: 'Auburn', a: '#8a3a22' },
+      { name: 'Ginger', a: '#b8582a' }, { name: 'Blonde', a: '#c9a25a' }, { name: 'Platinum', a: '#e3d8bc' }, { name: 'Grey', a: '#9a9aa0' },
+      { name: 'Pink dye', a: '#e86aa8' }, { name: 'Teal dye', a: '#1fa39a' },
+    ],
+  },
+  face: {
+    label: 'Beard', group: 'character',
+    // Men only (bodies). Takes the hair colour.
+    options: [{ id: 'clean', label: 'Clean shaven' }, { id: 'beard', label: 'Full beard', bodies: ['man'] }, { id: 'goatee', label: 'Goatee', bodies: ['man'] }, { id: 'moustache', label: 'Moustache', bodies: ['man'] }],
+    colorways: [{ name: 'Hair colour' }],
+  },
   head: {
     label: 'Head',
-    options: [{ id: 'helmet', label: 'Helmet' }, { id: 'beanie', label: 'Beanie' }],
+    options: [{ id: 'helmet', label: 'Helmet' }, { id: 'beanie', label: 'Beanie' },
+      { id: 'hood', label: 'Panda hood', colorways: [{ name: 'Panda', a: PANDA.cream, b: PANDA.ink, lining: '#2a2b30', rarity: 'legendary' }] }],
     colorways: [
       { name: 'Charcoal knit', a: '#2c3038', b: '#e3a72f' },
       { name: 'Cream knit', a: '#ece2c8', b: '#2c3038' },
@@ -57,21 +93,6 @@ export const GEAR = {
       { name: 'Gold mirror', bot: '#8a5a10', top: '#ffe58a', frame: '#16181d', strap: '#16181d', strap2: '#e3b23c', rarity: 'rare' },
       { name: 'Chrome', bot: '#5d6470', mid: '#c9d0da', top: '#ffffff', frame: '#c9d0da', strap: '#1b1d22', strap2: '#c9d0da', rarity: 'rare' },
       { name: 'Rainbow', bot: '#7a3cff', mid: '#2fd0c0', top: '#ffc020', frame: '#16181d', strap: '#16181d', strap2: '#ff4fa0', rarity: 'legendary' },
-    ],
-  },
-  skin: {
-    label: 'Skin',
-    options: [{ id: 'skin', label: 'Skin tone' }],
-    colorways: [
-      { name: 'Pale', a: '#f6dcc4', b: '#e6c6a8' }, ...SKIN.slice(0, 2), { name: 'Olive', a: '#c49a6c', b: '#a9825a' }, ...SKIN.slice(2),
-    ],
-  },
-  face: {
-    label: 'Face',
-    options: [{ id: 'clean', label: 'Clean shaven', colorways: [{ name: 'Clean shaven', tone: '#d9c2a8' }] }, { id: 'beard', label: 'Beard' }, { id: 'moustache', label: 'Moustache' }],
-    colorways: [
-      { name: 'Brown', beard: '#6b4a2e' }, { name: 'Black', beard: '#1f1a17' }, { name: 'Ginger', beard: '#b8582a' },
-      { name: 'Blonde', beard: '#c9a25a' }, { name: 'Grey', beard: '#9a9aa0' },
     ],
   },
   neck: {
@@ -104,7 +125,8 @@ export const GEAR = {
       pj('Galaxy', PT.galaxy, '#c9b8ff', 'legendary'),
       pj('Aurora fade', PT.aurora, '#1d2026', 'legendary', { scale: 1.6 }),
       pj('Retro 80s', PT.retro, '#ffd23a', 'rare'),
-    ] }, { id: 'hoodie', label: 'Oversized hoodie' }],
+    ] }, { id: 'hoodie', label: 'Oversized hoodie' },
+      { id: 'onesie', label: 'Panda onesie', colorways: [{ name: 'Panda', body: PANDA.cream, sleeve: PANDA.ink, yoke: PANDA.ink, trim: PANDA.ink, rarity: 'legendary' }] }],
     colorways: [
       { name: 'Mustard / charcoal', body: '#e3a72f', sleeve: '#2c3038', hood: '#2c3038', trim: '#ece2c8' },
       { name: 'Glacier teal', body: '#1f9a8f', sleeve: '#444a55', hood: '#444a55', trim: '#f0c341' },
@@ -135,7 +157,8 @@ export const GEAR = {
       pp('Galaxy', PT.galaxy, '#c9b8ff', 'legendary'),
       pp('Aurora fade', PT.aurora, '#1d2026', 'legendary', { scale: 1.1 }),
       pp('Retro 80s', PT.retro, '#ffd23a', 'rare'),
-    ] }, { id: 'cargo', label: 'Baggy cargo' }],
+    ] }, { id: 'cargo', label: 'Baggy cargo' },
+      { id: 'onesie', label: 'Panda onesie', colorways: [{ name: 'Panda', base: PANDA.ink, pocket: PANDA.ink, hip: PANDA.cream, tail: PANDA.ink, rarity: 'legendary' }] }],
     colorways: [
       { name: 'Sand', base: '#b89c6c', pocket: '#a1875b' },
       { name: 'Charcoal', base: '#3a3e47', pocket: '#31343b' },
@@ -146,7 +169,8 @@ export const GEAR = {
   },
   gloves: {
     label: 'Gloves',
-    options: [{ id: 'glove', label: 'Glove' }, { id: 'mitt', label: 'Mitten' }],
+    options: [{ id: 'glove', label: 'Glove' }, { id: 'mitt', label: 'Mitten' },
+      { id: 'paw', label: 'Panda paws', colorways: [{ name: 'Panda', a: PANDA.ink, b: PANDA.ink, pad: '#3a3b42', rarity: 'legendary' }] }],
     colorways: [
       { name: 'Black / ember', a: '#23262d', b: '#e8742a' },
       { name: 'Tan leather', a: '#b8875a', b: '#3a2a1f' },
@@ -190,18 +214,55 @@ export const GEAR = {
       { name: 'Pixel', base: '#5d6b45', stripe: '#e8742a', tip: '#24291f', edge: '#121418', pat: { ...PT.pixel, scale: 1.4 } },
     ],
   },
+  poles: {
+    label: 'Poles',
+    options: [{ id: 'pole', label: 'Ski poles' }],
+    colorways: [
+      { name: 'Graphite', shaft: '#3a3f48', grip: '#1b1d22', basket: '#e8742a' },
+      { name: 'Night', shaft: '#1f2228', grip: '#1b1d22', basket: '#1f2228' },
+      { name: 'Teal', shaft: '#1c8a8e', grip: '#1b1d22', basket: '#e8742a' },
+      { name: 'Ember', shaft: '#e8742a', grip: '#1b1d22', basket: '#1b1d22' },
+      { name: 'Violet', shaft: '#5a3fb0', grip: '#1b1d22', basket: '#f0c341' },
+      { name: 'Lime', shaft: '#c8f03a', grip: '#1b1d22', basket: '#1b1d22' },
+      { name: 'Gold', shaft: '#e3b23c', grip: '#1b1d22', basket: '#1b1d22', rarity: 'rare' },
+      { name: 'Chrome', shaft: '#c9d0da', grip: '#1b1d22', basket: '#5d6470', rarity: 'rare' },
+    ],
+  },
 };
+export const allowed = (look, slot, id) => { const o = GEAR[slot].options.find(x => x.id === id); return !!o && (!o.bodies || o.bodies.includes(look.body ? look.body.id : 'man')); };
+// Suits: a matching top + pants, worn as one item (the top and pants can still be picked apart).
+// The starter suits come first; the print suits pair every jacket print with the ski pants of the same name.
+export const SUITS = [
+  { name: 'Teal / ember', top: ['jacket', 'Teal / ember'], bottom: ['ski', 'Charcoal'] },
+  { name: 'Violet / gold', top: ['jacket', 'Violet / gold'], bottom: ['ski', 'Charcoal'] },
+  ...GEAR.top.options[0].colorways.filter(c => c.pat && GEAR.bottom.options[0].colorways.some(d => d.name === c.name))
+    .map(c => ({ name: c.name, top: ['jacket', c.name], bottom: ['ski', c.name], rarity: c.rarity })),
+  { name: 'Pixel camo street', top: ['hoodie', 'Pixel camo'], bottom: ['cargo', 'Pixel camo'] },
+  { name: 'Panda costume', top: ['onesie', 'Panda'], bottom: ['onesie', 'Panda'], rarity: 'legendary' },
+];
+// The first option of a slot this body may have (used when a body change leaves a not-allowed option on).
+export const firstAllowed = (look, slot) => GEAR[slot].options.find(o => allowed(look, slot, o.id)).id;
 export const cwList = (slot, id) => { const d = GEAR[slot]; const o = d.options.find(x => x.id === id) || d.options[0]; return o.colorways || d.colorways; };
 export const cw = (look, slot) => { const l = cwList(slot, look[slot].id); return l[Math.min(look[slot].cw, l.length - 1)]; };
 export const pick = (slot, id, name) => { const i = cwList(slot, id).findIndex(c => c.name === name); if (i < 0) console.warn('missing colourway', slot, id, name); return { id, cw: Math.max(0, i) }; };
 export const kit = o => Object.fromEntries(Object.entries(o).map(([s, [id, n]]) => [s, pick(s, id, n)]));
+// What a new player gets: the character defaults and the starter outfit for each body (all standard items).
+// The setup screen changes only the character slots; the gear comes from here.
+export const STARTER = {
+  man: kit({ body: ['man', 'Body'], skin: ['skin', 'Light'], hair: ['short', 'Brown'], face: ['clean', 'Hair colour'],
+    head: ['helmet', 'Teal'], goggles: ['pano', 'Smoke'], neck: ['none', 'None'], top: ['jacket', 'Teal / ember'], bottom: ['ski', 'Charcoal'],
+    gloves: ['glove', 'Black / ember'], boots: ['boot', 'Graphite'], skis: ['allmtn', 'Night ember'], poles: ['pole', 'Graphite'] }),
+  woman: kit({ body: ['woman', 'Body'], skin: ['skin', 'Light'], hair: ['ponytail', 'Brown'], face: ['clean', 'Hair colour'],
+    head: ['helmet', 'Violet'], goggles: ['pano', 'Rose gold'], neck: ['none', 'None'], top: ['jacket', 'Violet / gold'], bottom: ['ski', 'Charcoal'],
+    gloves: ['glove', 'Violet'], boots: ['boot', 'Violet'], skis: ['twin', 'Candy dots'], poles: ['pole', 'Violet'] }),
+};
 export const RIDERS = [
-  { name: 'Kai', look: kit({ head: ['helmet', 'Teal'], goggles: ['pano', 'Sunset mirror'], skin: ['skin', 'Light'], face: ['clean', 'Clean shaven'], neck: ['none', 'None'], top: ['jacket', 'Teal / ember'], bottom: ['ski', 'Ember'], gloves: ['glove', 'Black / ember'], boots: ['boot', 'Teal'], skis: ['allmtn', 'Night ember'] }) },
-  { name: 'Nova', look: kit({ head: ['helmet', 'Galaxy'], goggles: ['flat', 'Purple haze'], skin: ['skin', 'Tan'], face: ['clean', 'Clean shaven'], neck: ['gaiter', 'Black'], top: ['jacket', 'Galaxy'], bottom: ['ski', 'Galaxy'], gloves: ['glove', 'Violet'], boots: ['boot', 'Graphite'], skis: ['helmet', 'Galaxy'] }) },
-  { name: 'Blaze', look: kit({ head: ['helmet', 'Flames'], goggles: ['pano', 'Gold mirror'], skin: ['skin', 'Tan'], face: ['beard', 'Black'], neck: ['none', 'None'], top: ['jacket', 'Inferno'], bottom: ['ski', 'Inferno'], gloves: ['glove', 'Black / ember'], boots: ['boot', 'Graphite'], skis: ['twin', 'Inferno'] }) },
-  { name: 'Zee', look: kit({ head: ['beanie', 'Cream knit'], goggles: ['classic', 'Ice mirror'], skin: ['skin', 'Deep'], face: ['clean', 'Clean shaven'], neck: ['none', 'None'], top: ['hoodie', 'Zebra'], bottom: ['cargo', 'Charcoal'], gloves: ['mitt', 'Cream'], boots: ['boot', 'White'], skis: ['park', 'Zebra'] }) },
-  { name: 'Roar', look: kit({ head: ['helmet', 'Gold'], goggles: ['pano', 'Smoke'], skin: ['skin', 'Light'], face: ['beard', 'Ginger'], neck: ['none', 'None'], top: ['jacket', 'Tiger'], bottom: ['ski', 'Charcoal'], gloves: ['glove', 'Tan leather'], boots: ['boot', 'Graphite'], skis: ['powder', 'Gold rush'] }) },
-  { name: 'Pix', look: kit({ head: ['beanie', 'Teal'], goggles: ['flat', 'Emerald'], skin: ['skin', 'Pale'], face: ['clean', 'Clean shaven'], neck: ['gaiter', 'Teal print'], top: ['jacket', 'Pixel camo'], bottom: ['cargo', 'Pixel camo'], gloves: ['mitt', 'Neon lime'], boots: ['boot', 'Lime'], skis: ['allmtn', 'Pixel'] }) },
-  { name: 'Rad', look: kit({ head: ['helmet', 'Ember'], goggles: ['classic', 'Rainbow'], skin: ['skin', 'Brown'], face: ['moustache', 'Black'], neck: ['none', 'None'], top: ['jacket', 'Retro 80s'], bottom: ['ski', 'Charcoal'], gloves: ['glove', 'Violet'], boots: ['boot', 'Violet'], skis: ['retro', 'Wood retro'] }) },
-  { name: 'Luna', look: kit({ head: ['beanie', 'Charcoal knit'], goggles: ['pano', 'Rose gold'], skin: ['skin', 'Brown'], face: ['clean', 'Clean shaven'], neck: ['none', 'None'], top: ['jacket', 'Leopard'], bottom: ['ski', 'Charcoal'], gloves: ['glove', 'Cream'], boots: ['boot', 'White'], skis: ['twin', 'Candy dots'] }) },
+  { name: 'Kai', look: kit({ body: ['man', 'Body'], head: ['helmet', 'Teal'], goggles: ['pano', 'Sunset mirror'], skin: ['skin', 'Light'], hair: ['short', 'Black'], face: ['clean', 'Hair colour'], neck: ['none', 'None'], top: ['jacket', 'Teal / ember'], bottom: ['ski', 'Ember'], gloves: ['glove', 'Black / ember'], boots: ['boot', 'Teal'], skis: ['allmtn', 'Night ember'], poles: ['pole', 'Teal'] }) },
+  { name: 'Nova', look: kit({ body: ['woman', 'Body'], head: ['helmet', 'Galaxy'], goggles: ['flat', 'Purple haze'], skin: ['skin', 'Tan'], hair: ['ponytail', 'Dark brown'], face: ['clean', 'Hair colour'], neck: ['gaiter', 'Black'], top: ['jacket', 'Galaxy'], bottom: ['ski', 'Galaxy'], gloves: ['glove', 'Violet'], boots: ['boot', 'Graphite'], skis: ['race', 'Galaxy'], poles: ['pole', 'Violet'] }) },
+  { name: 'Blaze', look: kit({ body: ['man', 'Body'], head: ['helmet', 'Flames'], goggles: ['pano', 'Gold mirror'], skin: ['skin', 'Tan'], hair: ['short', 'Black'], face: ['beard', 'Hair colour'], neck: ['none', 'None'], top: ['jacket', 'Inferno'], bottom: ['ski', 'Inferno'], gloves: ['glove', 'Black / ember'], boots: ['boot', 'Graphite'], skis: ['twin', 'Inferno'], poles: ['pole', 'Ember'] }) },
+  { name: 'Zee', look: kit({ body: ['woman', 'Body'], head: ['beanie', 'Cream knit'], goggles: ['classic', 'Ice mirror'], skin: ['skin', 'Deep'], hair: ['braid', 'Black'], face: ['clean', 'Hair colour'], neck: ['none', 'None'], top: ['hoodie', 'Zebra'], bottom: ['cargo', 'Charcoal'], gloves: ['mitt', 'Cream'], boots: ['boot', 'White'], skis: ['park', 'Zebra'], poles: ['pole', 'Night'] }) },
+  { name: 'Roar', look: kit({ body: ['man', 'Body'], head: ['helmet', 'Gold'], goggles: ['pano', 'Smoke'], skin: ['skin', 'Light'], hair: ['short', 'Ginger'], face: ['goatee', 'Hair colour'], neck: ['none', 'None'], top: ['jacket', 'Tiger'], bottom: ['ski', 'Charcoal'], gloves: ['glove', 'Tan leather'], boots: ['boot', 'Graphite'], skis: ['powder', 'Gold rush'], poles: ['pole', 'Gold'] }) },
+  { name: 'Pix', look: kit({ body: ['woman', 'Body'], head: ['beanie', 'Teal'], goggles: ['flat', 'Emerald'], skin: ['skin', 'Pale'], hair: ['pigtails', 'Platinum'], face: ['clean', 'Hair colour'], neck: ['gaiter', 'Teal print'], top: ['jacket', 'Pixel camo'], bottom: ['cargo', 'Pixel camo'], gloves: ['mitt', 'Neon lime'], boots: ['boot', 'Lime'], skis: ['allmtn', 'Pixel'], poles: ['pole', 'Lime'] }) },
+  { name: 'Rad', look: kit({ body: ['man', 'Body'], head: ['helmet', 'Ember'], goggles: ['classic', 'Rainbow'], skin: ['skin', 'Brown'], hair: ['short', 'Black'], face: ['moustache', 'Hair colour'], neck: ['none', 'None'], top: ['jacket', 'Retro 80s'], bottom: ['ski', 'Charcoal'], gloves: ['glove', 'Violet'], boots: ['boot', 'Violet'], skis: ['retro', 'Wood retro'], poles: ['pole', 'Violet'] }) },
+  { name: 'Luna', look: kit({ body: ['woman', 'Body'], head: ['beanie', 'Charcoal knit'], goggles: ['pano', 'Rose gold'], skin: ['skin', 'Brown'], hair: ['bun', 'Auburn'], face: ['clean', 'Hair colour'], neck: ['none', 'None'], top: ['jacket', 'Leopard'], bottom: ['ski', 'Charcoal'], gloves: ['glove', 'Cream'], boots: ['boot', 'White'], skis: ['twin', 'Candy dots'], poles: ['pole', 'Chrome'] }) },
 ];

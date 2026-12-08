@@ -1,0 +1,30 @@
+{
+  "kit": "swish-run.rider-kit/v1",
+  "version": "1.0.0",
+  "files": {
+    "math.js": {
+      "bytes": 6741,
+      "sha256": "853e6146b4d1cc675b41dfdf5bee8b12209a7674bb05d82c540e4f27ccefef3c"
+    },
+    "paint.js": {
+      "bytes": 8537,
+      "sha256": "d49c7a8bb41a4f004483093709cbaf23b771839336eb8cc3eb645129f4f1382c"
+    },
+    "parts.js": {
+      "bytes": 24443,
+      "sha256": "ec94c4238528497b4d9b25b054bcc7b51699a110dfc345972429c219d9710cd1"
+    },
+    "rider.d.ts": {
+      "bytes": 2187,
+      "sha256": "f83fce7a4fcfe1ce422acc308cb534877ba1b03d64604d9c6e716406f5431d94"
+    },
+    "catalog.js": {
+      "bytes": 21607,
+      "sha256": "30e569b81304ba57710f81fee6fd54072a56fc09f9cbb9e3e2f314fa53ed2ac8"
+    },
+    "rider.js": {
+      "bytes": 16222,
+      "sha256": "d3cd6b982ce12f0f00a25e006aff0962138c7d3c5980995fdc7e94f659f0bd1d"
+    }
+  }
+}

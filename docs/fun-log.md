@@ -29,6 +29,7 @@ After a run (or a session), one line is enough:
 | 14 | 2026-12-06 | Berms (build phase-1s on 1r: load cue on, `gripLoadGain` 0; segments not named) | Better (no rating) | "The Berms maps feel much better now" | First ride after 1s added the load cue (squat, camera dip, press sound, deeper groove) and the fast-entry cells. At gain 0 the physics of the 12 old cells is unchanged (same hashes), so the gain is the feedback, plus the new fast-entry cells. Keep: a berm must show and sound like being pressed into the snow (tuning log #66–#67) |
 | 15 | 2026-12-06 | Berms fast entry (fe26-30 seen in run logs), `gripLoadGain` 0.25 and 0 | Fun (no rating) | "The fast-entry maps are cool" | Descent from 12 m/s into one 90° berm at 26 m/s. Keep: speed built on a descent, then spent on a wall |
 | 16 | 2026-12-07 | Berms fast entry (fe cells), build 1s | Boring part ("limiting and a bummer") | The course bounds and the finish line cut into the curve; wants a much wider course, a finish much farther on, and a finish line that need not be parallel to the start | 1s had to put the exit gate at 60° and the finish at 70° of a 90° turn, because gates and finish lines only run straight across the slope. Keep: a turn must be allowed to finish (room after the exit, gates and finish across the path's direction) |
+| 17 | 2026-12-07 | Wall lab `cn20` canyon and `sb26` switchback (1w preview) | Fun ("feels fun") | "I checked the new Wall lab maps and it feels fun" | Riding the walls of a canyon and a tall switchback with `surfaceSteer` is fun. It gives an idea: huge mountain walls as the course edge instead of orange nets (map-building rule 30, World look W8). Problem seen: in `cn20` the skier sank into the snow at the pipe's bottom (bug 3, map-building rule 29) |
 
 ## Patterns so far
 - (none confirmed yet; need repeats)
@@ -50,3 +51,11 @@ A held key should **pull toward the press direction** like a ski on its edge: th
 
 ## Design wish (user, 2026-12-06): glued to the wall
 A berm where the player stays on the wall **without pressing**: speed holds them against the side, and it feels like riding a straight road that is just tilted (the felt force points into the snow, not sideways). Physically this is the balanced bank of a bobsled or velodrome: bank angle = atan(v² / (g·R)). Today it can't happen: the skis only rotate with a key (a no-key rider goes straight up and over the wall), and the fast-entry walls (≤ 45°) are far below the balanced angle (~71° at 26 m/s, R 24 m). Needs both a passive bank steer in the physics and a wall that gets steeper with height (tuning log #69).
+
+## Design wish (user, 2026-12-07): a canyon
+A map like a canyon, where you swing from the right wall to the left wall and back, to tie the wall physics to something real. The steep Berms are edge tests (a high mountain wall used in a turn). Real courses will mostly have gentle banks, so nothing should spoil the ride on ordinary snow for the sake of these turns. Planned as Wall lab `cn20` in phase 1w (tuning log #79).
+
+## 18. Canyon `cn20` at σ 1 "feels good, as I expect" (user, 2026-12-08, phase-1x.1 preview)
+- No keys, `surfaceSteer` 1, `gripLoadGain` 0.25: the rider swings from wall to wall (tilt ±39°, ±32°, ±27°), the load breathes between 0.77 and 1.36 g, no air, no skid, for 10 s. The user: it feels good, the way they expect.
+- The same ride with the defaults (σ 0, grip 0) on the published page: straight up the wall, airborne for 0.72 s over the top, then straight on. It's the same build; only the saved tuning differed (preview and published keep separate "My current tuning").
+- Keep: σ 1 on walls. This is a strong vote for σ 1 in the σ decision.

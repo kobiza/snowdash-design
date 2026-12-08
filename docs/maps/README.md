@@ -24,3 +24,4 @@ Map exports (`"format": "swish-run.map/v1"`) the user has already provided, so t
 | tempo-ladder | 035b781f | phase-1k.4, simCode c177e954 | `tempo-ladder@035b781f.json` | Frozen 7.167 / 10.447 / 14.732°. Exported by Claude via `swish.exportMap` on 2026-12-03 |
 | arc-track | b12c1b69 | phase-1k.4, simCode c177e954 | `arc-track@b12c1b69.json` | Frozen 9.365 / 12.341°. Exported by Claude via `swish.exportMap` on 2026-12-03 |
 | berms | 1773b163 | phase-1u, simCode 41b6929b | `berms@1773b163.json` | 24 cells (12 original + 12 fast entry, phase 1s). Fast-entry gates at 0° / 45° / 60°, finish at 70°; bounds x −38…38. Exported by Claude via `swish.exportMap` on 2026-12-07 |
+| wall-lab | 2853b8e2 | phase-1v, simCode 34ae36de | `wall-lab@2853b8e2.json` | New in 1v: `ch20` channel, `bw26` bowl (10 m quarter-pipe walls to 75°). Not frozen yet. Exported by Claude on 2026-12-07 |

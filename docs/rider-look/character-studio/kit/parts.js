@@ -1,11 +1,27 @@
 /* Swish Run rider kit (parts): torso, head, goggles, gloves, boots, skis, poles (block style)
    Part of swish-run.rider-kit/v1. The rider faces +Z, Y is up, units are metres. */
 import * as THREE from 'three';
-import { V, TAU, hash3, vnoise, col, shade, mix, loft, GB, box, ico, cyl, place } from './math.js';
+import { V, TAU, hash3, vnoise, col, shade, mix, loft, limb, GB, box, ico, cyl, place } from './math.js';
 import { PC, PATS, mesh } from './paint.js';
-import { cw } from './catalog.js';
+import { cw, allowed, firstAllowed } from './catalog.js';
 
 export const GEARDARK = '#1b1d22';
+
+// Bodies: the same parts with other proportions, so every gear item fits both. Man is all 1 (the original sizes).
+// shoulder/chest/waist/hip: torso width at those heights; hipX: leg spacing; leg/arm: limb thickness; hand: glove size.
+export const BODIES = {
+  man: { shoulder: 1, chest: 1, waist: 1, hip: 1, hipX: 1, leg: 1, arm: 1, hand: 1 },
+  woman: { shoulder: 0.86, chest: 0.94, waist: 0.86, hip: 0.95, hipX: 0.96, leg: 0.96, arm: 0.86, hand: 0.9 },
+};
+export const bodyOf = look => BODIES[look.body && look.body.id] || BODIES.man;
+// Width factor along the torso (chest-local y): hip below the hem, waist, chest, shoulder, then 1 at the collar.
+export function fitX(B, y) {
+  const K = [[-0.035, B.hip], [0.1, B.waist], [0.29, B.chest], [0.44, B.shoulder], [0.53, 1]];
+  if (y <= K[0][0]) return K[0][1];
+  for (let i = 0; i < K.length - 1; i++) if (y <= K[i + 1][0]) { const t = (y - K[i][0]) / (K[i + 1][0] - K[i][0]); return K[i][1] + (K[i + 1][1] - K[i][1]) * t; }
+  return 1;
+}
+export const scaleRings = (rs, k) => (k === 1 ? rs : rs.map(r => ({ ...r, rx: r.rx * k, rz: r.rz * k })));
 
 export function pantsPaint(look, off = 0) {
   const c = cw(look, 'bottom');
@@ -77,9 +93,10 @@ export function pole(look, hand, tip, segs = 6) {
   const g = new THREE.Group();
   const top = hand.clone().add(V(0, 0.07, 0));
   const L = top.distanceTo(tip);
-  const shaft = new THREE.Group(); shaft.add(mesh(cyl(0.011, 0.008, L, segs), '#3a3f48', 'hard'));
-  shaft.add(mesh(cyl(0.019, 0.017, 0.15, segs === 4 ? 4 : 7), GEARDARK, 'hard'));
-  const basket = mesh(cyl(0.045, 0.045, 0.012, segs === 4 ? 6 : 8), cw(look, 'skis').stripe, 'hard'); basket.position.y = -(L - 0.09); shaft.add(basket);
+  const pc = cw(look, 'poles');
+  const shaft = new THREE.Group(); shaft.add(mesh(cyl(0.011, 0.008, L, segs), pc.shaft, 'hard'));
+  shaft.add(mesh(cyl(0.019, 0.017, 0.15, segs === 4 ? 4 : 7), pc.grip, 'hard'));
+  const basket = mesh(cyl(0.045, 0.045, 0.012, segs === 4 ? 6 : 8), pc.basket, 'hard'); basket.position.y = -(L - 0.09); shaft.add(basket);
   place(shaft, top, tip); g.add(shaft);
   return g;
 }
@@ -98,9 +115,9 @@ export const vFront = k => a => k * Math.max(0, Math.cos(a));
 export function bTorso(look) {
   const jacket = look.top.id === 'jacket', c = cw(look, 'top');
   const F = k => (PATS.top ? PC(PATS.top) : col(c[k]));
-  const g = new THREE.Group();
+  const g = new THREE.Group(), B = bodyOf(look), fit = rs => rs.map(r => ({ ...r, rx: r.rx * fitX(B, r.y) }));
   if (jacket) {
-    const rings = [
+    const rings = fit([
       { y: -0.075, rx: 0.2, rz: 0.15, z: 0.012 },
       { y: -0.035, rx: 0.202, rz: 0.152, z: 0.01 },
       { y: 0.08, rx: 0.19, rz: 0.14, z: 0.006 },
@@ -108,7 +125,7 @@ export function bTorso(look) {
       { y: 0.44, rx: 0.212, rz: 0.13 },
       { y: 0.5, rx: 0.165, rz: 0.1 },
       { y: 0.53, rx: 0.09, rz: 0.08 },
-    ];
+    ]);
     const body = F('body'), top = F('top');
     g.add(mesh(bl(rings, { seed: 21 }), zones([shade(c.body, 0.82), body, body, top, top, top], top)));
     const front = y => { for (let i = 0; i < rings.length - 1; i++) { const a = rings[i], b = rings[i + 1]; if (y >= a.y && y <= b.y) { const fa = a.rz * 0.985 + (a.z || 0), fb = b.rz * 0.985 + (b.z || 0); return fa + (fb - fa) * (y - a.y) / (b.y - a.y); } } return rings[0].rz; };
@@ -117,11 +134,22 @@ export function bTorso(look) {
     g.add(mesh(zb.geo(), c.zip, 'hard'));
     for (const s of [-1, 1]) { const z = mesh(box(0.009, 0.12, 0.006, 0, 0, 0), c.zip, 'hard'); z.position.set(s * 0.1, 0.13, front(0.13) + 0.002); z.rotation.z = s * 0.55; g.add(z); }
     g.add(mesh(bl([{ y: 0.47, rx: 0.124, rz: 0.112 }, { y: 0.52, rx: 0.122, rz: 0.11 }, { y: 0.537, rx: 0.122, rz: 0.11 }], { capTop: false, capBot: false }), zones([top, col(c.trim)])));
+  } else if (look.top.id === 'onesie') {
+    // Costume onesie (panda): a plush one-piece with no hem, a long body that runs into the costume pants' hips,
+    // a black yoke over the shoulders (lower at the back, like a panda's shoulder band) and a front zip.
+    const rings = fit([
+      { y: -0.13, rx: 0.2, rz: 0.15 }, { y: -0.08, rx: 0.202, rz: 0.152 }, { y: 0.06, rx: 0.194, rz: 0.146 },
+      { y: 0.3, rx: 0.202, rz: 0.146 }, { y: 0.37, rx: 0.206, rz: 0.142 }, { y: 0.44, rx: 0.21, rz: 0.135 }, { y: 0.5, rx: 0.158, rz: 0.105 }, { y: 0.53, rx: 0.09, rz: 0.08 },
+    ]);
+    const body = F('body'), yoke = col(c.yoke);
+    g.add(mesh(bl(rings, { seed: 23 }), (ctr, n, i) => { const b = bandOf(i); return b >= 4 || (b === 3 && n.z < 0.35) ? yoke : body; }));
+    g.add(mesh(box(0.014, 0.4, 0.008, 0, 0.12, 0.149), shade(c.body, 0.86), 'hard'));
+    g.add(mesh(bl([{ y: 0.47, rx: 0.124, rz: 0.112 }, { y: 0.532, rx: 0.12, rz: 0.108 }], { capTop: false, capBot: false }), yoke));
   } else {
-    const rings = [
+    const rings = fit([
       { y: -0.13, rx: 0.2, rz: 0.15 }, { y: -0.08, rx: 0.2, rz: 0.15 }, { y: 0.06, rx: 0.19, rz: 0.142 },
       { y: 0.3, rx: 0.2, rz: 0.145 }, { y: 0.44, rx: 0.205, rz: 0.135 }, { y: 0.5, rx: 0.155, rz: 0.105 }, { y: 0.53, rx: 0.09, rz: 0.08 },
-    ];
+    ]);
     const b2 = k => (PATS.top ? PC(PATS.top) : c.body2 ? mix(c.body2, c.body, k) : col(c.body));
     g.add(mesh(bl(rings, { seed: 22 }), zones([shade(c.body, 0.84), b2(0), b2(0.45), b2(0.8), b2(1), b2(1)], b2(1))));
     g.add(mesh(box(0.22, 0.11, 0.022, 0, 0.04, 0.142, v => { if (v.y > 0) v.x *= 0.8; }), PATS.top ? col(c.hood) : shade(c.body2 ? c.body2 : c.body, 0.9)));
@@ -161,15 +189,22 @@ export const headR = y => {
 };
 // Goggle shapes: frame across all angles, lens panel (mirror shader) across l0..l1, nose notch at the centre.
 export const GOG = {
-  pano: { angs: [-98, -66, -33, 0, 33, 66, 98], l0: 1, l1: 5, H: 0.074, f: 0.009, depth: 0.02, tc: 0.12, bc: 0.22, notch: 0.02 },
-  classic: { angs: [-95, -62, -28, 0, 28, 62, 95], l0: 1, l1: 5, H: 0.058, f: 0.015, depth: 0.018, tc: 0.25, bc: 0.4, notch: 0.016 },
-  flat: { angs: [-96, -64, -24, 0, 24, 64, 96], l0: 1, l1: 5, H: 0.068, f: 0.01, depth: 0.027, tc: 0, bc: 0.05, notch: 0.026 },
+  pano: { angs: [-84, -56, -28, 0, 28, 56, 84], l0: 1, l1: 5, H: 0.074, f: 0.009, depth: 0.02, tc: 0.12, bc: 0.22, notch: 0.02 },
+  classic: { angs: [-82, -54, -25, 0, 25, 54, 82], l0: 1, l1: 5, H: 0.058, f: 0.015, depth: 0.018, tc: 0.25, bc: 0.4, notch: 0.016 },
+  flat: { angs: [-83, -55, -21, 0, 21, 55, 83], l0: 1, l1: 5, H: 0.068, f: 0.01, depth: 0.027, tc: 0, bc: 0.05, notch: 0.026 },
 };
 // Headwear: one helmet (rounded shell, rim trim, two top ribs, a goggle clip at the back) and a beanie (folded cuff, lower at the back).
 const HELMET_RINGS = [
-  { y: -0.064, rx: 0.122, rz: 0.128, dy: vFront(0.092) }, { y: -0.054, rx: 0.124, rz: 0.13, dy: vFront(0.092) },
-  { y: 0.02, rx: 0.128, rz: 0.134 }, { y: 0.08, rx: 0.121, rz: 0.127 }, { y: 0.122, rx: 0.098, rz: 0.104 }, { y: 0.146, rx: 0.058, rz: 0.064, dome: 0.006 }];
+  { y: -0.064, rx: 0.11, rz: 0.118, dy: vFront(0.092) }, { y: -0.054, rx: 0.112, rz: 0.12, dy: vFront(0.092) },
+  { y: 0.02, rx: 0.115, rz: 0.123 }, { y: 0.08, rx: 0.11, rz: 0.117 }, { y: 0.122, rx: 0.09, rz: 0.096 }, { y: 0.143, rx: 0.054, rz: 0.06, dome: 0.006 }];
 const backDrop = k => a => -k * Math.max(0, -Math.cos(a));
+// Costume hood (panda): a plush hood over the whole head. The front of the two lower rings is lifted, which leaves
+// a face opening from the brim down; the sides come down over the cheeks. A black lining (the same rings, mirrored
+// so its faces point inward) fills the gap between hood and head. The goggles sit on the face, their strap over the hood.
+const HOOD_RINGS = [
+  { y: -0.165, rx: 0.1, rz: 0.116, dy: vFront(0.235) }, { y: -0.07, rx: 0.121, rz: 0.13, dy: vFront(0.155) },
+  { y: 0.09, rx: 0.123, rz: 0.131 }, { y: 0.14, rx: 0.1, rz: 0.108 }, { y: 0.172, rx: 0.056, rz: 0.062, dome: 0.008 }];
+export const HOOD_STRAP = { rx: 0.13, rz: 0.138 };
 const BEANIE_RINGS = [
   { y: 0.046, rx: 0.115, rz: 0.122, dy: backDrop(0.066) }, { y: 0.088, rx: 0.116, rz: 0.123 }, { y: 0.09, rx: 0.108, rz: 0.115 },
   { y: 0.145, rx: 0.082, rz: 0.088 }, { y: 0.172, rx: 0.04, rz: 0.044 }];
@@ -178,7 +213,7 @@ export function bHead(look) {
   // skin, face (clean / beard / moustache) and neck (none / gaiter / bandana) are separate slots.
   // A gaiter or bandana covers the lower face, so the beard, moustache and nose are not built under it.
   PATS.slot = 'skin';
-  const sk = cw(look, 'skin'), fc = cw(look, 'face'), nk = look.neck.id, nc = cw(look, 'neck');
+  const sk = cw(look, 'skin'), nk = look.neck.id, nc = cw(look, 'neck');
   const cover = nk === 'gaiter' || nk === 'bandana';
   const skinC = col(sk.a);
   const jaw = nk === 'bandana' ? ((ctr, n, i) => (hash3(i, 3, 9) < 0.3 ? col(nc.b) : col(nc.a))) : null;
@@ -191,34 +226,66 @@ export function bHead(look) {
     b.tri(p1, p2, p3, V(0, 0, 1)); b.tri(p1.clone().setZ(0.098), p2.clone().setZ(0.098), p3.clone().setZ(0.09), V(0, 0, -1));
     g.add(mesh(b.geo(), (ctr, n, i) => (i % 2 ? col(nc.b) : col(nc.a))));
   }
+  const hairC = cw(look, 'hair').a;
   if (!cover) {
     PATS.slot = 'face';
-    const fid = look.face.id;
-    if (fid === 'beard') g.add(mesh(arcShell([-100, -70, -36, 0, 36, 70, 100], 0, 6, -0.003, 0.011, u => -0.09 + 0.03 * Math.abs(u), u => -0.142 + 0.04 * u * u, headR), fc.beard));
-    if (fid === 'beard' || fid === 'moustache') g.add(mesh(box(0.07, 0.015, 0.02, 0, -0.072, headR(-0.07).rz * 0.97 + 0.01, v => { if (v.y < 0) v.x *= 1.15; }), shade(fc.beard, 0.9)));
+    // facial hair takes the hair colour; an option the body can't have (a beard on a woman) builds as clean shaven
+    const fid = allowed(look, 'face', look.face.id) ? look.face.id : 'clean';
+    if (fid === 'beard') g.add(mesh(arcShell([-100, -70, -36, 0, 36, 70, 100], 0, 6, -0.003, 0.011, u => -0.09 + 0.03 * Math.abs(u), u => -0.142 + 0.04 * u * u, headR), hairC));
+    if (fid === 'goatee') g.add(mesh(arcShell([-34, -17, 0, 17, 34], 0, 4, -0.003, 0.011, u => -0.098 + 0.01 * Math.abs(u), u => -0.146 + 0.02 * u * u, headR), hairC));
+    if (fid !== 'clean') g.add(mesh(box(0.07, 0.015, 0.02, 0, -0.072, headR(-0.07).rz * 0.97 + 0.01, v => { if (v.y < 0) v.x *= 1.15; }), shade(hairC, 0.9)));
     PATS.slot = 'skin';
     g.add(mesh(box(0.03, 0.036, 0.024, 0, -0.038, headR(-0.038).rz * 0.974 + 0.01, v => { if (v.y > 0) v.z -= 0.008; }), shade(sk.a, 0.95)));
   }
+  // hair: a short band at the nape under the headwear (every style), plus the style's tail at the back.
+  // Tails start below the helmet rim and the goggle strap, and hang clear of the jacket's back.
+  PATS.slot = 'hair';
+  g.add(mesh(arcShell([115, 145, 180, 215, 245], 0, 4, -0.002, 0.007, () => -0.025, u => -0.1 + 0.012 * u * u, headR), hairC));
+  // Tails hang from a pivot at the tie point (userData.hairPivot); the pose swings it back (hairSwing), so the hair
+  // clears the jacket's back in a deep stance and reads as motion.
+  // Under a costume hood the hair is tucked in: only the nape band is built (and it sits inside the hood).
+  const hood = look.head.id === 'hood';
+  const hid = hood ? 'tucked' : allowed(look, 'hair', look.hair.id) ? look.hair.id : firstAllowed(look, 'hair'), tie = shade(hairC, 0.72);
+  const piv = new THREE.Group(), HT = new THREE.Group(); piv.position.set(0, -0.075, -0.11); HT.position.set(0, 0.075, 0.11); piv.add(HT);
+  const tail = (a, b, r0, r1) => { const t = new THREE.Group(); t.add(mesh(limb(a.distanceTo(b), [{ t: -0.05, rx: r0 * 0.85, rz: r0 * 0.72 }, { t: 0.3, rx: r0, rz: r0 * 0.82 }, { t: 1, rx: r1, rz: r1 * 0.85 }], 6, { phase: BP, n: 6 }), hairC)); return place(t, a, b); };
+  if (hid === 'ponytail') {
+    g.add(mesh(ico(0.03, 0.02, 0.026, 0), tie).translateY(-0.075).translateZ(-0.112));
+    HT.add(tail(V(0, -0.08, -0.122), V(0, -0.2, -0.215), 0.034, 0.012));
+  } else if (hid === 'braid') {
+    g.add(mesh(ico(0.026, 0.02, 0.024, 0), tie).translateY(-0.075).translateZ(-0.11));
+    for (let i = 0; i < 5; i++) HT.add(mesh(ico(0.025 - i * 0.0018, 0.03, 0.021 - i * 0.0012, 0), hairC).translateX((i % 2 ? 1 : -1) * 0.004).translateY(-0.098 - 0.046 * i).translateZ(-0.126 - 0.02 * i));
+    HT.add(mesh(ico(0.012, 0.014, 0.011, 0), tie).translateY(-0.315).translateZ(-0.21));
+    HT.add(tail(V(0, -0.322, -0.212), V(0, -0.36, -0.22), 0.014, 0.006));
+  } else if (hid === 'bun') {
+    g.add(mesh(ico(0.046, 0.036, 0.036, 1), hairC).translateY(-0.105).translateZ(-0.128));
+    g.add(mesh(ico(0.03, 0.012, 0.03, 0), tie).translateY(-0.105).translateZ(-0.108));
+  } else if (hid === 'pigtails') {
+    for (const s of [-1, 1]) {
+      g.add(mesh(ico(0.022, 0.018, 0.022, 0), tie).translateX(s * 0.07).translateY(-0.072).translateZ(-0.09));
+      HT.add(tail(V(s * 0.072, -0.08, -0.096), V(s * 0.105, -0.17, -0.19), 0.026, 0.01));
+    }
+  }
+  if (HT.children.length) { g.add(piv); g.userData.hairPivot = piv; }
   // ski goggles: chunky frame, a protruding mirrored lens with a nose notch, and a wide strap with a stripe
   // that runs over the headwear at the back (it must read from behind).
   PATS.slot = 'goggles';
   const G = GOG[look.goggles.id] || GOG.pano, gc = cw(look, 'goggles');
   const helmet = look.head.id === 'helmet';
-  const GR = helmet ? () => ({ rx: 0.119, rz: 0.125 }) : () => ({ rx: 0.099, rz: 0.105 });
+  const GR = helmet || hood ? () => ({ rx: 0.109, rz: 0.117 }) : () => ({ rx: 0.098, rz: 0.104 });
   const top = u => G.H / 2 * (1 - G.tc * u * u), bot = u => -G.H / 2 * (1 - G.bc * u * u) + G.notch * Math.max(0, 1 - Math.abs(u) * 3);
   const N = G.angs.length - 1, gog = new THREE.Group();
   gog.add(mesh(arcShell(G.angs, 0, N, 0.002, G.depth, u => top(u) + G.f, u => bot(u) - G.f, GR), gc.frame, 'hard'));
   const lens = gc.mid ? { type: 'mirror', c0: gc.bot, c1: gc.mid, c2: gc.top, k: 1 } : { type: 'mirror', c0: gc.bot, c1: gc.top };
   Object.assign(lens, { base: -G.H / 2, scale: 1 / G.H, local: true });
   gog.add(mesh(arcShell(G.angs, G.l0, G.l1, G.depth - 0.002, G.depth + 0.006, top, bot, GR), PC(lens), 'lens'));
-  const h0 = headR(0), SA = [90, 120, 150, 180, 210, 240, 270];
-  const SR = helmet ? () => ({ rx: 0.131, rz: 0.141 }) : (y, a) => {
+  const h0 = headR(0), SA = [80, 115, 148, 180, 212, 245, 280];
+  const SR = helmet ? () => ({ rx: 0.119, rz: 0.129 }) : hood ? () => HOOD_STRAP : (y, a) => {
     const t = Math.min(1, Math.max(0, ((a > 180 ? 360 - a : a) - 95) / 45));
     return { rx: h0.rx + 0.004 + (0.115 - h0.rx) * t, rz: h0.rz + 0.004 + (0.122 - h0.rz) * t };
   };
   gog.add(mesh(arcShell(SA, 0, 6, 0, 0.006, () => 0.02, () => -0.02, SR), gc.strap));
   gog.add(mesh(arcShell(SA, 0, 6, 0.005, 0.0075, () => 0.0065, () => -0.0065, SR), gc.strap2));
-  if (helmet) gog.add(mesh(box(0.034, 0.03, 0.012, 0, 0, -0.147), shade(cw(look, 'head').b, 1), 'hard'));
+  if (helmet) gog.add(mesh(box(0.034, 0.03, 0.012, 0, 0, -0.134), shade(cw(look, 'head').b, 1), 'hard'));
   g.add(gog);
   // headwear
   PATS.slot = 'head';
@@ -227,7 +294,21 @@ export function bHead(look) {
   if (helmet) {
     const helm = mesh(bl(HELMET_RINGS, { capBot: false }), (ctr, n, i) => (bandOf(i) === 0 ? col(hc.b) : H('a')), 'hard');
     helm.position.z = -0.004; g.add(helm);
-    for (const x of [-0.032, 0.032]) g.add(mesh(box(0.014, 0.012, 0.13, x, 0.138, -0.012, v => { if (Math.abs(v.z) > 0.03) v.y -= 0.012; }), shade(hc.a, 0.78), 'hard'));
+    for (const x of [-0.03, 0.03]) g.add(mesh(box(0.014, 0.012, 0.12, x, 0.134, -0.012, v => { if (Math.abs(v.z) > 0.03) v.y -= 0.012; }), shade(hc.a, 0.78), 'hard'));
+  } else if (hood) {
+    // a = hood (cream), b = ears, eye patches and nose (black), lining = inside of the hood
+    // the lower band's front half is a dark trim that frames the face opening (so the face never melts into the hood)
+    const trim = col(hc.lining || hc.b);
+    g.add(mesh(bl(HOOD_RINGS, { capBot: false, seed: 24 }), (ctr, n, i) => (bandOf(i) === 0 && ctr.z > 0.01 ? trim : H('a'))));
+    g.add(mesh(bl(HOOD_RINGS.map(r => ({ ...r, rx: -r.rx * 0.95, rz: r.rz * 0.95 })), { capBot: false }), hc.lining || shade(hc.b, 1)));
+    // round ears on top, tilted out: the main silhouette cue, sized to read in the 64 px portrait
+    for (const s of [-1, 1]) { const ear = mesh(ico(0.048, 0.046, 0.022, 0), hc.b); ear.position.set(s * 0.08, 0.158, -0.012); ear.rotation.set(-0.15, 0, -s * 0.55); g.add(ear); }
+    // the costume's face on the hood above the brim: tilted eye patches with a small eye each, and a nose
+    for (const s of [-1, 1]) {
+      const patch = mesh(box(0.042, 0.03, 0.012, 0, 0, 0, v => { if (v.y > 0) v.x *= 0.75; }), hc.b); patch.position.set(s * 0.043, 0.118, 0.112); patch.rotation.set(-0.45, 0, s * 0.45); g.add(patch);
+      const eye = mesh(box(0.011, 0.011, 0.008), hc.a); eye.position.set(s * 0.045, 0.121, 0.118); eye.rotation.set(-0.45, 0, 0); g.add(eye);
+    }
+    const nose = mesh(box(0.026, 0.015, 0.014, 0, 0, 0, v => { if (v.y < 0) v.x *= 0.55; }), hc.b); nose.position.set(0, 0.099, 0.124); nose.rotation.x = -0.4; g.add(nose);
   } else {
     const bean = new THREE.Group();
     bean.add(mesh(bl(BEANIE_RINGS, { capBot: false }), zones([shade(hc.a, 0.9), shade(hc.a, 0.9), H('a'), H('a')], H('a'))));
@@ -242,6 +323,12 @@ export function bGlove(look, side) {
   const A = PATS.gloves ? PC(PATS.gloves) : c.a;
   const g = new THREE.Group();
   g.add(mesh(bl([{ y: -0.035, rx: 0.056, rz: 0.052 }, { y: 0.035, rx: 0.059, rz: 0.055 }]), c.b));
+  if (look.gloves.id === 'paw') {
+    // Costume paws: a round, thumbless mitt with a pad on the palm
+    g.add(mesh(bl([{ y: -0.15, rx: 0.036, rz: 0.03 }, { y: -0.128, rx: 0.05, rz: 0.044 }, { y: -0.07, rx: 0.054, rz: 0.046 }, { y: -0.03, rx: 0.05, rz: 0.044 }], { seed: 25 }), A));
+    g.add(mesh(box(0.05, 0.05, 0.01, 0, -0.095, 0.044), c.pad));
+    return g;
+  }
   const w = mitt ? 0.09 : 0.084, len = mitt ? 0.11 : 0.098;
   g.add(mesh(box(w, len, 0.074, 0, -0.035 - len / 2, 0.006, v => { if (v.y < 0) { v.x *= 0.88; v.z *= 0.85; } }), A));
   const th = mesh(box(0.03, 0.058, 0.03), A); th.position.set(-side * 0.04, -0.07, 0.03); th.rotation.z = side * 0.35; g.add(th);

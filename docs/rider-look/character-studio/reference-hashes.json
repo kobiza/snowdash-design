@@ -1,0 +1,54 @@
+{
+  "format": "swish-run.rider-hash/v1",
+  "note": "Computed in the Claude desktop in-app browser (Chromium), three 0.184.0, 2026-12-07. Math.sin/cos/pow may differ in the last bit between browsers; before comparing with the game, recompute with studio.hashes() in the same browser as swish.locker.hashes().",
+  "riders": [
+    {
+      "rider": "Kai",
+      "Standing": "1a54f038 2568t 58m",
+      "Ski stance": "57cccd2c 2568t 58m",
+      "Crouch": "04fe4674 2568t 58m"
+    },
+    {
+      "rider": "Nova",
+      "Standing": "c67c46f3 2612t 59m",
+      "Ski stance": "f9253ff1 2612t 59m",
+      "Crouch": "cfcdb056 2612t 59m"
+    },
+    {
+      "rider": "Blaze",
+      "Standing": "40949f16 2632t 60m",
+      "Ski stance": "3fb86a9e 2632t 60m",
+      "Crouch": "2b1dc905 2632t 60m"
+    },
+    {
+      "rider": "Zee",
+      "Standing": "9281f7fb 2732t 69m",
+      "Ski stance": "776a2543 2732t 69m",
+      "Crouch": "2d12fd4e 2732t 69m"
+    },
+    {
+      "rider": "Roar",
+      "Standing": "0891d6c1 2616t 60m",
+      "Ski stance": "548ef087 2616t 60m",
+      "Crouch": "0e88d01d 2616t 60m"
+    },
+    {
+      "rider": "Pix",
+      "Standing": "59738e0b 2652t 63m",
+      "Ski stance": "fbf72ed0 2652t 63m",
+      "Crouch": "4e7a11cb 2652t 63m"
+    },
+    {
+      "rider": "Rad",
+      "Standing": "f95f1e73 2580t 59m",
+      "Ski stance": "98040c11 2580t 59m",
+      "Crouch": "d74360b1 2580t 59m"
+    },
+    {
+      "rider": "Luna",
+      "Standing": "a4fc9bb2 2636t 58m",
+      "Ski stance": "717fd4f5 2636t 58m",
+      "Crouch": "04438fa0 2636t 58m"
+    }
+  ]
+}

@@ -4,8 +4,24 @@
     {
       "name": "studio",
       "runtimeExecutable": "python3",
-      "runtimeArgs": ["-m", "http.server", "8791", "--bind", "127.0.0.1", "--directory", "/private/tmp/claude-501/s/100697134076/scratchpad/studio"],
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8791",
+        "--bind",
+        "127.0.0.1",
+        "--directory",
+        "/private/tmp/claude-501/s/100697134076/scratchpad/studio"
+      ],
       "port": 8791
+    },
+    {
+      "name": "studio-panda",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "/private/tmp/claude-501/s/118005533606/scratchpad/server.py"
+      ],
+      "port": 8792
     }
   ]
 }

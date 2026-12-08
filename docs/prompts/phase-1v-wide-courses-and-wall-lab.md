@@ -137,3 +137,11 @@ For this prompt:
 - §5.1–5.3 are relative checks and short reports in Node.
 - §5.4 is eight rides in Node plus two shot-mode stills.
 - `verify_game_runtime`: one look at the map list (Wall lab shows) and at one gate with `dir` on screen.
+
+## Decisions during the build (2026-12-07, answers to the AI's questions)
+- Accepted: fe cells moved 20 m to +x (the left grid edge can't move without changing the 12 original rides); run-outs 64 / 75 / 87 m (exit → finish 3.8 / 4.1 / 4.4 s); Berms `891a35e7`, 3.1 s to build in Node; grid 0.5 m on Wall lab; bowl gates 15.7 m from the lane's inner edge to the wall top (not the shelf); channel finish 255 m wide.
+- The sim's 1 m normal stays. It reads the 75° top as 62.6° (channel) and 67.8° (bowl); `surfaceAt` returns exactly what the sim uses.
+- Bowl: both no-key rides went over the top and crashed on the shelf (the 15° build-up and fade made the shelf fall 9.6 m over ~10 m). They met the wall at ~24° because the lane is a plain arc. Fix:
+  - build the wall up along the approach and fade it along the run-out, so no part of the top or shelf falls more steeply than 20°;
+  - an entry and an exit transition curve, with curvature ramping from 0 to 1/24 m (about 25° of the turn each), and the 24 m arc in the middle, still 90° in total.
+  - Expectation changed to "report, don't tune": the free rider may swing up and back down rather than settle.
