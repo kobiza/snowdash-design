@@ -1,98 +1,69 @@
-# Swish Run — Visual Pass 3: Character System
+# Swish Run — Visual Pass 3 (R3): The Locker Rider in the Race
 
-## Context
-The current skier is built from smooth spheres and ellipsoids: an egg-shaped white torso, a round head and sausage limbs. It looks like several ellipses glued together, it doesn't match the faceted low-poly world, and white disappears against the snow. The skis almost vanish when going straight, and in a turn they look like a hollow dark rectangle.
+## Why
+The Locker runs on our rider kit 1.1.0: every rider is built once with the rig (`riderkit/rig.js`, `buildRig`) and posed with `setPose`. The rig is verified in the game: its hashes match our Character Studio in the three Locker poses and in race poses built from the pose channels. This pass puts that rider **in the race**, in place of today's skier. The rider wears the look picked in the Locker, and your race pose driver moves it, channel for channel. Build on the latest published build, and don't undo anything other prompts changed. **No kit files in this prompt**: everything comes from the kit API you already have.
 
-We will have several selectable characters. Six already exist in the config layers (`base`, `green`, `orange`, `purple`, `yellow`, `teal`), each with different physics multipliers. This pass builds **one character system** (one skeleton, one pose system, shared parts and colour slots) and uses it to give each of the six its own look.
+## Rules
+- **Rendering only.** No changes to the simulation, physics, gates, bots, checks, config defaults, the hitbox or the camera target (the camera keeps following the physics position, never a part of the rider). Determinism and replay must stay identical, with identical hashes.
+- **Headless stays headless:** bots, checks, `swish.replay`, `swish.pose.fromRunLog` and Node must not load the kit or the rider.
+- Don't touch `riderkit/`. Every piece of glue is in your own files.
+- The **physics character** (`base`, `green`, `orange`, `purple`, `yellow`, `teal` and its multipliers) and the **rider's look** are separate. The look never changes physics, and the physics character never changes the look.
 
-**Target style** (references: *Lonely Mountains: Downhill* and *Grand Mountain Adventure*. Take the approach only, never their assets or exact look):
-- Faceted low-poly with **flat shading and flat colours per face, no textures**. Same facet scale and the same lighting as the world. No outlines.
-- **Small and simple:** few polygons, clear colour blocks, **no face** (helmet and goggles cover the head). Detail goes into the **silhouette and the motion**, not the model.
-- **Slightly stylized proportions:** slightly bigger gloves, boots and helmet, so the pose reads at a distance. Not chibi.
-- Tone: for teens, flowing and fun, not childish. Personality comes from build, outfit and motion.
+## 1. Which rider rides
+- **No first-run flow** (user decision). A player who has never picked a rider in the Locker rides **Kai** (`RIDERS[0]`, his preset look).
+- A player who picked or edited a rider in the Locker (rider chips, gear, Create rider, Reset rider) rides that rider: the look of `swish.locker.selected()`, saved on the device as now.
+- A Locker change shows from the next run start (or at once if no run is going). There is no swap in the middle of a run.
 
-Rules: **rendering only.** Nothing here changes the simulation, physics, the hitbox (`skierRadius` stays equal for all characters), the camera target (it follows the physics position, never a bone), bots or checks. Determinism and replay must stay identical, with identical hashes. The bots and headless checks must not need the model. Every new visual parameter goes into the config schema as `kind: cosmetic` in the **Visuals** group (character-specific look values go in the character's cosmetic data), with range, unit and description.
+## 2. Building and posing the race rider
+- Build the race rider **once per look** with `buildRig(look)`, with no `opts`. When the look changes, build the new one and dispose of the old one's geometries.
+- **Every drawn frame:** call `setPose(rig, input)` with one reused input object that holds:
+  - the 13 pose channels from your race pose driver: `crouch, tuck, lean, angulation, brace, twist, air, extend, absorb, surge, crashed, chatter, load`, with the same values the race view uses now (exactly what `swish.pose` records);
+  - `t` = the sim time in seconds (it drives the kit's chatter judder);
+  - the root placement `px, py, pz, yaw, pitch, roll`: the skier root position and its Euler YXZ rotation, **exactly as the race view sets them for today's skier** (the same values the pose recording's `px … roll` fields record, from `render/skiframe.ts`).
+- `rig.root` stands with the skis' base on its own y = 0 plane and faces +Z. If today's skier root uses another forward axis or another height origin, add a fixed offset in your glue, never in the kit. The proof is in §5: the skis sit on the snow.
+- The kit places the skis, the legs (by IK), the arms and the poles itself. Remove the old skier's own leg, ski and arm placement from the race; it would fight the rig.
+- **`crashed`:** feed the eased value, as the race view eases it now, but per second (§3). The kit's crash pose is a placeholder (low, arms out). Keep today's cosmetic crash tumble on the root, on top of it. The real tumble on the rig comes later.
+- **Shadows:** the rider casts and receives shadows on high, as today's skier does; low keeps a simpler shadow.
+- **Load:** the kit loads at game start in the background, in the browser only. If it isn't ready when a run starts, that run shows today's skier, and the kit rider takes over from the next run start. Don't wait for the kit before the run starts.
 
-## 1. Build approach
-- Build the character **in code from faceted segments**: each body part is its own low-poly mesh (tapered prisms with 5–8 sides, bevelled boxes, faceted domes) with flat shading, parented in a joint hierarchy. No skinning needed. Small gaps at the joints are fine in this style.
-- **Joint hierarchy:** pelvis → spine → chest → neck → head; chest → shoulder → upper arm → forearm → hand (L/R); pelvis → thigh → shin → foot (L/R).
-- **No smooth spheres or ellipsoids** anywhere.
+## 3. Frame-rate-free race view
+Three effects in today's race view step **per drawn frame**. Make them per second, so they look the same at any frame rate. At 60 FPS they must give the same values as today (floating-point only).
+- The `crashed` ease of 0.2 per frame becomes a rate of 13.4 per second: `x += (target − x) · (1 − e^(−13.4·dt))`.
+- The chatter judder of +1.7 rad per frame on today's skier goes away. The kit's judder takes over, driven by `t`.
+- In the air the lean target halves per frame. Make it `e^(−41.6·dt)` per step (½ per frame at 60 FPS). This is inside the pose driver, so the recorder changes with it. `swish.pose.fromRunLog(runLog, { hz: 60 })` must give the same recording as before (byte-identical JSON on the same run log, timing fields aside). If floating-point makes any value differ, report the largest difference.
+- If you find more per-frame steps in the race view or the pose driver, convert them the same way and list them in the report.
 
-## 2. Proportions (reference height 1.75 m, `average` build)
-Use these as a starting point and expose the main ones as parameters:
-- The head with helmet is about 1/6.5 of the height, slightly larger than real.
-- Shoulders about 0.46 m wide, waist narrower than the chest, hips about 0.36 m.
-- Thighs thicker than shins and tapering toward the knee. Forearms taper toward the wrist.
-- Gloves are about 1.3× a realistic hand size. Boots are chunky blocks, about 1.2× real.
-- **Skis:** 1.65 m long, about 7 cm wide, solid (never hollow), with a slightly raised tip, in the character's ski colour, with a lighter top sheet so they read from behind.
-- **Poles:** thin, with small baskets and a grip at the glove.
+## 4. Fallback and agent API (behind `?dev`)
+- **`swish.rider.model(name?)`**: `'kit'` (the default) or `'classic'` (today's skier), for comparing. With no argument it returns the current one. It isn't saved and it isn't a config key.
+- **`swish.rider.info()`** returns `{ model, rider, name, loadout, kitVersion, triangles, meshes, drawCalls: { colour, shadow } }` for the race rider.
+- **`swish.rider.hash(pose)`**: `pose` is a Locker pose name or a channel set, as in `swish.locker.hash`. It poses the race rider's own rig that way, takes `riderHash(rig.root)`, and puts the rig back. Outside a run it builds the race rider's look off screen.
+- **`swish.rider.probe()`**, during a run, for the current drawn frame, returns:
+  - `t`, `tick`, `mode`, the 13 channels and the root (`px … roll`) as passed to `setPose`;
+  - for each ski: the world position of the ski base under the binding, `swish.surfaceAt` there, and the gap (ski base minus snow, in metres).
+- Add them to `swish.help()` and the glossary.
 
-**Builds** on the same skeleton (scale and shape changes only, about the same height; the hitbox is unchanged):
-- `average`: the default.
-- `broad`: wider shoulders and chest, thicker limbs, slightly lower stance.
-- `slim`: narrower, longer-looking limbs.
-
-## 3. Skis on the snow, legs follow (important)
-- The skis are **not** children of the foot bones. Each ski is placed on the snow surface along the **physics ski direction**, at its edge angle, and stays there in a crouch, a lean or a skid. Stance width is a parameter.
-- The legs reach the skis with **two-joint IK** (hip → knee → ankle). The pelvis height comes from the pose (crouch, tuck, extend). The knees bend forward and slightly into the turn. The feet never slide on the skis or sink into the snow.
-- In the air, the skis follow the physics orientation and the legs tuck up to them.
-- The poles attach to the hands. In a turn, the inside pole can plant briefly (cosmetic, optional).
-
-## 4. Pose system on the new rig
-Move the existing pose logic (from visual pass 1) onto this rig, driven only by the sim state:
-- **Base stance:** knees and hips bent, chest slightly forward, hands forward and wide, elbows out.
-- **Tuck:** low, chest near the thighs, poles under the arms.
-- **Turn:** lean and **angulation**. The hips move into the turn, the upper body stays more upright and faces down the hill, and the outside hand moves forward. Scale with edge angle / lateral acceleration.
-- **Crouch / extend:** follow the crouch input and charge; extend pops the body up.
-- **Skid:** the skis turn across, the body braces more upright, and the arms go out for balance.
-- **Air:** compact, absorbing on landing.
-- **Finish:** a short gesture after crossing the finish line (a fist pump, or poles raised). One per character, from a small set.
-- Smooth blending between poses, no snapping. Expose blend speeds, the lean amount and the angulation amount.
-- Keep the existing cosmetic crash ragdoll / tumble working on the new rig.
-
-## 5. Outfit parts and colour slots
-Shared, swappable parts:
-- Helmet (2–3 shapes), goggles (strap visible from behind), optional beanie over the helmet (with a pom-pom), optional hood.
-- Jacket: fitted race suit or baggy jacket. Pants: fitted or baggy.
-- Gloves, boots, skis, poles.
-
-Colour slots per character: **primary** (jacket), **secondary** (pants), **accent** (helmet stripe, goggle strap, ski top sheet), **gear** (boots, gloves, usually dark), and an optional **stripe** colour for a band across the jacket.
-
-Rules: the primary colour is never white, red or blue (red and blue are the gate colours, and white disappears in the snow). Every character must stay clearly readable against both sunlit snow and shaded snow.
-
-## 6. The six characters
-Each one's look hints at how it skis:
-
-| Id | Build | Outfit | Colours (primary / secondary / accent) | Feel |
-|---|---|---|---|---|
-| `base` | average | fitted jacket, fitted pants, helmet | graphite / near-black / orange, with a white stripe | the all-rounder |
-| `green` | average | fitted race suit, helmet | green / dark green / light yellow | steady, "on rails" |
-| `orange` | broad | baggy jacket with hood, baggy pants | orange / charcoal / yellow | the heavy truck |
-| `purple` | slim | fitted race suit, helmet | purple / near-black / pink | fast and nervous |
-| `yellow` | average | baggy jacket, fitted pants, helmet | yellow / dark teal / white | the air specialist |
-| `teal` | average, wider stance | baggy jacket, baggy pants, beanie over helmet | teal / cream / orange | board-like, laid back |
-
-Pick exact colours that work under all three lighting presets (morning, midday, late afternoon).
-
-## 7. Character preview screen (dev menu)
-Add a **Characters** screen to the dev menu:
-- All six characters side by side, standing on lit snow under the current lighting preset.
-- A turntable toggle, plus a "view from behind" button that uses the in-game chase camera angle and distance.
-- Pose buttons: stance, tuck, turn left, turn right, crouch, extend, skid, air, finish. Each one sets every character to that pose at once.
-- I'll use this screen for screenshots to review the look, so it must not depend on running a map.
-
-## Performance
-One character on screen while racing. Keep it light: about 1–3k triangles per character and shared geometry for the parts. The skier casts and receives shadows on high; low quality keeps the shadow but can simplify it. Hold 60 FPS on a mid-range laptop.
-
-## Out of scope
-Character selection UI art, unlocks, new physics for characters, a snowboard model, sound, menus.
+## 5. Out of scope
+- Ghosts: they stay as they are. Ghosts that wear their rider's loadout come later (R4), together with the crash tumble on the rig and the finish gesture.
+- The kit, the Locker (apart from §1's "the selected rider rides"), new gear, the shop, unlocks, earning, sound.
+- The race camera, its framing and its config keys.
 
 ## Done when
-- No smooth spheres or ellipsoids remain on the skier. It matches the faceted world, with flat shading and no outlines.
-- From the chase camera, the silhouette reads clearly: knees, hips, elbows and long, solid skis. The jacket colour stands out against both sunlit and shaded snow.
-- The skis stay on the snow along the physics direction in every pose, and the feet never slide or sink.
-- Stance, tuck, turn (lean + angulation), crouch, extend, skid, air and finish all read clearly and blend smoothly.
-- The six characters look clearly different (build, outfit, colours) and none uses white, red or blue as its primary colour.
-- The Characters preview screen works with all pose buttons.
-- 60 FPS on high. All checks pass, including determinism and replay, with identical results to before this phase.
-- Report back: the triangle count per character and FPS on high and low.
+- A new player (no saved Locker data) rides Kai. After you pick or edit a rider in the Locker, the next run uses that rider. Proof: `swish.rider.info()` before and after, on two looks of different bodies (a man and a woman).
+- The rider in the race is the Locker rider: for Kai, `swish.rider.hash('Ski stance')` equals `swish.locker.hash({ rider: 0, pose: 'Ski stance' })`, and the same holds for a channel set such as `{ lean: 0.5, crouch: 0.3 }`. Triangles and meshes in `swish.rider.info()` equal the Locker's.
+- **Skis on the snow:** with `swish.rider.probe()` on a ridden Skill Run and on Full 2, sample every drawn frame on the snow (`mode` ride, not air, not crashed). Report the largest |gap| per ski, which should be at most 3 cm; if it's more, report where. In the air the gap is above 0.
+- The classic model still works with `swish.rider.model('classic')`, and switching back gives the kit rider.
+- §3: the three per-frame steps are per second, `fromRunLog` at 60 Hz gives the same recording on two run logs, and any other per-frame steps you found are listed.
+- The race is unchanged: same final hashes as the build before this pass on the reference rides, in Node. Bots and checks don't load the kit.
+- Report: triangles, meshes and draw calls of the race rider; FPS on high and low on Skill Run (from shot mode or a short ride, on your machine; Claude measures on the user's machine after publish); which offset (if any) the glue needed for the root (§2); the per-frame steps you converted.
+
+## How to verify
+- This section replaces any verification habit carried over from earlier prompts: run only what it lists, plus what this prompt asks for by name.
+- Verify on your own machine only. Don't try to produce or match `6d935606` hashes: after publish, Claude runs `swish.checks()`, the bot baseline and a fixed set of 74 regression rides on `6d935606`. Absolute hashes in this prompt are for Claude. Claude also compares `swish.locker.hashes()` with the studio in the same browser, so don't try to match geometry hash values yourself (only the SHA-256 of the files and the triangle and mesh counts).
+- Prove each acceptance item as a relative check on your machine ("A gives the same final hash as B"), with only the rides this prompt lists. Don't compare whole check groups between the old and new build unless the prompt asks.
+- Before fixing any checks, try the change quickly. If something doesn't match this prompt's expectations, ask all your questions at once, then fix.
+- If a spec can't be built as written, stop and ask in one short message before working around it.
+- While fixing, re-run only the checks that failed. At the end, once: `npm run check`, then the core Node check suite. No extra type check.
+- Your sandbox's bot baseline (eb8640f0): re-record once at the very end, only if this change moves it, and report how many entries stayed the same or changed. Never re-record `6d935606` references.
+- `verify_game_runtime`: only for menus, layout and input, in one planned pass of scripts under 8 s each (the preview cuts scripts at ~10 s). Never for rides or sim hashes: Node covers those, and Claude checks on-screen ride results after publish. For a picture of a ride, use shot mode at a given tick.
+- Tables, sweeps and bot runs: only the ones this prompt asks you to produce. Claude produces the rest after publish.
+- Report: one line per acceptance item, and anything not confirmed.

@@ -3,151 +3,151 @@
   "suite": "berms-no-overturn",
   "config": "working",
   "overlay": {},
-  "configHash": "8bd4bd17",
+  "configHash": "80be8830",
   "math": "6d935606",
-  "build": "phase-1y",
-  "simCode": "f5018d65",
-  "recorded": "2026-12-08",
-  "run": 12,
-  "approved": "user, 2026-12-08 (\"Yes, write baseline\" after run 11 triage: new defaults surfaceSteer 1, gripLoadGain 0.25)",
+  "build": "phase-2j",
+  "simCode": "ea458543",
+  "recorded": "2026-12-14",
+  "run": 16,
+  "approved": "user, 2026-12-14 (\"accept the statuses you proposed\", run 15 triage: new defaults steerRamp 0.5, steerCarveCap 1.25, skidGrip 17; G6 and min-carve rules rewritten, Slalom and Berms inputs re-recorded). TL-overhold-p14-v20-* keep their phase-1y entries: G1b at 20 m/s (skid at 97.9 deg) is still open",
   "previous": {
-    "build": "phase-1q",
-    "simCode": "88b11a05",
-    "configHash": "5453302f",
-    "run": 3,
+    "build": "phase-1y",
+    "simCode": "f5018d65",
+    "configHash": "8bd4bd17",
+    "run": 12,
     "tests": 12
   },
   "tests": {
     "BM-scripted-f18-30": {
-      "hash": "a0c4c80c",
+      "hash": "ff9572c9",
       "record": {
         "gatesPassed": 6,
         "ended": "finished",
-        "time": 9.48,
+        "time": 9.41,
         "skidStarts": 0,
-        "maxFallAngle": 95.46,
+        "maxFallAngle": 93.26,
         "maxMountainAngle": 60
       }
     },
     "BM-scripted-f18-0": {
-      "hash": "39cbb0ae",
+      "hash": "152e1167",
       "record": {
         "gatesPassed": 6,
         "ended": "finished",
-        "time": 7.66,
+        "time": 7.79,
         "skidStarts": 0,
-        "maxFallAngle": 68.37,
-        "maxMountainAngle": 68.37
+        "maxFallAngle": 65.53,
+        "maxMountainAngle": 65.53
       }
     },
     "BM-scripted-f18-15": {
-      "hash": "2eb0187c",
+      "hash": "6bb611bb",
       "record": {
         "gatesPassed": 6,
         "ended": "finished",
-        "time": 7.56,
+        "time": 7.5,
         "skidStarts": 0,
-        "maxFallAngle": 63.8,
+        "maxFallAngle": 60.8,
         "maxMountainAngle": 60
       }
     },
     "BM-scripted-f18-45": {
-      "hash": "49e712f3",
+      "hash": "3b6383a5",
       "record": {
         "gatesPassed": 6,
         "ended": "finished",
-        "time": 10.52,
+        "time": 10.38,
         "skidStarts": 0,
-        "maxFallAngle": 116.94,
-        "maxMountainAngle": 61.1
+        "maxFallAngle": 114.51,
+        "maxMountainAngle": 60.29
       }
     },
     "BM-scripted-f14-30": {
-      "hash": "745db0c5",
+      "hash": "511f0b2f",
       "record": {
         "gatesPassed": 6,
         "ended": "finished",
-        "time": 8.77,
+        "time": 8.62,
         "skidStarts": 0,
-        "maxFallAngle": 131.95,
+        "maxFallAngle": 130.09,
         "maxMountainAngle": 60
       }
     },
     "BM-scripted-f14-0": {
-      "hash": "3298d4ea",
+      "hash": "3edee916",
       "record": {
         "gatesPassed": 6,
         "ended": "finished",
-        "time": 6.55,
+        "time": 6.58,
         "skidStarts": 0,
-        "maxFallAngle": 67.9,
-        "maxMountainAngle": 67.9
+        "maxFallAngle": 64.78,
+        "maxMountainAngle": 64.78
       }
     },
     "BM-scripted-f14-15": {
-      "hash": "de5c561a",
+      "hash": "666fecc0",
       "record": {
         "gatesPassed": 6,
         "ended": "finished",
-        "time": 7.71,
+        "time": 7.62,
         "skidStarts": 0,
-        "maxFallAngle": 106.88,
+        "maxFallAngle": 103.37,
         "maxMountainAngle": 60
       }
     },
     "BM-scripted-f14-45": {
-      "hash": "96eb0611",
+      "hash": "f737b235",
       "record": {
         "gatesPassed": 6,
         "ended": "finished",
-        "time": 9.29,
+        "time": 9.03,
         "skidStarts": 0,
-        "maxFallAngle": 144.62,
-        "maxMountainAngle": 61.54
+        "maxFallAngle": 142.92,
+        "maxMountainAngle": 60.02
       }
     },
     "BM-scripted-f22-30": {
-      "hash": "aa9bacca",
+      "hash": "e2e058a9",
       "record": {
         "gatesPassed": 6,
         "ended": "finished",
-        "time": 9,
+        "time": 8.97,
         "skidStarts": 0,
-        "maxFallAngle": 72.12,
+        "maxFallAngle": 70.63,
         "maxMountainAngle": 60
       }
     },
     "BM-scripted-f22-0": {
-      "hash": "fc4d0866",
+      "hash": "77a57136",
       "record": {
         "gatesPassed": 6,
         "ended": "finished",
-        "time": 8.79,
+        "time": 8.9,
         "skidStarts": 0,
-        "maxFallAngle": 65.46,
-        "maxMountainAngle": 65.46
+        "maxFallAngle": 63.17,
+        "maxMountainAngle": 63.17
       }
     },
     "BM-scripted-f22-15": {
-      "hash": "a1f51213",
+      "hash": "f4dff5e5",
       "record": {
         "gatesPassed": 6,
         "ended": "finished",
-        "time": 8.75,
+        "time": 8.71,
         "skidStarts": 0,
-        "maxFallAngle": 61.99,
+        "maxFallAngle": 60.07,
         "maxMountainAngle": 60
       }
     },
     "BM-scripted-f22-45": {
-      "hash": "b67270a5",
+      "hash": "5ee36a91",
       "record": {
         "gatesPassed": 6,
         "ended": "finished",
-        "time": 11.36,
+        "time": 11.32,
         "skidStarts": 0,
-        "maxFallAngle": 88.54,
-        "maxMountainAngle": 60.49
+        "maxFallAngle": 86.56,
+        "maxMountainAngle": 60.14
       }
     }
   }

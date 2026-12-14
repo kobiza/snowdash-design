@@ -1,4 +1,5 @@
 <title>Swish Run Character Studio</title>
+<meta charset="utf-8">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
@@ -55,6 +56,14 @@ button.sw[aria-pressed="true"] { border-color: var(--accent); box-shadow: 0 0 0 
 button.sw .star { position: absolute; top: -6px; right: -6px; width: 15px; height: 15px; border-radius: 50%; background: var(--accent); color: #fff; font: 700 9px/15px var(--body); text-align: center; }
 button.sw .star.leg { background: var(--leg); }
 .cw-name .rare.leg { color: var(--leg); }
+.sl { display: grid; grid-template-columns: 78px minmax(0, 1fr) 42px; gap: 8px; align-items: center; font-size: 12px; }
+.sl input { width: 100%; min-width: 0; }
+.sl output { font-variant-numeric: tabular-nums; color: var(--muted); text-align: right; }
+.rec { display: flex; flex-direction: column; gap: 8px; }
+.rec select, .rec input[type=range] { width: 100%; min-width: 0; font: 500 13px/1.2 var(--body); }
+.rec select { padding: 6px; border-radius: 6px; border: 1px solid var(--line); background: var(--chip); color: var(--fg); }
+pre.out { white-space: pre-wrap; font: 12px/1.45 ui-monospace, Menlo, monospace; color: var(--muted); margin: 0; max-height: 320px; overflow: auto; }
+details summary { cursor: pointer; font: 600 12px/1.6 var(--body); color: var(--muted); }
 .stats { font-variant-numeric: tabular-nums; color: var(--muted); font-size: 12px; line-height: 1.5; }
 label.check { display: inline-flex; gap: 6px; align-items: center; cursor: pointer; }
 @media (max-width: 760px) {
@@ -84,6 +93,22 @@ label.check { display: inline-flex; gap: 6px; align-items: center; cursor: point
     <div class="group">
       <div class="group-h">Pose</div>
       <div class="row" id="poses"></div>
+    </div>
+    <div class="group">
+      <div class="group-h">Rig (R1: the posable race rider)</div>
+      <div class="row" id="rigmode"></div>
+      <div class="row" id="rigpresets"></div>
+      <details id="chdetails"><summary>Pose channels</summary><div class="group" id="sliders" style="margin-top:8px"></div></details>
+      <div class="rec">
+        <div class="group-h">Pose recording (R0)</div>
+        <select id="recsel" aria-label="Pose recording"></select>
+        <label class="check"><input type="file" id="recfile" accept=".gz,.json" style="max-width:100%"></label>
+        <div class="row"><button class="chip" id="play" type="button">Play</button><span id="speeds" class="row"></span></div>
+        <input type="range" id="scrub" min="0" max="1000" value="0" aria-label="Recording time">
+        <div class="stats" id="recinfo">No recording loaded.</div>
+      </div>
+      <div class="row"><button class="chip" id="measure" type="button">Measure all recordings</button><button class="chip" id="cmp" type="button">Measure Locker poses</button></div>
+      <pre class="out" id="measureout"></pre>
     </div>
     <div class="group">
       <div class="group-h">View</div>
@@ -118,10 +143,13 @@ label.check { display: inline-flex; gap: 6px; align-items: center; cursor: point
 <script type="module">
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { V, TAU, rng, hash3, vnoise, shade, cyl } from './kit/math.js';
-import { mesh } from './kit/paint.js';
-import { GEAR, RIDERS, cwList, cw, pick } from './kit/catalog.js';
-import { POSES, buildRider, riderStats, riderHash, toLoadout, swatchCss, allowed, newRider, fitBody, suitOf, wearSuit, SUITS, KIT } from './kit/rider.js';
+// The kit loads from ./kit, or from ?kit=<relative folder> (a fresh copy, to get around the module cache).
+const KITDIR = (() => { const k = new URLSearchParams(location.search).get('kit'); return k && /^(\.\/)?[\w.\-\/]+$/.test(k) && !k.includes('..') ? './' + k.replace(/^\.\//, '').replace(/\/$/, '') : './kit'; })();
+const { V, TAU, rng, hash3, vnoise, shade, cyl } = await import(`${KITDIR}/math.js`);
+const { mesh } = await import(`${KITDIR}/paint.js`);
+const { GEAR, RIDERS, cwList, cw, pick } = await import(`${KITDIR}/catalog.js`);
+const { POSES, buildRider, riderStats, riderHash, toLoadout, swatchCss, allowed, newRider, fitBody, suitOf, wearSuit, SUITS, KIT, KIT_VERSION } = await import(`${KITDIR}/rider.js`);
+const RIG = await import(`${KITDIR}/rig.js`);
 
 /* =====================================================================
    Scene
@@ -138,7 +166,7 @@ const scene = new THREE.Scene();
 const cam = new THREE.PerspectiveCamera(32, 1, 0.05, 200);
 const pcam = new THREE.PerspectiveCamera(26, 1, 0.05, 50);
 const controls = new OrbitControls(cam, renderer.domElement);
-controls.enableDamping = true; controls.minDistance = 0.8; controls.maxDistance = 20; controls.maxPolarAngle = Math.PI * 0.53;
+controls.enableDamping = true; controls.minDistance = 0.8; controls.maxDistance = 100; controls.maxPolarAngle = Math.PI * 0.53;
 
 const hemi = new THREE.HemisphereLight(0xffffff, 0xffffff, 1); scene.add(hemi);
 const sun = new THREE.DirectionalLight(0xffffff, 3); sun.castShadow = true;
@@ -156,7 +184,7 @@ sun.target.position.set(0, 0.8, 0); scene.add(sun, sun.target);
     p.setY(i, (vnoise(x * 0.35, 0, z * 0.35) - 0.5) * 0.5 * k + (r > 9 ? (r - 9) * 0.05 : 0));
   }
   const m = mesh(g, (ctr, n, i) => shade('#f6f3f0', 0.97 + hash3(i, 1, 2) * 0.05), 'snow');
-  m.castShadow = false; scene.add(m);
+  m.castShadow = false; m.name = 'snow'; scene.add(m);
 }
 // distant mountains and pines for context
 {
@@ -199,15 +227,21 @@ const VIEWS = {
   'Three-quarter': { pos: [2.2, 1.45, 2.9], tgt: [0, 0.9, 0] },
   'Front': { pos: [0, 1.2, 3.6], tgt: [0, 0.92, 0] },
   'Back': { pos: [0, 1.35, -3.6], tgt: [0, 0.92, 0] },
+  'Side': { pos: [3.6, 1.0, 0.25], tgt: [0, 0.8, 0.1] },
   'Chase': { pos: [0, 2.3, -5.0], tgt: [0, 0.85, 1.6] },
   'Portrait': { pos: [0.3, 1.52, 1.3], tgt: [0, 1.42, 0] },
+  // The race's chase camera (approx.): camDist 7.5 and camHeight 3.6 shrink with speed (to 6.2 m and 2.9 m at 18 m/s),
+  // it sits behind along the travel and aims 1.7 s ahead (camLookTime) down a ~12° slope, vertical FOV 55° + speed.
+  // In playback it follows the recording.
+  'Race': { pos: [0, 2.9, -6.2], tgt: [0, -6.4, 29.9], fov: 69 },
 };
-function setView(name) { const v = VIEWS[name]; cam.position.set(...v.pos); controls.target.set(...v.tgt); controls.update(); state.view = name; }
+function setView(name) { const v = VIEWS[name]; cam.fov = v.fov || 32; cam.updateProjectionMatrix(); cam.position.set(...v.pos); controls.target.set(...v.tgt); controls.update(); state.view = name; }
 
 /* =====================================================================
    State + UI
    ===================================================================== */
-const state = { riders: RIDERS.map(r => structuredClone(r.look)), cur: 0, light: 'Late afternoon', view: 'Three-quarter', spin: false, pose: 'Standing', lineup: false };
+const state = { riders: RIDERS.map(r => structuredClone(r.look)), cur: 0, light: 'Late afternoon', view: 'Three-quarter', spin: false, pose: 'Standing', lineup: false,
+  mode: 'Locker build', ch: { ...RIG.PRESETS['Ski stance'] }, src: 'sliders', rec: null, t: 0, playing: false, speed: 1, rigs: [], preset: 'Ski stance' };
 state.look = state.riders[0];
 let rider = null, crowd = null;
 function disposeTree(o) { o.traverse(m => { if (m.geometry) m.geometry.dispose(); }); }
@@ -215,22 +249,258 @@ const ITEMS = (() => { let shapes = 0, cws = 0; for (const [slot, d] of Object.e
 function rebuild() {
   fitBody(state.look);
   if (crowd) { scene.remove(crowd); disposeTree(crowd); }
-  crowd = new THREE.Group();
-  const build = lk => buildRider(lk, state.pose).root;
-  if (state.lineup) {
+  crowd = new THREE.Group(); state.rigs = [];
+  const mode = state.mode;
+  // Locker build: buildRider (the kit in the game today). Rig: the R1 rig, built once in Ski stance and posed every
+  // frame. Compare: buildRider on the left, the rig built and posed in the same Locker pose on the right.
+  const build = lk => {
+    if (mode === 'Locker build') return buildRider(lk, state.pose).root;
+    const rg = RIG.buildRig(lk, { pose: mode === 'Compare' ? state.pose : 'Ski stance' });
+    state.rigs.push(rg); const holder = new THREE.Group(); holder.add(rg.root); holder.userData.head = rg.head; holder.userData.rig = rg; return holder;
+  };
+  if (mode === 'Compare') {
+    const a = buildRider(state.look, state.pose).root; a.position.x = -0.5; crowd.add(a);
+    rider = build(state.look); rider.position.x = 0.5; crowd.add(rider);
+  } else if (state.lineup) {
     const n = state.riders.length;
     state.riders.forEach((lk, i) => { const r = build(lk); r.position.x = (i - (n - 1) / 2) * 0.95; crowd.add(r); if (i === state.cur) rider = r; });
   } else { rider = build(state.look); crowd.add(rider); }
   scene.add(crowd);
+  poseRigs();
   const hp = rider.userData.head.clone().add(rider.position);
   pcam.position.set(hp.x + 0.12, hp.y + 0.06, hp.z + 1.0); pcam.lookAt(hp.x, hp.y - 0.03, hp.z);
   VIEWS.Portrait = { pos: [hp.x + 0.3, hp.y + 0.08, hp.z + 1.25], tgt: [hp.x, hp.y - 0.03, hp.z] };
   Object.assign(sun.shadow.camera, state.lineup ? { left: -4.6, right: 4.6, top: 3.2, bottom: -2.6 } : { left: -2.2, right: 2.2, top: 2.4, bottom: -1.6 });
   sun.shadow.camera.updateProjectionMatrix();
   const { triangles: tris, meshes } = riderStats(rider);
-  document.getElementById('stats').textContent = `${RIDERS[state.cur].name}: ${tris.toLocaleString()} triangles · ${meshes} meshes. Collection: ${ITEMS.shapes} shapes, ${ITEMS.cws} colourways.`;
+  document.getElementById('stats').textContent = `${RIDERS[state.cur].name}: ${tris.toLocaleString()} triangles · ${meshes} meshes. Collection: ${ITEMS.shapes} shapes, ${ITEMS.cws} colourways. Kit ${KIT_VERSION} from ${KITDIR}.`;
   renderSlots(); renderRiders();
 }
+
+/* =====================================================================
+   Rig (R1): channels, presets, pose recordings, measurements
+   ===================================================================== */
+const MORE_PRESETS = {
+  'Auto tuck': { tuck: 0.7 },
+  'Carve left': { lean: 0.6, load: 0.8, tuck: 0.1 },
+  'Carve right': { lean: -0.6, load: 0.8, tuck: 0.1 },
+  'Berm load': { lean: 0.69, load: 2 },
+  'Skid': { lean: -0.35, brace: 1, twist: 0.35, chatter: 0.8 },
+  'Pop': { extend: 0.9 },
+  'Air': { air: 1, lean: 0.2 },
+  'Landing': { absorb: 0.8, load: 1.2 },
+  'Pump': { surge: 1, extend: 0.5 },
+  'Crash (R4 placeholder)': { crashed: 1 },
+};
+const REC_NAMES = ['01-stance-straight', '02-carve-slalom', '03-carve-tight', '04-skid-chatter', '05-skid-long', '06-tuck-pop', '07-rollers-pump', '08-jump-small', '09-jump-big-landing', '10-berm-wall', '11-skill-run-crash', '12-skill-run-full'];
+async function readRec(blob) {
+  const head = new Uint8Array(await blob.slice(0, 2).arrayBuffer());
+  const stream = head[0] === 0x1f && head[1] === 0x8b ? blob.stream().pipeThrough(new DecompressionStream('gzip')) : blob.stream();
+  const d = await new Response(stream).json();
+  if (d.format !== 'swish-run.pose-recording/v1') throw new Error('not a swish-run.pose-recording/v1');
+  const ix = Object.fromEntries(d.fields.map((f, i) => [f, i]));
+  const num = d.fields.filter(f => typeof d.samples[0][ix[f]] === 'number' && f !== 'tick');
+  // crashed is a step in the recording; the race view eases it (0.2 per frame at 60 fps = 13.4 /s), so the studio does too
+  const ce = new Float64Array(d.samples.length), k = 1 - Math.exp(-13.4 / d.hz);
+  d.samples.forEach((row, i) => { const c = +row[ix.crashed] || 0; ce[i] = i ? ce[i - 1] + (c - ce[i - 1]) * k : c; });
+  return { data: d, samples: d.samples, hz: d.hz, ix, num, crashEased: ce, dur: (d.samples.length - 1) / d.hz, events: d.events || [] };
+}
+const recCache = new Map();
+async function loadRec(name) {
+  if (recCache.has(name)) return recCache.get(name);
+  const r = await fetch(`pose-recordings/${name}.pose.json.gz`); if (!r.ok) throw new Error(`${name}: HTTP ${r.status}`);
+  const rec = await readRec(await r.blob()); rec.name = name; recCache.set(name, rec); return rec;
+}
+// One sample at time t (linear between rows; yaw the short way round). Writes into out.
+function recSample(rec, t, out = {}) {
+  const n = rec.samples.length; let f = Math.max(0, Math.min(n - 1, t * rec.hz)); const i = Math.floor(f), a = f - i;
+  const A = rec.samples[i], B = rec.samples[Math.min(n - 1, i + 1)];
+  for (const k of rec.num) { const j = rec.ix[k]; let d = B[j] - A[j]; if (k === 'yaw') d = Math.atan2(Math.sin(d), Math.cos(d)); out[k] = A[j] + d * a; }
+  if (rec.crashEased) out.crashed = rec.crashEased[i] + (rec.crashEased[Math.min(n - 1, i + 1)] - rec.crashEased[i]) * a;
+  out.mode = A[rec.ix.mode]; out.t = t; return out;
+}
+const live = {}, travel = { yaw: 0, c: V(), n: V(0, 1, 0) };
+const _q = new THREE.Quaternion(), _e = new THREE.Euler(), _m4 = new THREE.Matrix4();
+// snow plane for playback: follows the recorded snow under the rider, with a 5 m grid fixed to the world
+const gridTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 128; const x = c.getContext('2d'); x.fillStyle = '#f4f2ef'; x.fillRect(0, 0, 128, 128); x.fillStyle = '#d9dee6'; x.fillRect(0, 0, 128, 3); x.fillRect(0, 0, 3, 128); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(16, 16); t.anisotropy = 8; return t; })();
+const snowPlane = new THREE.Mesh(new THREE.PlaneGeometry(80, 80).rotateX(-Math.PI / 2), new THREE.MeshStandardMaterial({ map: gridTex, roughness: 1 }));
+snowPlane.receiveShadow = true; snowPlane.visible = false; scene.add(snowPlane);
+function poseRigs() {
+  const usingRec = state.src === 'rec' && state.rec && state.mode === 'Rig';
+  let ch = state.mode === 'Compare' ? RIG.PRESETS[state.pose] : state.ch;
+  if (usingRec) ch = recSample(state.rec, state.t, live);
+  // in the air there is no snow height in the recording, so the plane is hidden (it would be the take-off slope)
+  for (const rg of state.rigs) { RIG.setPose(rg, ch); rg.root.position.set(0, 0, 0); }
+  snowPlane.visible = !!usingRec && !(live.mode === 'air' && usingRec); const snow = scene.getObjectByName('snow'); if (snow) snow.visible = !usingRec;
+  if (!usingRec) { for (const rg of state.rigs) rg.root.quaternion.identity(); return; }
+  const s = live, sp = Math.hypot(s.vx, s.vz);
+  if (sp > 1) travel.yaw = Math.atan2(s.vx, s.vz);
+  // the rider stays at the origin; the world is turned so the travel direction is +Z (so the views keep their meaning)
+  _e.set(s.pitch, s.yaw - travel.yaw, s.roll, 'YXZ');
+  for (const rg of state.rigs) rg.root.quaternion.setFromEuler(_e);
+  const n = V(0, 1, 0).applyQuaternion(_q.setFromEuler(_e.set(s.pitch, s.yaw, s.roll, 'YXZ')));
+  if (s.mode !== 'air') { travel.c.set(s.px, s.py, s.pz); travel.n.copy(n); }
+  const N = travel.n, e1 = V(1, 0, 0).addScaledVector(N, -N.x).normalize(), e2 = V().crossVectors(e1, N);
+  const md = (v, k) => v - Math.floor(v / k) * k;
+  const anchor = travel.c.clone().addScaledVector(e1, -md(travel.c.dot(e1), 5)).addScaledVector(e2, -md(travel.c.dot(e2), 5));
+  const ry = _q.setFromAxisAngle(V(0, 1, 0), -travel.yaw).clone();
+  snowPlane.position.copy(anchor.sub(V(s.px, s.py, s.pz)).applyQuaternion(ry));
+  snowPlane.quaternion.copy(ry).multiply(new THREE.Quaternion().setFromRotationMatrix(_m4.makeBasis(e1, N, V().crossVectors(e1, N))));
+  if (state.view === 'Race') {
+    const dist = Math.max(4.5, 7.5 - 0.07 * sp), hgt = Math.max(2.2, 3.6 - 0.04 * sp);
+    // behind the rider along the 3D travel (up the slope), then camHeight up: on a steep slope it stays above the snow
+    const v = V(s.vx, s.vy, s.vz).applyQuaternion(ry), dir = v.clone().normalize();
+    cam.position.copy(dir).multiplyScalar(-dist).add(V(0, hgt, 0)); controls.target.copy(v.multiplyScalar(1.7)); if (controls.target.length() < 3) controls.target.set(0, 0.9, 3);
+    cam.fov = 55 + Math.min(20, 0.8 * sp); cam.updateProjectionMatrix();
+  }
+}
+function renderRig() {
+  chipRow(document.getElementById('rigmode'), ['Locker build', 'Rig', 'Compare'], state.mode, n => { state.mode = n; rebuild(); renderRig(); });
+  const names = [...Object.keys(RIG.PRESETS), ...Object.keys(MORE_PRESETS)];
+  chipRow(document.getElementById('rigpresets'), names, state.src === 'sliders' ? state.preset : null, n => {
+    if (RIG.PRESETS[n]) { state.pose = n; if (state.mode === 'Compare') rebuild(); renderTop(); }
+    state.ch = { ...(RIG.PRESETS[n] || MORE_PRESETS[n]) }; state.preset = n; state.src = 'sliders'; state.playing = false;
+    if (state.mode === 'Locker build') { state.mode = 'Rig'; rebuild(); }
+    renderRig(); renderSliders();
+  });
+  document.getElementById('play').textContent = state.playing ? 'Pause' : 'Play';
+  chipRow(document.getElementById('speeds'), ['0.25×', '0.5×', '1×', '2×'], `${state.speed}×`, n => { state.speed = parseFloat(n); renderRig(); });
+}
+function renderSliders() {
+  const host = document.getElementById('sliders'); host.innerHTML = '';
+  for (const [k, [lo, hi]] of Object.entries(RIG.CHANNELS)) {
+    const row = document.createElement('label'); row.className = 'sl';
+    const v = state.ch[k] ?? (k === 'angulation' ? 0.45 : 0);
+    row.innerHTML = `<span>${k}</span><input type="range" min="${lo}" max="${hi}" step="0.01" value="${v}"><output>${v.toFixed(2)}</output>`;
+    const inp = row.querySelector('input'), o = row.querySelector('output');
+    inp.oninput = () => { state.ch[k] = parseFloat(inp.value); o.textContent = state.ch[k].toFixed(2); state.src = 'sliders'; state.preset = null; if (state.mode === 'Locker build') { state.mode = 'Rig'; rebuild(); } renderRig(); };
+    host.append(row);
+  }
+}
+const recSel = document.getElementById('recsel');
+recSel.innerHTML = '<option value="">Pick a recording…</option>' + REC_NAMES.map(n => `<option>${n}</option>`).join('');
+async function useRec(rec) {
+  state.rec = rec; state.t = 0; state.src = 'rec'; state.playing = true;
+  if (state.mode !== 'Rig') { state.mode = 'Rig'; state.lineup = false; document.getElementById('lineup').checked = false; rebuild(); }
+  renderRig(); updateRecInfo();
+}
+recSel.onchange = async () => { if (!recSel.value) return; try { await useRec(await loadRec(recSel.value)); } catch (e) { document.getElementById('recinfo').textContent = 'Could not load: ' + e.message + ' (pick the file below instead)'; } };
+document.getElementById('recfile').onchange = async e => { const f = e.target.files[0]; if (!f) return; try { const rec = await readRec(f); rec.name = f.name; await useRec(rec); } catch (err) { document.getElementById('recinfo').textContent = 'Could not read: ' + err.message; } };
+document.getElementById('play').onclick = () => { if (!state.rec) return; if (state.t >= state.rec.dur) state.t = 0; state.playing = !state.playing; state.src = 'rec'; if (state.mode !== 'Rig') { state.mode = 'Rig'; rebuild(); } renderRig(); };
+document.getElementById('scrub').oninput = e => { if (!state.rec) return; state.t = e.target.value / 1000 * state.rec.dur; state.src = 'rec'; state.playing = false; if (state.mode !== 'Rig') { state.mode = 'Rig'; rebuild(); } renderRig(); updateRecInfo(); };
+function updateRecInfo() {
+  if (!state.rec) return;
+  const s = live, r = state.rec, ev = r.events.filter(e => Math.abs(e.t - state.t) < 0.25).map(e => e.type).join(', ');
+  document.getElementById('scrub').value = Math.round(state.t / r.dur * 1000);
+  document.getElementById('recinfo').textContent = `${r.name} · ${state.t.toFixed(2)} / ${r.dur.toFixed(2)} s · ${s.mode ?? ''} · ${Math.hypot(s.vx || 0, s.vz || 0).toFixed(1)} m/s` +
+    ` · crouch ${(+s.crouch || 0).toFixed(2)} tuck ${(+s.tuck || 0).toFixed(2)} lean ${(+s.lean || 0).toFixed(2)} brace ${(+s.brace || 0).toFixed(2)} air ${(+s.air || 0).toFixed(2)} absorb ${(+s.absorb || 0).toFixed(2)} load ${(+s.load || 0).toFixed(2)}` + (ev ? ` · ${ev}` : '');
+}
+
+/* ---- measurements ---- */
+// Triangles of a mesh in its own space, for inside tests (ray parity).
+function triList(m) { const p = m.geometry.attributes.position; return Float64Array.from(p.array); }
+function inside(T, x, y, z) {
+  const dx = 1, dy = 0.0013, dz = 0.0007; let hits = 0;
+  for (let i = 0; i < T.length; i += 9) {
+    const e1x = T[i + 3] - T[i], e1y = T[i + 4] - T[i + 1], e1z = T[i + 5] - T[i + 2], e2x = T[i + 6] - T[i], e2y = T[i + 7] - T[i + 1], e2z = T[i + 8] - T[i + 2];
+    const px = dy * e2z - dz * e2y, py = dz * e2x - dx * e2z, pz = dx * e2y - dy * e2x, det = e1x * px + e1y * py + e1z * pz;
+    if (Math.abs(det) < 1e-12) continue; const inv = 1 / det;
+    const tx = x - T[i], ty = y - T[i + 1], tz = z - T[i + 2], u = (tx * px + ty * py + tz * pz) * inv; if (u < 0 || u > 1) continue;
+    const qx = ty * e1z - tz * e1y, qy = tz * e1x - tx * e1z, qz = tx * e1y - ty * e1x, v = (dx * qx + dy * qy + dz * qz) * inv; if (v < 0 || u + v > 1) continue;
+    if ((e2x * qx + e2y * qy + e2z * qz) * inv > 0) hits++;
+  }
+  return hits % 2 === 1;
+}
+// Knee-region vertices (lower 40% of the thigh, top 25% of the shin) that are inside the jacket's main block.
+function kneesInJacket(root, chest, legs) {
+  root.updateMatrixWorld(true);
+  const torso = chest.children[0].children[0], T = torso.userData.tris || (torso.userData.tris = triList(torso));
+  const inv = new THREE.Matrix4().copy(torso.matrixWorld).invert(), M = new THREE.Matrix4(), v = V(); let n = 0;
+  for (const { mesh: m, keep } of legs) {
+    M.multiplyMatrices(inv, m.matrixWorld); const p = m.geometry.attributes.position;
+    for (let i = 0; i < p.count; i++) { const y = p.getY(i); if (!keep(y)) continue; v.fromBufferAttribute(p, i).applyMatrix4(M); if (inside(T, v.x, v.y, v.z)) n++; }
+  }
+  return n;
+}
+const rigLegs = rg => rg.sides.flatMap(S => [{ mesh: S.thigh.children[0], keep: y => y < -0.6 * S.thighL }, { mesh: S.shin.children[0], keep: y => y > -0.25 * S.shinL }]);
+// opts.race: feed race = 1 (the race stance); opts.ground: feed ground = 1 off the air, as the race does (1.1.1),
+// and then check the skis on the snow on every frame that isn't air (not only once air has eased out).
+function measureRig(rg, rec, step = 1, opts = {}) {
+  const r = { frames: 0, kneeFrames: 0, kneeMax: 0, kneeWorstT: null, legGapMax: 0, armGapMax: 0, hipRescue: 0, skiSnowMin: 0, skiSnowMax: 0, slideMaxMmPerFrame: 0, bootOnSkiMax: 0, minPelvisY: 9 };
+  const ch = {}, prev = rg.sides.map(() => V()), boot0 = [];
+  const skiV = rg.sides.map(S => { const m = S.ski.children[0], p = m.geometry.attributes.position, out = []; for (let i = 0; i < p.count; i++) if (Math.abs(p.getZ(i)) < 0.35 && p.getY(i) < 0.004) out.push(V().fromBufferAttribute(p, i)); return { m, out }; });
+  const v = V(), M = new THREE.Matrix4();
+  for (let i = 0; i < rec.samples.length; i += step) {
+    recSample(rec, i / rec.hz, ch); if (opts.race) ch.race = 1; if (opts.ground) ch.ground = ch.mode !== 'air' ? 1 : 0; RIG.setPose(rg, ch); rg.root.position.set(0, 0, 0); rg.root.quaternion.identity(); rg.root.updateMatrixWorld(true); r.frames++;
+    const k = kneesInJacket(rg.root, rg.chest, rigLegs(rg)); if (k) { r.kneeFrames++; if (k > r.kneeMax) { r.kneeMax = k; r.kneeWorstT = +(i / rec.hz).toFixed(2); } }
+    r.legGapMax = Math.max(r.legGapMax, rg.report.legReach); r.armGapMax = Math.max(r.armGapMax, rg.report.armReach); if (rg.report.pelvisDrop > 0) r.hipRescue++;
+    r.minPelvisY = Math.min(r.minPelvisY, rg.pelvis.y);
+    rg.sides.forEach((S, j) => {
+      if (opts.ground ? ch.mode !== 'air' : ch.air < 0.02 && ch.mode !== 'air') {
+        let lo = 9; for (const q of skiV[j].out) { v.copy(q).applyMatrix4(skiV[j].m.matrixWorld); lo = Math.min(lo, v.y); }
+        r.skiSnowMin = Math.min(r.skiSnowMin, lo); r.skiSnowMax = Math.max(r.skiSnowMax, lo);
+      }
+      if (i > 0) r.slideMaxMmPerFrame = Math.max(r.slideMaxMmPerFrame, Math.hypot(S.skiPos.x - prev[j].x, S.skiPos.z - prev[j].z) * 1000 / step);
+      prev[j].copy(S.skiPos);
+      // the boot in the ski's frame: must never change
+      M.copy(S.ski.matrixWorld).invert(); v.setFromMatrixPosition(S.foot.children[0].matrixWorld).applyMatrix4(M);
+      if (!boot0[j]) boot0[j] = v.clone(); r.bootOnSkiMax = Math.max(r.bootOnSkiMax, v.distanceTo(boot0[j]));
+    });
+  }
+  for (const key of ['legGapMax', 'armGapMax', 'skiSnowMin', 'skiSnowMax', 'bootOnSkiMax', 'minPelvisY']) r[key] = +r[key].toFixed(4);
+  r.slideMaxMmPerFrame = +r.slideMaxMmPerFrame.toFixed(2);
+  return r;
+}
+async function measureRecordings({ riders = ['Kai', 'Nova'], step = 1, names = REC_NAMES, log = true, race = false, ground = false } = {}) {
+  const out = [], el = document.getElementById('measureout');
+  for (const name of names) {
+    const rec = await loadRec(name);
+    for (const rn of riders) {
+      const rg = RIG.buildRig(RIDERS.find(r => r.name === rn).look);
+      const m = measureRig(rg, rec, step, { race, ground }); disposeTree(rg.root); out.push({ rec: name, rider: rn, ...m });
+      if (log) el.textContent = out.map(o => `${o.rec} ${o.rider}: knees in jacket ${o.kneeFrames}/${o.frames} frames · leg gap ${(o.legGapMax * 1000).toFixed(1)} mm · hips lowered ${o.hipRescue} · ski base ${(o.skiSnowMin * 1000).toFixed(1)}..${(o.skiSnowMax * 1000).toFixed(1)} mm · boot on ski ${(o.bootOnSkiMax * 1000).toFixed(2)} mm · ski move ${o.slideMaxMmPerFrame} mm/frame`).join('\n');
+      await new Promise(res => setTimeout(res, 0));
+    }
+  }
+  return out;
+}
+// Locker poses: buildRider vs the rig (built in that pose, and the race rig built in Ski stance), vertex by vertex.
+function maxDev(a, b) {
+  a.updateMatrixWorld(true); b.updateMatrixWorld(true);
+  const ma = [], mb = []; a.traverse(m => m.isMesh && ma.push(m)); b.traverse(m => m.isMesh && mb.push(m));
+  if (ma.length !== mb.length) return { meshes: [ma.length, mb.length], max: NaN };
+  const ia = a.matrixWorld.clone().invert(), ib = b.matrixWorld.clone().invert(), A = new THREE.Matrix4(), B = new THREE.Matrix4(), p = V(), q = V();
+  let max = 0, where = '';
+  ma.forEach((m, k) => {
+    A.multiplyMatrices(ia, m.matrixWorld); B.multiplyMatrices(ib, mb[k].matrixWorld);
+    const pa = m.geometry.attributes.position, pb = mb[k].geometry.attributes.position;
+    if (pa.count !== pb.count) { max = Infinity; where = `mesh ${k} vertex count`; return; }
+    for (let i = 0; i < pa.count; i++) { const d = p.fromBufferAttribute(pa, i).applyMatrix4(A).distanceTo(q.fromBufferAttribute(pb, i).applyMatrix4(B)); if (d > max) { max = d; where = `${m.userData.slot || '?'} #${k}`; } }
+  });
+  return { meshes: ma.length, max, where };
+}
+function compareLocker() {
+  const out = [];
+  for (const r of RIDERS) for (const pose of Object.keys(RIG.PRESETS)) {
+    const old = buildRider(r.look, pose).root, rg = RIG.buildRig(r.look, { pose }), race = RIG.buildRig(r.look);
+    RIG.setPose(race, RIG.PRESETS[pose]);
+    const ho = riderHash(old), hn = riderHash(rg.root), d = maxDev(old, rg.root), dr = maxDev(old, race.root);
+    const kOld = kneesInJacket(old, old.children[0], [-1, 1].flatMap((s, j) => { const th = old.children[2 + 9 * j], sh = old.children[3 + 9 * j]; return [{ mesh: th.children[0], keep: y => y < -0.6 * 0.37 }, { mesh: sh.children[0], keep: y => y > -0.25 * 0.45 }]; }));
+    out.push({ rider: r.name, pose, hashOld: `${ho.hash} ${ho.triangles}t ${ho.meshes}m`, hashRig: `${hn.hash} ${hn.triangles}t ${hn.meshes}m`, same: ho.hash === hn.hash,
+      maxDevMm: +(d.max * 1000).toFixed(3), where: d.where, raceRigMaxDevMm: +(dr.max * 1000).toFixed(2), raceWhere: dr.where, kneesInJacketOld: kOld, kneesInJacketRig: kneesInJacket(rg.root, rg.chest, rigLegs(rg)) });
+    [old, rg.root, race.root].forEach(disposeTree);
+  }
+  return out;
+}
+// Time per setPose (no allocations in it; see kit/rig.js).
+function timeSetPose(n = 20000) {
+  const rg = RIG.buildRig(RIDERS[0].look), ch = { lean: 0, crouch: 0, tuck: 0, absorb: 0, t: 0 };
+  const t0 = performance.now();
+  for (let i = 0; i < n; i++) { ch.lean = Math.sin(i * 0.01) * 0.7; ch.crouch = (i % 200) / 200; ch.tuck = ch.crouch; ch.absorb = (i % 97) / 97; ch.t = i / 60; RIG.setPose(rg, ch); }
+  const us = (performance.now() - t0) * 1000 / n; disposeTree(rg.root); return { calls: n, usPerSetPose: +us.toFixed(2) };
+}
+document.getElementById('measure').onclick = async e => { e.target.disabled = true; try { await measureRecordings(); } finally { e.target.disabled = false; } };
+document.getElementById('cmp').onclick = () => { const r = compareLocker(); document.getElementById('measureout').textContent = r.map(o => `${o.rider} ${o.pose}: hash ${o.same ? 'equal' : 'differs'} · max ${o.maxDevMm} mm (${o.where}) · race rig ${o.raceRigMaxDevMm} mm (${o.raceWhere}) · knees in jacket old ${o.kneesInJacketOld} rig ${o.kneesInJacketRig}`).join('\n'); };
 
 function chipRow(el, names, current, onPick) {
   el.innerHTML = '';
@@ -240,7 +510,7 @@ function chipRow(el, names, current, onPick) {
   }
 }
 function renderTop() {
-  chipRow(document.getElementById('poses'), Object.keys(POSES), state.pose, n => { state.pose = n; rebuild(); renderTop(); });
+  chipRow(document.getElementById('poses'), Object.keys(POSES), state.pose, n => { state.pose = n; if (state.mode !== 'Locker build') { state.ch = { ...RIG.PRESETS[n] }; state.preset = n; state.src = 'sliders'; renderSliders(); renderRig(); } rebuild(); renderTop(); });
   chipRow(document.getElementById('views'), Object.keys(VIEWS), state.view, n => { setView(n); renderTop(); });
   chipRow(document.getElementById('lights'), Object.keys(LIGHTS), state.light, n => { setLight(n); renderTop(); });
 }
@@ -332,7 +602,9 @@ let last = performance.now();
 function frame(t) {
   const dt = Math.min(0.05, (t - last) / 1000); last = t;
   if (state.spin && crowd) for (const r of crowd.children) r.rotation.y += dt * 0.6;
-  controls.update();
+  if (state.rec && state.playing && state.src === 'rec') { state.t += dt * state.speed; if (state.t >= state.rec.dur) { state.t = state.rec.dur; state.playing = false; renderRig(); } updateRecInfo(); }
+  if (state.mode !== 'Locker build') poseRigs();
+  if (!state.rawCam) controls.update();
   const w = stage.clientWidth, h = stage.clientHeight;
   renderer.setScissorTest(false); renderer.setViewport(0, 0, w, h); renderer.render(scene, cam);
   renderer.setScissorTest(true);
@@ -341,9 +613,46 @@ function frame(t) {
   requestAnimationFrame(frame);
 }
 
-setLight('Late afternoon'); setView('Three-quarter'); renderTop(); rebuild(); resize();
+// Pose the rig with a channel set on one rider (index in RIDERS), for checks.
+function rigPose(ch, i = state.cur) { state.cur = i; state.look = state.riders[i]; state.mode = 'Rig'; state.src = 'sliders'; state.ch = { ...ch }; state.lineup = false; rebuild(); renderRig(); renderSliders(); }
+// Render the main view now (for checks and contact sheets).
+// The race chase camera on a slope of pitch p (rad, tips down), for a rider at the origin on flat studio snow: the
+// camera is turned instead of the snow (same view). zoom < 1 brings it closer along the same line. Until resetCam().
+function raceCam(p = 0.17, speed = 15, zoom = 1) {
+  const d = Math.max(4.5, 7.5 - 0.07 * speed) * zoom, h = Math.max(2.2, 3.6 - 0.04 * speed) * zoom;
+  state.rawCam = true; cam.up.set(0, Math.cos(p), -Math.sin(p));
+  cam.position.set(0, h * Math.cos(p), -d - h * Math.sin(p));
+  cam.fov = 55 + Math.min(20, 0.8 * speed); cam.updateProjectionMatrix(); cam.lookAt(0, 0, speed * 1.7 * zoom);
+}
+function resetCam() { state.rawCam = false; cam.up.set(0, 1, 0); cam.fov = 32; cam.updateProjectionMatrix(); setView('Three-quarter'); }
+function renderNow() { if (state.mode !== 'Locker build') poseRigs(); if (!state.rawCam) controls.update(); renderer.setScissorTest(false); renderer.setViewport(0, 0, stage.clientWidth, stage.clientHeight); renderer.render(scene, cam); }
+// Contact sheet for checks: cells = [{ name, setup() }]; each cell is set up, rendered and drawn into one overlay
+// canvas on the stage (remove it with contactSheet(null)).
+function contactSheet(cells, cols = 4) {
+  let c = document.getElementById('sheet');
+  if (!cells) { if (c) c.remove(); return 0; }
+  const W = stage.clientWidth, H = stage.clientHeight, rows = Math.ceil(cells.length / cols), cw = Math.floor(W / cols), chh = Math.floor(H / rows);
+  if (!c) { c = document.createElement('canvas'); c.id = 'sheet'; c.style.cssText = 'position:absolute;inset:0;z-index:5;width:100%;height:100%;background:#000'; stage.append(c); }
+  c.width = W * 2; c.height = H * 2; const x = c.getContext('2d'); x.setTransform(2, 0, 0, 2, 0, 0);
+  const src = renderer.domElement;
+  cells.forEach((cell, i) => {
+    cell.setup(); renderNow();
+    const ar = cw / chh, sw = src.width, sh = src.height; let w = sw, h = sw / ar; if (h > sh) { h = sh; w = sh * ar; }
+    const X = (i % cols) * cw, Y = Math.floor(i / cols) * chh;
+    x.drawImage(src, (sw - w) / 2, (sh - h) / 2, w, h, X, Y, cw, chh);
+    x.fillStyle = 'rgba(0,0,0,.55)'; x.fillRect(X, Y, cw, 17); x.fillStyle = '#fff'; x.font = '12px Inter, sans-serif'; x.fillText(cell.name, X + 5, Y + 13);
+  });
+  return cells.length;
+}
+
+setLight('Late afternoon'); setView('Three-quarter'); renderTop(); renderRig(); renderSliders(); rebuild(); resize();
 requestAnimationFrame(frame);
 // Reference fingerprints for the hand-off check: every preset rider in every pose.
-const hashes = () => RIDERS.map(r => ({ rider: r.name, ...Object.fromEntries(Object.keys(POSES).map(p => { const b = buildRider(r.look, p); const h = riderHash(b.root); b.root.traverse(m => m.geometry && m.geometry.dispose()); return [p, `${h.hash} ${h.triangles}t ${h.meshes}m`]; })) }));
-window.studio = { state, rebuild, setView, setLight, RIDERS, GEAR, cam, controls, hashes, riderHash, riderStats, KIT };
+// Kit 1.0.x Locker: buildRider per pose. Kept to compare with the old reference hashes.
+const buildHashes = () => RIDERS.map(r => ({ rider: r.name, ...Object.fromEntries(Object.keys(POSES).map(p => { const b = buildRider(r.look, p); const h = riderHash(b.root); b.root.traverse(m => m.geometry && m.geometry.dispose()); return [p, `${h.hash} ${h.triangles}t ${h.meshes}m`]; })) }));
+// Kit 1.1.0 Locker (R2): one rig per rider, built in Ski stance, posed by a preset or by channels. Same as swish.locker.hash().
+const rigHash = (rider, pose) => { const rg = RIG.buildRig(RIDERS[rider].look); RIG.setPose(rg, typeof pose === 'string' ? RIG.PRESETS[pose] : pose); const h = riderHash(rg.root); rg.root.traverse(m => m.geometry && m.geometry.dispose()); return `${h.hash} ${h.triangles}t ${h.meshes}m`; };
+const hashes = () => RIDERS.map((r, i) => ({ rider: r.name, ...Object.fromEntries(Object.keys(RIG.PRESETS).map(p => [p, rigHash(i, p)])) }));
+window.studio = { raceCam, resetCam, state, rebuild, setView, setLight, RIDERS, GEAR, cam, controls, hashes, buildHashes, rigHash, riderHash, riderStats, KIT, KIT_VERSION, KITDIR, RIG,
+  loadRec, useRec, recSample, maxDev, renderNow, contactSheet, poseRigs, rigPose, VIEWS, measureRecordings, measureRig, compareLocker, timeSetPose, kneesInJacket, renderRig, renderSliders, renderTop };
 </script>

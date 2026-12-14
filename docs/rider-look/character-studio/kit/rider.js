@@ -106,7 +106,7 @@ function assemble(look, poseName = 'Standing') {
 /* ---------------- public API ---------------- */
 export const KIT = 'swish-run.rider-kit/v1';
 // Kit release. Every kit drop sent to the game bumps it; riderkit/MANIFEST.json carries the same value.
-export const KIT_VERSION = '1.0.1';
+export const KIT_VERSION = '1.1.1';
 export { RIDERS, SUITS, STARTER };
 // A new player's look: the starter outfit for that body, with any character slots given (skin, hair, face) on top.
 export function newRider(body = 'man', character = {}) {
@@ -188,9 +188,13 @@ export function fromLoadout(loadout, fallback = RIDERS[0].look) {
 // Every option and colourway, for gear rows and items(): [{ slot, group, id, label, bodies?, colorways: [{ name, rarity, swatch }] }]
 // group 'character' = picked at the start (body, skin, hair, facial hair); 'gear' = worn and won. bodies limits an option.
 export { allowed };
+// Slots in Locker order, with their label and group (Character or Gear), for the Locker rows and the glossary.
+export function slotInfo() {
+  return SLOTS.map(slot => ({ slot, label: GEAR[slot].label, group: GEAR[slot].group || 'gear' }));
+}
 export function catalogItems() {
   const out = [];
-  for (const [slot, d] of Object.entries(GEAR)) for (const o of d.options) out.push({ slot, group: d.group || 'gear', id: o.id, label: o.label, ...(o.bodies ? { bodies: o.bodies } : {}), colorways: cwList(slot, o.id).map(c => ({ name: c.name, rarity: c.rarity || 'standard', swatch: swatchCss(slot, c) })) });
+  for (const [slot, d] of Object.entries(GEAR)) for (const o of d.options) out.push({ slot, slotLabel: d.label, group: d.group || 'gear', id: o.id, label: o.label, ...(o.bodies ? { bodies: o.bodies } : {}), colorways: cwList(slot, o.id).map(c => ({ name: c.name, rarity: c.rarity || 'standard', swatch: swatchCss(slot, c) })) });
   return out;
 }
 

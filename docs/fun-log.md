@@ -30,6 +30,7 @@ After a run (or a session), one line is enough:
 | 15 | 2026-12-06 | Berms fast entry (fe26-30 seen in run logs), `gripLoadGain` 0.25 and 0 | Fun (no rating) | "The fast-entry maps are cool" | Descent from 12 m/s into one 90° berm at 26 m/s. Keep: speed built on a descent, then spent on a wall |
 | 16 | 2026-12-07 | Berms fast entry (fe cells), build 1s | Boring part ("limiting and a bummer") | The course bounds and the finish line cut into the curve; wants a much wider course, a finish much farther on, and a finish line that need not be parallel to the start | 1s had to put the exit gate at 60° and the finish at 70° of a 90° turn, because gates and finish lines only run straight across the slope. Keep: a turn must be allowed to finish (room after the exit, gates and finish across the path's direction) |
 | 17 | 2026-12-07 | Wall lab `cn20` canyon and `sb26` switchback (1w preview) | Fun ("feels fun") | "I checked the new Wall lab maps and it feels fun" | Riding the walls of a canyon and a tall switchback with `surfaceSteer` is fun. It gives an idea: huge mountain walls as the course edge instead of orange nets (map-building rule 30, World look W8). Problem seen: in `cn20` the skier sank into the snow at the pipe's bottom (bug 3, map-building rule 29) |
+| 18 | 2026-12-13 | Slalom ladder, phase-2f, trial links C (`steerRamp` 0.5, `steerCarveCap` 1.2, `skidGrip` 20) and D (0.5 / 1.25 / 17), tuning log #101 | Fun ("C and D feel great") | Rode A–D after the GS-video comparison (#100) | A soft turn entry that builds force, then a short scrape at the edge's limit near the end of the turn (slip ~10–14°), feels better than today's instant, flat, always-clean turn. Keep the build-up and the ridable scrape zone; still open: C vs D, and the spray to match |
 
 ## Patterns so far
 - (none confirmed yet; need repeats)
@@ -63,3 +64,59 @@ A map like a canyon, where you swing from the right wall to the left wall and ba
 ## 19. The new defaults feel right everywhere (user, 2026-12-08, phase-1y published)
 - After 1y made `surfaceSteer` 1 and `gripLoadGain` 0.25 the Built-in defaults, the user rode the published build and said everything feels fine. Suggested rides were Slalom, Tempo, Arc a17-r25, and Berms f22-15 / fe26-30. No complaint about the pull toward the fall line on gentle slopes, nor about Arc's tight 17 m/s arcs, where bot L3 lost 4 of 36 cells.
 - Keep: σ 1 and grip 0.25 as the shipped feel. The σ decision is closed.
+
+## 20. Clean carve (A) is more fun than an edge that lets go (B) (user, 2026-12-11, bug-8 build, trial links)
+- Course: Maps V2 Slalom v 17, t 1.6, m 0.6, n 8 (past the carve limit). A = Built-in defaults (`steerCarveCap` 1.05, `skidGrip` 20); B = `steerCarveCap` 1.3, `skidGrip` 14.
+- The user: A "feels more fun because the riding is smoother and you feel fewer brakes", while understanding B is closer to real skiing.
+- Numbers (tuning log #94): with B the scripted carver keeps more gates past the limit (7/8 vs 1/8) but pays in speed (min 10.5 vs 17 m/s); B over-steers into long skids, so every error brakes hard. Real skiing loses the edge only briefly and re-catches it with a small speed cost.
+- Keep: smooth, flowing carving with few brakes. A realism change at the limit must not make ordinary mistakes feel like braking.
+
+## 21. The fast-tempo slaloms are fun (user, 2026-12-11, bug-8 build, A physics via trial link)
+- Courses: "Track 1: tempo" from the difficulty steps: v 17, t 0.8, m 1.25 (offset ±2.8 m); v 20, t 0.8, m 1.0 (±3.1 m); v 20, t 0.7, m 0.9 (±2.9 m). Before that, the user rode Very hard (v 17, t 0.9, m 1.25) 10/10 by starting every turn 0.2–0.37 s before the gate (tuning log #98).
+- The user: liked the whole tempo track "very much"; it feels like the slalom poles in ski races that racers hit as they pass.
+- Numbers: short `t` with m ≥ 0.9 keeps the line close to the fall line (small offsets), so it is a fast rhythm of quick, full-grip turns at full speed, with no braking.
+- Keep: a fast, rhythmic slalom close to the fall line. Idea from the user: single poles instead of two-pole gates for this kind of course (design talk, 2026-12-11).
+
+## 22. The hard tempo track on poles is fun, not just hard (user, 2026-12-11, phase-2e, A physics via trial link)
+- Course: v 20, t 0.8, m 1.0, n 10, single poles (map `fee61448`). Tuning log #99.
+- The user: made it "but it's really not easy"; asked whether it was fun or only hard: **fun**.
+- Numbers: 10/10, 11.19 s (faster than the scripted carver's 11.31 via 3 edge-change pumps), 2 pole hits, clearance 0.11–1.57 m, every turn at the grip limit (no slack, timing is the whole skill).
+- Keep: a fast even rhythm at the grip limit with single poles is a fun "hard". Pole hits as a sign of a tight line felt fine (no speed loss).
+
+## 23. Uneven rhythm and figures are fun too; the player must not feel patterns (user, 2026-12-11, phase-2e)
+- Courses: v 20, t 0.8, m 1.0, jt 0.3, seed 1 (tempo jitter that keeps m, poles); the stages-built figure course (4 × t 1.0 / 3 × t 0.6 flush / 2 × t 1.5 m 0.9 delay / 4 × t 0.8 / 3 × t 0.6 / 2 × t 1.4 m 0.9, v 17).
+- The user: both "pretty fun"; "we'll need combinations of everything so the racer doesn't feel patterns".
+- Keep: variety inside one run (even tempo, jitter, figures, later bends) mixed so no block repeats in a way the player can learn.
+
+## 24. Lone terrain features on a straight course are not fun (user, 2026-12-13, phase-2i, Custom maps › Terrain, defaults)
+- **Courses:** the eight links of the Terrain generator sweeps (`generated-maps.md`):
+  - a big pump roll 2.5 m / 60 m, and roll A's size 1.5 m / 45 m;
+  - two big rolls back to back;
+  - an absorb roll with a gate at 16 m / 9 m, and at 20 m / 7.5 m;
+  - a sharp breakover (r 30) and a rolling one (r 80);
+  - a low, dead roll.
+- **The user:** "I didn't enjoy any map. I don't understand the point of any of the hills, what I'm supposed to do, or what I gain from it. Not exciting at all."
+- **What the numbers say:** every course was one or two features on a straight, empty slope.
+  - The best move earns 0.3–0.5 s per roll, and nothing on screen says it happened.
+  - The wrong move costs almost nothing (a breakover hop costs 0.02–0.09 s), except the gate after the absorb roll.
+  - There's no decision to make between the features, so there's dead time (fun #1).
+  - This repeats fun #8–#10: pump on rollers was a 3/5, with "I don't feel the momentum from a good release", a straight line with no decisions, and hills that can't be seen.
+- **Keep, as a rule:**
+  - A terrain feature isn't a game by itself. It needs a clear goal the player can see, and feedback the player can feel when it's done right.
+  - The bots' measured "winner" is not fun. A 0.3 s gain nobody notices doesn't count as a reward.
+
+## 25. Fast gates on banked turns right after a drop are very fun; climbs and slow rolls are not (user, 2026-12-14, phase-2j, Full 3, defaults)
+- **Run:** Full 3 `0c9235a4`, Base, Packed, My current tuning equal to the defaults. 79.18 s, 21/21 gates, no crash, 6 perfect landings.
+- **The user:** the part right after the descent, with gates on the banked turns, is "very fun". Also: "I don't see any need for climbs", and the Wall lab walls (fun #17) were never used in a real map: "enter them fast and go from the right wall to the left wall while taking gates, that could be a lot of fun".
+- **What the numbers say about the fun part** (Berms, 47.5–62.7 s):
+  - it starts at 22.3 m/s, straight out of the kicker's steep landing, and never drops under 19.1 m/s (69–80 km/h);
+  - a gate every 2.6 s (GS tempo), five gates;
+  - the banks push hard: the snow tilts up to 23° across the path, and the load reaches 1.3–2.4 g;
+  - five small air hops off the berm lips, all perfect (impact 0.2–2.7);
+  - a clean carve with room to spare (used margin 0.78, no skid).
+- **What the numbers say about the boring part** (Rolls and Climb, 19.5–38.6 s):
+  - speed falls from 19.4 to 9.3 m/s;
+  - the gates are 10.6 s and 20.5 s apart;
+  - one pump window of three used.
+  The run's dead time was 48 s of 79 s.
+- **Keep:** speed ≥ 70 km/h, a GS-tempo gate rhythm, and terrain the rider feels in the body (banks, load, small airs) together. That is the target feeling for real maps (`map-building.md` lessons 49–50).

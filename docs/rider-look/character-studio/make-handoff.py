@@ -12,6 +12,8 @@ Usage:
                                      # sent release): rider-look/prompts/kit-drop-<version>.md
   python3 make-handoff.py drop "fix"  # the same, for a fix to existing parts: the text says what was wrong
                                      # and what changed; it goes into Why and What's new
+  A drop that needs game-side changes (new API to wire, a Locker change) gets them from
+  drop-glue/<version>.md: its text goes in as section 2, and its first paragraph is the Why.
   python3 make-handoff.py sent       # after the user sends a hand-off or drop: records the current
                                      # files and catalogue as the release the game has (sent/<version>.json)
 
@@ -23,7 +25,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 KIT = os.path.join(HERE, 'kit')
 OUTDIR = os.path.join(HERE, '..', 'prompts')
 SENT = os.path.join(HERE, 'sent')
-FILES = ['math.js', 'paint.js', 'parts.js', 'rider.d.ts', 'catalog.js', 'rider.js']
+FILES = ['math.js', 'paint.js', 'parts.js', 'rider.d.ts', 'catalog.js', 'rider.js', 'rig.d.ts', 'rig.js']  # rig: kit 1.1.0 (R2)
+GLUE = os.path.join(HERE, 'drop-glue')   # optional drop-glue/<version>.md: game-side changes a drop needs
 PART1 = ['math.js', 'paint.js', 'parts.js', 'rider.d.ts']   # 3.2a: copy only
 PART2 = ['catalog.js', 'rider.js']                          # 3.2b: copy + wire
 COUNTS = json.load(open(os.path.join(HERE, 'reference-counts.json')))
@@ -324,32 +327,46 @@ def drop():
                 if add: news.append(f'- `{slot}` / `{oid}`: new colourways {", ".join(add)}')
     gone = [f'`{s}` / `{o}`' for s, opts in old.items() if s != 'suits' for o in opts if o not in cat.get(s, {})]
     if gone: news.append(f'- Removed options: {", ".join(gone)} (saved loadouts that use them fall back to the preset; `fromLoadout` does this)')
+    glue_path = os.path.join(GLUE, f'{VERSION}.md')
+    glue = open(glue_path).read().strip() if os.path.exists(glue_path) else ''
+    glue_why, _, glue_body = glue.partition('\n\n')
     fix = sys.argv[2] if len(sys.argv) > 2 else ''
     if fix: news.insert(0, f'- Fix: {fix}')
     why = 'A fix to existing parts from our Character Studio.' if fix and len(news) == 1 else 'New gear from our Character Studio.'
     items_done = '' if fix and len(news) == 1 else '- The new items appear in the Locker with their colourways and rarity badges, with no change outside `riderkit/` (or the glue gap is reported and fixed generically).\n'
+    added = [f for f in changed if f not in prev['files']]
+    if added: news.insert(0, f'- New kit files: {", ".join(f"`riderkit/{f}`" for f in added)}')
+    if glue:
+        why = glue_why
+        news.append('- Game-side changes: §2')
+    if not any(n.startswith('- `') or n.startswith('- Suits') for n in news): items_done = ''
+    if glue: items_done += '- Everything in §2\'s own "Done when" list.\n'
+    only = ('- **`riderkit/` changes only by the copy; the game-side changes are the ones §2 lists**, in your own files outside `riderkit/`. '
+            'New items still show up by themselves: never name a kit item in your code.') if glue else (
+            '- **Only `riderkit/` changes.** The Locker is data-driven, so the new items show up by themselves. If something doesn\'t, that\'s a gap in the glue from 3.2b: tell me what, and fix that glue so it reads the kit, rather than naming the new items.')
+    glue_sec = f'\n\n{glue_body}' if glue else ''
     name = f'kit-drop-{VERSION.replace(".", "-")}.md'
     text = f"""# Swish Run — Rider Kit Drop {VERSION}
 
 ## Why
-{why} The game runs kit {prev['version']}; this drop brings it to {VERSION}. It follows the rider kit protocol (3.2a): copy the changed files verbatim, check every file against the new manifest, no glue changes, no redesign.
+{why} The game runs kit {prev['version']}; this drop brings it to {VERSION}. It follows the rider kit protocol (3.2a): copy the changed files verbatim, check every file against the new manifest, {'make only the game-side changes in §2' if glue else 'no glue changes'}, no redesign.
 
 ## What's new
 {chr(10).join(news) if news else '- Changes to the existing parts (shapes or colours); no new items.'}
 
 ## Rules
 {COPY_RULES}
-- **Only `riderkit/` changes.** The Locker is data-driven, so the new items show up by themselves. If something doesn't, that's a gap in the glue from 3.2b: tell me what, and fix that glue so it reads the kit, rather than naming the new items.
+{only}
 - No changes to the simulation, physics, gates, bots, checks, config defaults or the race skier.
 
-## 1. Replace these files in `riderkit/`
+## 1. {'Add or replace' if added else 'Replace'} these files in `riderkit/`
 
 | File | Bytes | SHA-256 |
 |---|---|---|
 {table(changed)}
 | `riderkit/MANIFEST.json` | {len(manifest().encode()):,} | `{sha(manifest().encode())}` |
 
-The other kit files stay as they are; after the copy, every file must match the new `MANIFEST.json`.
+The other kit files stay as they are; after the copy, every file must match the new `MANIFEST.json`.{glue_sec}
 
 ## Done when
 - Every kit file matches `MANIFEST.json`, and `swish.locker.kit().version` is `{VERSION}`.

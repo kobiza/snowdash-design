@@ -39,12 +39,14 @@ Start with W0: propose the fixed shot set (exact ?shot links) and the "before" c
 - 2026-12-07: build in small, closable packages. Each one is verified and accepted before the next. A separate folder for this project.
 - 2026-12-07 (after riding Wall lab): course edges should be huge mountain walls that turn the rider back, nets only in some places (W8).
 - 2026-12-08: visual pass 2 closed; graphics continue in world-look.
+- 2026-12-10: focus on competition-course maps (Skill Run, Full 2, Slalom generator courses). The course stays clean; rocks, new vegetation and other new shapes are graphics only, no collision, outside the playable corridor. Packages now carry a type in the README table: graphics (W0, W2–W6), camera (W1), world-building (W7–W10).
+- 2026-12-13: camera framing C, high ~40° down (W1). Ground dressing (W5–W7) now comes before the background (W4).
+- 2026-12-10: gameplay stays competition-style (like *Ski Challenge*), but the look follows *Grand Mountain Adventure 2*: the course is part of a landscape, a slope between mountains and trees, not a stadium. W10 = natural set pieces, no race props. W8 leans to natural edges (tree lines, rock, terrain), nets only at danger.
 
 ## Open questions (not decided)
 
-- **Camera framing (W1).** Snow Riders uses a high camera at ~45° down; ours is a low chase camera. A higher camera shortens the view ahead (design principle 11). Claude raised it on 2026-12-07; the user didn't answer yet. It decides the order: chase camera → background (W4) matters more; higher camera → ground dressing (W5–W7) first.
-- Rocks and new vegetation: obstacles (trees already are, `treeCrashSpeed`) or scenery only?
-- Do test maps (ladders, labs) stay plain, with only real maps dressed?
+- Do test maps (ladders, labs) stay plain, with only real maps dressed? (Likely yes after 2026-12-10; not confirmed.)
+- W8 edges: the look is natural; what physically stops a rider at the edge (map bounds, rising terrain, edge trees as obstacles, a time penalty)?
 - Where the live preview vs. Node camera gap (~90 px, bug 3) comes from.
 
 ## How we work on this topic
@@ -66,10 +68,10 @@ Start with W0: propose the fixed shot set (exact ?shot links) and the "before" c
 
 ## Next steps
 
-1. **W0, shot set.** Pick the 6 frames (Slalom ladder start and mid-run, Rollers on a crest, Jumps & landings in the air, Berms mid-berm, one wide off-course view), × 3 presets, `hud false`, plus one `perf` sample each, in Chrome. Done when: exact links are in the README and the "before" images are saved (in `docs/screens/world-look/before/`, local only, gitignored).
-2. **W1, camera trial.** Three framings with `camHeight`, `camDist`, `camFov`, `camMinHeight`, `camLookTime`; measure seconds of view ahead on Tempo ladder; check the skier stays in a safe box on `cn20` (11.7 / 16.7 / 18.9 s), `sb26`, Berms. Send trial links. Done when: the user picks a framing; write it into `style-guide.md` §8. A prompt is likely needed for the aim fix and shot-mode camera settle.
-3. **W2, palette and light** with existing keys first (whiter snow, stronger blue-violet shade, less saturated sky). Done when the W0 side-by-side shows clear sun/shade contrast in all presets and the gates and skier are still the most saturated things.
-4. Then W3–W9 in the README order; ask the open questions above before W5 and W8.
+1. **W0, shot set.** Re-planned 2026-12-13 on Skill Run and Full 2 (8 frames S1–S8, × 3 presets, + perf), see README W0. **Captured 2026-12-13 on `phase-2f`** (user's yes): `docs/world-look/w0-shots.md`. Shots ride the scripted run on Built-in defaults via `ride: 'runLog'` (the user's live tuning differs). Steady ~108–110 FPS. Chrome blocks a second download from the page: bundle everything into one JSON download, build sheets locally with Swift. Done when: `docs/world-look/w0-shots.md` has the exact links and numbers and the "before" images are saved (in `docs/screens/world-look/before/`, local only, gitignored).
+2. **W1, camera trial** (planned in detail 2026-12-13, README "W1 plan": step 1 lab trial of A/B/C with view-ahead and safe-box tables, then the user picks; step 2 prompt `w1-camera-aim.md`). **Step 1 done 2026-12-13** (README "W1 step 1 results"): Claude recommends C (high ~40°): rollers and berms readable, view ahead ≥ A; walls (`sb26` apex) lose the skier in B and C. **User picked C on 2026-12-13** (took the recommendation without riding). Next: the step 2 prompt `w1-camera-aim.md` (when the user asks), then the user rides C for speed feel. Three framings with `camHeight`, `camDist`, `camFov`, `camMinHeight`, `camLookTime`; measure seconds of view ahead on Tempo ladder; check the skier stays in a safe box on `cn20` (11.7 / 16.7 / 18.9 s), `sb26`, Berms. Send trial links. Done when: the user picks a framing; write it into `style-guide.md` §8. A prompt is likely needed for the aim fix and shot-mode camera settle.
+3. **W2, palette and light**: lab pass done 2026-12-13 (README "W2 lab results"): first candidate sun −8; the user then preferred the stripe relief shader off with a front sun: **candidate W2c** = `reliefStrength`/`crestRim`/`groomLines` 0 + `sunAzimuthShift` 180 (good in late afternoon and morning, midday flat). The cream sunlit snow, shade tint, sky, nets and a per-preset sun need new keys (W2b prompt, not written). Was planned: existing keys first (whiter snow, stronger blue-violet shade, less saturated sky). Done when the W0 side-by-side shows clear sun/shade contrast in all presets and the gates and skier are still the most saturated things.
+4. Then W3–W9 in the README order; ask the open questions above before W8.
 
 ## History in brief
 
@@ -87,3 +89,4 @@ Start with W0: propose the fixed shot set (exact ?shot links) and the "before" c
 - "Visual pass 2: the visual lab, swish tuning" (2026-12-02 to 12-04, b910f7f1)
 - "Visual pass 1" (2026-12-02, 272899c0)
 - "Screens and resolution, phase 1n" (2026-12-04 to 12-07, 91ecb37f)
+- 2026-12-13: W1 + W2b published together and verified by Claude (`w2b`): camera C default, safe box passes, stripes off, sun per preset relative to the course (behind the rider). W2 tuning 1 (nets sat 0.4, midday sun 35°, whiter snow, blue-violet shade) approved by the user; prompt `world-look/w2c-light-defaults.md` (also fixes two checks), not run. Next: W2d feature markers (jump lip dye lines; README "Jump lips don't read"), then W3/W5.

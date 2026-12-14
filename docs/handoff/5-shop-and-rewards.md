@@ -2,6 +2,14 @@
 
 Status: 2026-12-08. The rewards model is decided and written in `docs/rider-look/rewards.md`. The starter pack and each item's rarity and set are **not** decided. Nothing is built in the game yet, and there are no build prompts.
 
+## Scope (agreed with the user 2026-12-08)
+
+This topic owns **the catalogue and the economy numbers: what the rewards buy**. Topic 4 (`4-vision.md`) owns **the player flow and where rewards come from**.
+
+- **Here:** the decided model in `rewards.md` (medal payouts, boxes, prices, odds, shop, sets, rider level), the starter pack, each item's rarity and set (Panda included), the v1 sets and the set bank, the simulation (`rewards-sim.mjs`), catalogue changes and building items.
+- **Topic 4, not here:** the game direction, the campaign flow (`rewards.md` §3), the daily map, competition, ranks and seasons, what happens after level 15 (`rewards.md` §8).
+- **The boundary rule:** when topic 4 adds or changes income, it marks it "needs a simulation rerun" in `rewards.md` §8. This topic reruns the simulation, checks the v1 promise, and proposes any price or odds change to the user.
+
 ## Paste this to start
 
 ```
@@ -65,7 +73,7 @@ All user-confirmed in the rewards session, 2026-12-07, unless noted.
 - Rarities of the 20 candidate sets in `rewards.md` §12, and which sets go into which chapter.
 - Empty-tier refund (box rolls a rarity with an empty pool → refund). Proposed.
 - Shared colourway lists across shapes (head: helmet and beanie; skis: 6 shapes): does one item give the colour on every shape? Proposed yes.
-- What happens after level 15; the daily map; 6-player challenges and their rewards (all 💡 in §8).
+- ~~What happens after level 15; the daily map; 6-player challenges and their rewards (§8).~~ Moved to topic 4 (`4-vision.md`) on 2026-12-08. This topic only reruns the simulation when topic 4 flags an income change.
 - Showing future content honestly (for example a "Chapter 3" label on sets not yet earnable) was suggested but never confirmed, and partly conflicts with hidden sets.
 - Looks vs. ride style split (`character-system.md`) is still open; it affects whether a "character" can ever be a reward.
 

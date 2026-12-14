@@ -120,6 +120,7 @@ Format (the game's own, also the format of **Results › Copy bot baseline**):
 | A Watch link opens the old ride | a hash-only change on an open page doesn't reload it. Reload after navigating |
 | `\uXXXX` in a script breaks the tool input | write the backslash as `\x5c` |
 | `swish.visual.perf` or plain `requestAnimationFrame` locked at exactly 33.3 ms/frame (30 FPS), even with no work | an artifact of the desktop app's browser pane at its default (responsive) size, not the game. Set a fixed viewport (e.g. 1000×750 with `resize_window`), measure, then reset to `desktop`. Seen 2026-12-03: 30 FPS in responsive mode vs. 118 at a 2000×1500 canvas on the same build. Confirmed in the user's Chrome via Claude in Chrome the same day: 116–118 FPS at a full-window 3456×1814 canvas for every swish style. Prefer Claude in Chrome for FPS measurements |
+| `swish.checks()` fails "Display (1n.1) 6: gate, no tick…" (key held, tick doesn't move) and "(1n.1) 8" | the desktop app's built-in pane is hidden (its session isn't open in a window; rAF ~24 fps). Seen 2026-12-08 on bug-6; the same build passed 161/0 in Claude in Chrome. Run the suite in Chrome, or with the pane in view |
 
 ### 8.1 Moving big data in and out of the page (2026-12-06/07)
 - **In:** send large payloads (test suites, player code, a map) as gzip + base64 and decode them in the page with `DecompressionStream('gzip')` (a small helper, e.g. `__gunz(b64)`); the gzip CRC proves the copy is exact. A closure-free player function can be installed with `(0, eval)('(' + src + ')')`.

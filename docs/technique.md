@@ -33,18 +33,20 @@ Related: GDD §10 (Tuck) and §12 (Air and landing), `test-maps.md` §3 (Rollers
 ### 2.1 Roller or small hill: stay on the snow and gain speed
 | Phase | Do |
 |---|---|
-| Up face | **Crouch in the second half of the up face**, at least 0.4 s before the crest |
+| Up face | **Crouch from the trough**, at the start of the up face (updated 2026-12-08, `map-recipes.md` §11; the old rule "second half of the up face, ≥ 0.4 s before the crest" was slower) |
 | Crest | **Keep holding.** The legs absorb the crest |
-| Backside | **Release just after the top, 1–2 m down the backside.** Since phase 1l, a release at or before the top pops and any release after it pumps. The window is **0.37 s** (z 621–624 on v12-h2.5, top at 620.1). The best moment is ~0.1–0.15 s after the top: the cue says **PUMP!**, or *pump · early* / *pump · late* (tuning log #41) |
-| Trough | Stand. Get ready to crouch on the next up face |
+| Backside | **Release at the best moment of the game's pump window**, 0.12 s after it opens (cue: **PUMP!**, or *pump · early* / *pump · late*). Since phase 1l, a release at or before the top pops and any release after it pumps. Late is safer than early: −0.2 s pops and loses a lot, +0.3 s just gives nothing |
+| Right after the release | **Flick back down: crouch again ~0.15 s after the release** and hold through the trough into the next up face. The pump is a short flick up, not a stand: you keep the tuck between rollers (worth 0.1–0.5 s per Rollers cell over standing in the trough) |
 
 - **"The top" is the game's top, not the visible crest** (phase 1t). The pump window opens when the snow under the skis stops climbing (`groundFallsAway`) or, on rollers that never level out, when the ground gets 4° steeper than behind it (`backsideStart`). On a downhill base that is **2–4 m before the visible crest**. The best moment is 0.12 s (14 ticks) after the window opens. Read the `pumpWindow` event and the `pumpWin` field instead of computing it (`map-building.md` lesson 1, `map-recipes.md` §9–10).
 
-- **Expect:** no takeoff, and a forward push on every roller. Since phase 1l (`terrainPumpImpulse` 1.5), a best pump adds ~+1.4 m/s, and on v12-h2.5 roller 1 you reach the trough at 13.2 m/s against 12.2 with no input. The rhythm is **down on the way up, up on the way down**, like a pump.
+- **What it pays** (run 3, bug-6 / `f5018d65`, `map-recipes.md` §11): this timing beats "crouch held all the way" by 1.7–1.8 s on the v12 Rollers cells, 0.66 s on v16-h1.5 and 0.51 s on v20-h0.75 (exit 27.4 m/s vs 23.3 holding and 20.0 with no input). On 0.75 m rollers it pays 0.4–0.6 s at every entry speed from 16 to 24 m/s. **Where it doesn't pay:** taller rollers at speed (1.5 m above ~18–20 m/s, 2.5 m above ~12–16 m/s). There a release launches you, and the skill is absorb (§2.2). The timing window (≥ 0.3 s gain) is ~0.25 s wide at 12 m/s, ~0.15 s at 16 m/s on 1.5 m, and only ~0.1 s at 20 m/s on 0.75 m.
+- **Expect:** no takeoff (at most a short hop of a few hundredths of a second), and a forward push on every roller. Since phase 1l (`terrainPumpImpulse` 1.5), a best pump adds ~+1.4 m/s, and on v12-h2.5 roller 1 you reach the trough at 13.2 m/s against 12.2 with no input. The rhythm is **down on the way up, up on the way down**, like a pump.
 - **Mistakes:**
   - Releasing on the crest gives a pop. The flight (~15 m at 11 m/s) lands on the next roller's up face, and you lose about half your speed (13.4 → 7.1 m/s in #30).
   - Releasing in the trough is too late: nothing happens.
   - Holding through the backside gives no push.
+  - Standing up in the trough after the pump throws away the tuck until the next crouch.
 
 ### 2.2 A crest you just don't want to fly off
 - **Do:** crouch before the crest and **don't release** until you're past it.
@@ -114,7 +116,7 @@ Related: GDD §10 (Tuck) and §12 (Air and landing), `test-maps.md` §3 (Rollers
 
 | Situation | Crouch | Release | Expect |
 |---|---|---|---|
-| Roller | 2nd half of the up face | 1–2 m after the top (cue: PUMP!) | On the snow, a push forward |
+| Roller (pump height: ≤ 0.75 m at 20 m/s) | From the trough | At the pump window's best (cue: PUMP!), then crouch again ~0.15 s later | On the snow, a push forward |
 | Crest (no flight) | Before the crest | After it's behind you | Stay low |
 | Kicker | ~0.5 s before the lip | At the lip | Extra height |
 | Landing | ≥ 0.15 s before touchdown | After touchdown, on a downslope | Absorb, then a push |
@@ -128,7 +130,7 @@ The bots act only through player input (`turn`, `crouch`), so a bot run is an or
 
 | Situation | Bot rule (what it sees, what it does) |
 |---|---|
-| Roller | Crouch when the next crest is ≤ `charge + reaction + margin` away in time; hold over the crest; release when the terrain ahead turns to backside, aiming at the best moment of the pump window |
+| Roller | Crouch when the next crest is ≤ `charge + reaction + margin` away in time; hold over the crest; release when the terrain ahead turns to backside, aiming at the best moment of the pump window. **⚠️ Out of date since 2026-12-08:** the rule is now crouch from the trough, release at the window's best, crouch again ~0.15 s later (§2.1, `map-recipes.md` §11). The in-game L2/L3 bots still use the old rule until a build prompt changes them (not written yet) |
 | Crest, no landing ahead | Same crouch, never release on the top (absorb) |
 | Kicker with a landing | Crouch ~0.5 s before the lip, release at the lip |
 | In the air | Crouch ≥ `absorbHold` + reaction before the predicted touchdown; land and pump if the landing slope allows |

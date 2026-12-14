@@ -2,8 +2,8 @@
   "format": "swish-run.working/v1",
   "about": "The one working config: an overlay on top of the baseline build (Built-in defaults). Claude improves it in loops; the user decides when to promote it (README section 6). History is append-only: each step says what changed, why, and the result.",
   "baselineBuild": {
-    "build": "phase-1y",
-    "simCode": "f5018d65"
+    "build": "phase-2j",
+    "simCode": "ea458543"
   },
   "overlay": {},
   "pendingPromote": null,
@@ -52,6 +52,14 @@
       "why": "Promotions: the steering keys became defaults in phase 1r, and surfaceSteer 1 with gripLoadGain 0.25 in phase 1y (user decision 2026-12-08: the canyon cn20 at σ 1 \"feels good, the way I expect\", and σ 1 tracks Newton on the walls). The working overlay now equals Built-in defaults (configHash 8bd4bd17), so it is empty.",
       "result": "Test set run 11 (old overlay, now a no-op) and run 12 (empty overlay): same hashes. 5 frozen inputs timed for σ 0 re-recorded (4 Turn lab release ticks: 206 / 234 / 262; Slalom v20-r20 4th hold ends at 817). Run 12: 146 pass, 0 fail, 8 out of scope; snapshots written from run 12. Bots on Slalom / Tempo / Arc: L2 same or better, L3 Slalom +2, Tempo +4, Arc -4 of 36 (tuning log #87).",
       "build": "phase-1y, simCode f5018d65"
+    },
+    {
+      "step": 5,
+      "date": "2026-12-14",
+      "overlay": {},
+      "why": "Promotion: trial D {steerRamp 0.5, steerCarveCap 1.25, skidGrip 17} became the Built-in defaults in phase 2j (the scrape turn after the GS video comparison, tuning log #100-#104; user: \"C and D feel great\"). The working overlay equals Built-in defaults (configHash 80be8830), so it stays empty.",
+      "result": "Run 15 = run 14 hash for hash. Run 15 triage (user accepted the proposed statuses): G6 rule 3 -> 1 deg, min carve 0.85 -> 0.80, taps/overholds/release accepted, Slalom re-planned (one-press.js) and Berms re-recorded (scriptedRun). Run 16: 138 pass / 2 fail (G1b v20, open) / 15 changed; 70 snapshots written. Bots L2 55/72, L3 16/72 (old values 63 / 56).",
+      "build": "phase-2j, simCode ea458543"
     }
   ]
 }

@@ -1,6 +1,6 @@
 {
   "kit": "swish-run.rider-kit/v1",
-  "version": "1.0.1",
+  "version": "1.1.1",
   "files": {
     "math.js": {
       "bytes": 6741,
@@ -15,16 +15,24 @@
       "sha256": "ec94c4238528497b4d9b25b054bcc7b51699a110dfc345972429c219d9710cd1"
     },
     "rider.d.ts": {
-      "bytes": 2187,
-      "sha256": "f83fce7a4fcfe1ce422acc308cb534877ba1b03d64604d9c6e716406f5431d94"
+      "bytes": 2296,
+      "sha256": "89e236f3cc08db16be47954b74543f6e9c10f06f0f70f673a78687c723419515"
     },
     "catalog.js": {
       "bytes": 21607,
       "sha256": "30e569b81304ba57710f81fee6fd54072a56fc09f9cbb9e3e2f314fa53ed2ac8"
     },
     "rider.js": {
-      "bytes": 16461,
-      "sha256": "66378ab497fd9d7893f30da9ad3a17a580b97162e0465b3b83ee900810f06308"
+      "bytes": 16724,
+      "sha256": "165d011b1fbc4efacbf4bb8f987ed714fb1588a44d881810988bb1459e315fc3"
+    },
+    "rig.d.ts": {
+      "bytes": 2399,
+      "sha256": "305c0adbd6e000d8c74d1f26e6eed72fa5854f52704a3e77b62996efdeca2111"
+    },
+    "rig.js": {
+      "bytes": 24245,
+      "sha256": "291df11c5338836e93de3ff7e7fb27ddafaafc7fbcc825dbd816e6457ac985f5"
     }
   }
 }

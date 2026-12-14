@@ -3,43 +3,43 @@
   "suite": "slalom-rides",
   "config": "working",
   "overlay": {},
-  "configHash": "8bd4bd17",
+  "configHash": "80be8830",
   "math": "6d935606",
-  "build": "phase-1y",
-  "simCode": "f5018d65",
-  "recorded": "2026-12-08",
-  "run": 12,
-  "approved": "user, 2026-12-08 (\"Yes, write baseline\" after run 11 triage: new defaults surfaceSteer 1, gripLoadGain 0.25)",
+  "build": "phase-2j",
+  "simCode": "ea458543",
+  "recorded": "2026-12-14",
+  "run": 16,
+  "approved": "user, 2026-12-14 (\"accept the statuses you proposed\", run 15 triage: new defaults steerRamp 0.5, steerCarveCap 1.25, skidGrip 17; G6 and min-carve rules rewritten, Slalom and Berms inputs re-recorded). TL-overhold-p14-v20-* keep their phase-1y entries: G1b at 20 m/s (skid at 97.9 deg) is still open",
   "previous": {
-    "build": "phase-1q",
-    "simCode": "88b11a05",
-    "configHash": "5453302f",
-    "run": 1,
+    "build": "phase-1y",
+    "simCode": "f5018d65",
+    "configHash": "8bd4bd17",
+    "run": 12,
     "tests": 3
   },
   "tests": {
     "SL-ride-v20-r20": {
-      "hash": "01d1ef75",
+      "hash": "356ff7b2",
       "record": {
-        "time": 9.6,
-        "speedOut": 18.56,
-        "maxMountainAngle": 47.14
+        "time": 10.31,
+        "speedOut": 17.03,
+        "maxMountainAngle": 55.35
       }
     },
     "SL-ride-v17-r14": {
-      "hash": "caba9afb",
+      "hash": "11a9b387",
       "record": {
-        "time": 12.51,
-        "speedOut": 14.2,
-        "maxMountainAngle": 54.11
+        "time": 14.24,
+        "speedOut": 12.44,
+        "maxMountainAngle": 66.48
       }
     },
     "SL-ride-v20-r14": {
-      "hash": "431d1f92",
+      "hash": "7c9f7be7",
       "record": {
-        "time": 10.34,
-        "speedOut": 16.81,
-        "maxMountainAngle": 46.17
+        "time": 11.07,
+        "speedOut": 15.89,
+        "maxMountainAngle": 50.91
       }
     }
   }

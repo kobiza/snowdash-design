@@ -1,7 +1,7 @@
 # Swish Run — Visual Pass 3 R0: Pose Recordings for the Rider Rig
 
 ## Why
-The Locker now runs on our rider kit (3.2a, 3.2b). The next big step is the kit rider **in the race**. For that we build a posable rig in our Character Studio, outside the game: the rider is built once, then posed every frame from the race's pose channels. To design that rig against real motion instead of guesses, we need **recordings of the pose channels from real runs**: what the race's pose driver outputs, frame by frame, plus the sim values it reads.
+The Locker now runs on our rider kit (3.2a, 3.2b, 3.2c, kit drop 1.0.1). Build on the latest published build, and don't undo anything other prompts changed. The next big step is the kit rider **in the race**. For that we build a posable rig in our Character Studio, outside the game: the rider is built once, then posed every frame from the race's pose channels. To design that rig against real motion instead of guesses, we need **recordings of the pose channels from real runs**: what the race's pose driver outputs, frame by frame, plus the sim values it reads.
 
 This prompt only **adds a recording tool behind `?dev`**. Nothing you see changes: the race skier, the Locker, the sim and every hash stay exactly as they are.
 

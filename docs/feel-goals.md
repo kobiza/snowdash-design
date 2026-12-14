@@ -48,6 +48,7 @@ Related: [`feel-probes.md`](feel-probes.md) (profiles, metrics, tools), [`fun-lo
 - **Intent:** principle 15, "Input responds on the same frame." The ramp may build the turn, but the first moment of a press must already be felt.
 - **Test:** heading change 0.1 s after the press starts, on holds ≥ 0.2 s.
 - **Pass (provisional):** ≥ 3°. Defaults give 7.8°; ramp 0.5 gives 1.6° (fails).
+- **Restated (user, 2026-12-14, phase 2j):** the turn may ease in (the scrape turn: ramp 0.5, felt "great"), but a press must still be felt at once. **Pass: ≥ 1° in the first 0.1 s.** Phase 2j gives 1.18–1.95°; old defaults 4–5°. Side effect accepted: a 0.1 s tap now turns ~1.8° (was 5–6°).
 
 ## 2. Goals to add (from the fun log and principles)
 | Goal | Intent | Source |
@@ -79,6 +80,7 @@ Related: [`feel-probes.md`](feel-probes.md) (profiles, metrics, tools), [`fun-lo
 | 2026-12-05 | same | cap 1.05 + ramp 0.15 (candidate) | 9/9 | see `scenarios/` | 3/3 | — | **G1b 0/6**: no skid in a 3 s hold |
 | 2026-12-05 | same | cap 1.2 + ramp 0.15 | 6/7 | — | 3/3 | — | **G1b 6/6** (skid at 96–117°), but the slalom levels get less forgiving (skilled 5/10, weak riders stop); see #57 |
 | 2026-12-05 | phase-1p / `bb3632b3` (`6d935606`) | cap 1.05 + ramp 0.15 + `overturnAngle` 100 + `overturnFade` 15 | 9/9 (unchanged) | 60 level rides unchanged | 3/3 | — | **G1b 6/6**: skid at 109–111° from the fall line, hiss ≥ 0.3 s ahead; skid point ≈ angle + 0.65 × fade (#61) |
+| 2026-12-14 | phase-2j / `ea458543` (`6d935606`) | Built-in defaults (ramp 0.5, cap 1.25, skidGrip 17) | test set: holds 22/22 clean (min carve ≥ 0.80) | one-press planner 5/5 on v20-r20, v17-r14, v20-r14; L2 bots 55/72 (old 63) | taps 18/18 (1.8°) | 22/22 at ≥ 1° (0/22 at the old 3°) | **G1b 4/6**: skid at 102.9° / 100.4° / **97.9°** at 14 / 17 / 20 m/s (v20 open). Tuning log #102–#104 |
 
 G1 counts only holds that turn less than 90°, so the case count differs by config. **G1b by cap (ramp 0.15, catalog 01, 2026-12-05):** 1.1 → 0/6 (skid at 138–183°), 1.15 → 0/6 (112–141°), 1.2 → 6/6 (96–117°), 1.25 → 3/6 (84–100°).
 

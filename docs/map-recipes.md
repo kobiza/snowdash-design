@@ -187,3 +187,33 @@ What this corrects in §9:
 - **Crouch held over v12-h0.75:** all 5 windows open (`groundFallsAway`) and expire unused.
 
 **Next for the recipe player (v3):** read the window straight from `pumpWindow`. Don't compute the top from geometry. Crouch LEAD s before the window's `tick`, release at `bestTick` + REL. The rides in §9 keep their hashes on 1t (rides A–D checked by the AI).
+
+## 11. Run 3: Pump rule v3, crouch from the trough (2026-12-08)
+Build **bug-6** (simCode `f5018d65`, phase-1y physics, math `6d935606`), Rollers, Built-in defaults, Base, Claude in Chrome. Player: [`players/recipe-ride-v3.js`](players/recipe-ride-v3.js). Data: [`recipe-runs-rollers-03.json`](recipe-runs-rollers-03.json). Prompted by the 2a build: its scripted rider lost to "hold all" by 0.3 s, and a "crouch from the trough, release at the window's best" timing won by 0.45–0.68 s.
+
+**Rule v3:** crouch at the trough (start of the up face); release at the `pumpWindow` `bestTick`; no window: keep the crouch. **Flick** = the same, then crouch again 0.15 s after the release (keeps the tuck between rollers). Time and speed at the segment's end.
+
+| Segment | No input | Hold all | v3 | Flick | Flick beats hold by | Tuck off: gap | Pump 2.5: gap |
+|---|---|---|---|---|---|---|---|
+| v12-h0.75 | 12.74 s / 12.1 | 11.67 / 14.0 | 10.29 / 17.1 | **10.00 / 18.6** | **1.67 s** | 2.18 | 2.61 |
+| v12-h1.5 | 13.03 / 12.2 | 11.93 / 14.1 | 10.67 / 16.3 | **10.13 / 17.6** | **1.80 s** | 2.33 | 2.79 |
+| v12-h2.5 | 13.43 / 12.5 | 12.42 / 14.1 | 11.39 / 15.1 | **10.72 / 16.2** | **1.70 s** | 2.37 | 1.86 |
+| v16-h0.75 | 9.56 / 16.1 | 8.76 / 18.7 | 8.72 / 19.7 | 8.68 / 20.6 | 0.08 (control: 2 windows) | 0.00 | 0.23 |
+| v16-h1.5 | 10.07 / 15.4 | 8.90 / 18.6 | 8.74 / 18.0 | **8.24 / 20.0** | **0.66 s** | 1.10 | 1.08 |
+| v16-h2.5 | crash | 9.19 / 18.4 | 10.18 / 14.9 | 9.75 / 17.1 | −0.56 | 0.25 | −0.35 |
+| v20-h0.75 | 7.72 / 20.0 | 7.06 / 23.3 | 6.64 / 26.0 | **6.55 / 27.4** | **0.51 s** | 0.83 | 0.88 |
+| v20-h1.5 | 8.93 / 16.8 | 7.16 / 23.2 | 8.13 / 17.4 | 7.85 / 19.3 | −0.69 | −0.38 | −0.14 |
+| v20-h2.5 | 13.47 / 14.6 | 8.56 / 18.4 | 9.27 / 16.3 | 8.96 / 18.1 | −0.40 | 0.07 | −0.40 |
+
+**Window** (flick, release relative to `bestTick`; gain over hold-all ≥ 0.3 s): v12 cells −0.1 to +0.15 s (~0.25 s wide); v16-h1.5 0 to +0.15 (~0.15 s); v20-h0.75 −0.05 to +0.05 (+0.1 gives 0.29: ~0.1–0.15 s). Early is a cliff (−0.2 s pops and loses 0.3–3.8 s); late fades (+0.3 s: no pump, ~0.2–0.3 s behind hold).
+
+**Entry-speed sweep** (`entrySpeed` 14–24 m/s, flick vs hold): v12-h0.75 gap 1.40 → 0.57 s, window ≥ 0.3 s about 0.2 s wide up to 22 m/s; v20-h0.75 0.41–0.59 s from 16 to 24 m/s, window ~0.1 s; v12-h1.5 ≥ 0.5 s up to 22 m/s, but the early side closes above 18 m/s; v16-h1.5 0.95 → 0.40 at 14–18 m/s, 0 at 20, negative at 22; v20-h1.5 never.
+
+**What it shows**
+1. **The rider's timing was the main cause, not the physics.** Reading the game's window and releasing at its best moment turns run 2's 0.14 s wins (v20-h0.75, v16-h1.5) into 0.51–0.66 s, and v12-h0.75 from 1.3 to 1.67 s. Re-crouching right after the release (flick) adds another 0.1–0.5 s.
+2. **The target is met on 0.75 m rollers at 18–24 m/s** (gap ≥ 0.4 s, +3–4 m/s at the exit: v20-h0.75 27.4 vs 23.3 hold vs 20.0 no input). This confirms the 2a choice (5°, 22.5 m, 0.75 m with trough timing).
+3. **The height × speed ceiling is real for taller rollers:** 1.5 m stops paying above ~18–20 m/s, 2.5 m above ~12–16 m/s. There the cell tests absorb. Lesson 3 holds; 0.75 m is the pump height for real-map speeds.
+4. **The free tuck is secondary:** switching it off adds 0.3–0.5 s to the gap but isn't needed to reach 0.3 s. §6 can stay parked.
+5. **Pump 2.5 widens the gap (v20-h0.75 0.51 → 0.88 s) and adds takeoffs;** it doesn't rescue the absorb cells. A feel question, not a pay question.
+6. **The window is narrow at 20 m/s on the steeper base** (~0.1 s at ≥ 0.3 s gain). Short hops (~0.02 s of air) remain after many pumps; they don't cost time.
+7. **`technique.md` §2.1 is out of date:** "crouch in the second half of the up face" and "stand in the trough" are slower than crouching from the trough and flicking back down. Updated 2026-12-08 (user: "Yes, update"); the in-game L2/L3 bots still use the old rule until a build prompt changes them.

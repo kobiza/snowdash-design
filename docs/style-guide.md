@@ -65,7 +65,8 @@ Tone: teens, flowing and fun, not childish (GDD §4). The fun comes from motion,
 
 ## 8. Camera and framing
 
-- **Pending: world-look package W1 (camera trial).** Until W1 decides, keep the current chase camera and its speed feel. W1 tries the current framing, a slightly higher one tilted down, and a clearly higher top-down view (like Snow Riders), with the existing `cam*` keys. The chosen framing is written here.
+- **Framing: high, about 40° down** (world-look W1, user, 2026-12-13). Values: `camDist` 8, `camHeight` 12, `camMinDist` 6, `camMinHeight` 8, `camLookTime` 0.3, `camFov` 50, `camSpeedDist` 0, `camSpeedHeight` 0. The frame is mostly ground: snow, the course and its surroundings; the horizon is rarely in view. This is what makes rollers, berms and the course shape readable, and it gave at least as much readable view ahead as the old low chase camera in the W1 trial. Not the default yet: it becomes the default in the W1 build. Speed feel and the size of the skier are still to be confirmed by riding.
+- Design for this view: ground detail, shade and clusters near the course carry the look; the sky and far mountains are seen mainly at crests and jumps.
 - Whatever W1 picks: the framing must leave the 2.5–3 s readable view ahead (design principle 11), and the skier stays inside a safe box in the frame on every map, walls and canyons included (the aim follows the rider's line, not the snow straight ahead).
 - The game draws in a fixed 16:9 frame (phase 1n): the vertical FOV (`camFov` 55°, up to +`camFovMaxAdd` 20 at speed) gives the same view on every screen.
 - Atmosphere and depth layering should work from the chosen camera, not only from an overhead one.
