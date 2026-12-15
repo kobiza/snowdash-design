@@ -120,3 +120,22 @@ A map like a canyon, where you swing from the right wall to the left wall and ba
   - one pump window of three used.
   The run's dead time was 48 s of 79 s.
 - **Keep:** speed ≥ 70 km/h, a GS-tempo gate rhythm, and terrain the rider feels in the body (banks, load, small airs) together. That is the target feeling for real maps (`map-building.md` lessons 49–50).
+
+## 26. Uneven pole offsets and the quick old turn feel better (user, 2026-12-14, phase-2k build, slalom-style generated course)
+- **Run:** the slalom-style course (poles, v 20, t 0.8, seed 5) with `ja` 0 / 0.25 / 0.5, and `steerRamp` 0.15 / 0.3 / 0.5 (`generated-maps.md`, play-with sets). No run logs.
+- **The user:** prefers ja 0.25 or 0.5 (each pole at its own distance from the line, as in real races) over ja 0. Prefers the old turn (`steerRamp` 0.15, pre-2j) over the 2j build-up (0.5).
+- **Asked next:** should each race type (slalom, giant slalom) ride differently, the way real racers use shorter or longer skis?
+- **Keep:** offset variation (ja ≥ 0.25) on technical courses. The quick turn build-up suits fast slalom tempo; whether 2j's slow build-up still belongs on long GS arcs is open.
+- **Decided (user, 2026-12-14, after the GS A/B in `generated-maps.md`):** the hypothesis holds. Each race type gets its own ski.
+  - **Slalom (poles) ski:** quick turn, `steerRamp` 0.15, `steerCarveCap` 1.25, `skidGrip` 17. Only the ramp differs from 2j; this is the setup ridden on the slalom-style course.
+  - **Giant slalom (gates) ski:** the longer arc of the 2j defaults, `steerRamp` 0.5, `steerCarveCap` 1.25, `skidGrip` 17.
+  - **Rule:** the ski follows the course's race type, never the player's choice, and a shop ski stays cosmetic.
+  - **Course rule, not ski (same date):** offset variation `ja` is a property of the course (where each pole sits), so it stays out of the ski presets. Slalom courses use ja 0.25–0.5. Giant slalom courses use up to ja 0.35 at m 1.2, because ja 0.5 drops pairs below m 0.7 unless m is raised.
+  - **Course look (user, same date):** `ja` is a difficulty knob per feature, set by the level's difficulty. Poles must not sit on one straight line: the course should follow a winding slope (`bend`, phase 2f). Winding trial links are in `generated-maps.md`.
+
+## 27. A full GS course on the long ski is very fun, but too easy (user, 2026-12-14, phase-2l1, map 2 v1 `58ba7f6f`, Built-in defaults)
+
+- **What:** 36 gates at 22 m/s on a winding open slope (bend 20°), one gate every 1.3–1.6 s, the long ski (2j defaults: steerRamp 0.5).
+- **Said:** "the feel is very fun, but I'd rate it easy".
+- **Data:** 36/36 with no skid; every turn used 94–100% of the grip limit but never broke into a skid; min speed 18.4 m/s in the bend's tightest stretch.
+- **Keep:** the long ski's arcs on a GS tempo work as a race type. **Change:** GS difficulty has to come from the course (tighter offsets, faster tempo), since the ski is fixed per race type.

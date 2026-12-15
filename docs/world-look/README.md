@@ -358,7 +358,38 @@ Rules for the speed camera:
 
 Note: W1 set `camFov` 50, so check how `camFovMaxAdd` stacks on it. The first step is therefore a trial link over the existing keys at 25–30 m/s, before any prompt. Only what is missing (the speed or air camera state, km/h on the HUD) goes into a W2f prompt.
 
-Plan: one lab pass together with W2e, because both are about camera and air. Try camera key values in the visual lab on the big Jumps & landings jumps and on a fast straight. Measure the image flow (how fast the edges of the frame move), plus FPS. Then a prompt. Main user check: ride it and say whether it *feels* faster and whether the gates still read.
+Plan: one lab pass together with W2e, because both are about camera and air.
+
+**Lab pass 1 (2026-12-14, build `phase-2k`, simCode `092530f9`, Chrome).**
+- Bench: Jumps & landings `b24-22`, scripted default ride. It leaves the ground at t 2.12 and lands at 4.53 (2.4 s in the air, 20–23 m/s). Top speed is 27.9 m/s at t 6.7.
+- Local files (gitignored): `docs/screens/world-look/w2ef/` holds the sheets `w2e-air-sheet.jpg` and `w2f-speed-sheet.jpg`, plus `w2ef-lab-1.json`.
+
+Camera and speed keys found in the build:
+- `camSpeedFov` 0.8 with `camFovMaxAdd` 20, so FOV already widens with speed.
+- `camSpeedDist` / `camSpeedHeight` are 0, and `camMinDist` / `camMinHeight` are 6 / 8.
+- `camShake` is on: `camShakeAmount` 0.6, starting at `camShakeSpeed` 14.
+- `speedLines` 0 (off), `speedLinesFrom` 20; `speedStreaks` 1, `streakSpeed` 9; `surgeFov*`, `camRoll*`, `edgeCamShake*`.
+- `shadowRange` 40, `shadowSoftness` 2.5, `landPuff` 1, `trail*`.
+- There is no key for a contact shadow straight down, and no air camera state.
+- No API reads back the camera's actual FOV or height.
+
+W2e (air) findings:
+- The **sun shadow is today's only height cue.** It leaves the rider at takeoff and drifts sideways, to the left at midday and to the right in the morning. Late in the day it is small and far off.
+- The gap shows height, but its direction and size change with the light preset. There is no cue straight down.
+- The trail stops in the air, which is good.
+- The camera follows the rider up, so the frame looks almost the same in the air as on the snow. The landing slope reads as a dark trough ahead.
+- Candidates for a prompt:
+  - a contact shadow straight down that fades with height;
+  - a touchdown puff that's easy to see (check `landPuff`);
+  - optionally a small camera lift in long air.
+
+W2f (speed) findings, at 27.9 m/s:
+- FOV widening already works: the default frame is clearly wider than with `camSpeedFov` 0.
+- `speedLines` 1 adds light streaks in the corners; they are visible but quiet.
+- The low chase view (`camSpeedHeight` −0.15, `camSpeedDist` −0.15, min 3/3) makes the rider larger and the snow rush by, but it **hides the course ahead**. That backs the rule: use it only in the tuck on marked speed sections, never near gates.
+- Stills can't judge feel, so two trial links went to the user for a ride:
+  - L1: lines only, `{"speedLines":1,"speedLinesFrom":20}`;
+  - L2: lines plus the low chase, `{"speedLines":1,"speedLinesFrom":20,"camSpeedHeight":-0.15,"camSpeedDist":-0.15,"camMinHeight":3,"camMinDist":3}`. Try camera key values in the visual lab on the big Jumps & landings jumps and on a fast straight. Measure the image flow (how fast the edges of the frame move), plus FPS. Then a prompt. Main user check: ride it and say whether it *feels* faster and whether the gates still read.
 
 ### W3: Atmosphere
 - Falling snow (light, screen-space or around the camera, density key, off on low quality), tilt-shift blur at the top and bottom of the frame (strength key), soft vignette, and haze in low areas.
@@ -390,6 +421,7 @@ Plan: one lab pass together with W2e, because both are about camera and air. Try
 - The course edge is the terrain and scenery (forest walls, rock bands, drops). Nets only where the map marks danger.
 - Needs a per-map setting and a check against the rules for what counts as off-course. Design talk with the user first (map-building.md).
 - User input (2026-12-07, after riding Wall lab): huge mountain walls at the edges that turn the rider back by themselves, instead of orange nets; nets only in some places. Build rules: `map-building.md` rules 15–30.
+- **Rule decided 2026-12-14:** the orange fence goes. Terrain rises at the edge and turns the rider back by itself, with no time penalty; rock bands higher up are the hard limit; nets appear only where the map marks danger (see Open decisions).
 - Done when: one real map rides with natural edges, and the user accepts both the ride and the look.
 
 ### W9: Off-course terrain shaping
@@ -413,7 +445,17 @@ Plan: one lab pass together with W2e, because both are about camera and air. Try
 - **2026-12-13 (user): camera framing C, high ~40° down** (W1 step 1, Claude's recommendation; the user took it without riding the trial links first). Values: `camDist` 8, `camHeight` 12, `camMinDist` 6, `camMinHeight` 8, `camLookTime` 0.3, `camFov` 50, `camSpeedDist` 0, `camSpeedHeight` 0. Consequences:
   - Ground dressing (W5–W7) now matters more than the background (W4): with C the frame is mostly snow and course, the horizon is rarely visible. W4 stays, but its weight drops; W3's haze and tilt-shift should be judged from this view.
   - Speed feel and the small skier are not judged yet: the user rides C after the W1 build, and we retune (e.g. `camHeight` 10) if it feels slow or far.
+  - **2026-12-14, the user says C sees too far ahead.** The map-1 slalom session sent three trial links on the winding slalom (`docs/generated-maps.md`, "Camera trial" row): today's C (h 12 / d 8), middle (h 9 / d 7.5, min 6.5 / 5.5) and low (h 7 / d 7, min 5 / 5). The user hasn't picked one yet. When they do: shot-check the pick against the W1 safe box (and air at b24-22), then make it the default in a small prompt, or fold it into W2f.
+  - **The user picked the middle framing ("felt the most right", 2026-12-14):** `camHeight` 9, `camDist` 7.5, `camMinHeight` 6.5, `camMinDist` 5.5; the other camera keys stay at their defaults.
+  - Shot-check the same day (build `phase-2k`; local sheets in `docs/screens/world-look/w1-middle/`), C vs middle side by side.
+    - Benches: `v2-slalom` scripted, 10/10 gates, t 4 / 8 / 12 / 16; and `b24-22` at t 1.8 / 3.3 (top of the flight) / 4.45 / 6.7 (27.9 m/s).
+    - The rider is about 20% larger and stays in the lower middle of the frame.
+    - The next 2–3 gate pairs stay in view, and the landing slope and shadow stay in view in the air. Nothing is cut off.
+    - Visually it passes. The formal "Camera safe box" check (`swish.checks()`) has not run on these values.
+  - **Next:** make it the default. Either a small prompt, or part of the next World look prompt, which would also update the safe-box check's expected values.
+
+- **2026-12-14 (user): close graphics before the first real map.** World look finishes its graphics packages first: the middle camera as default, W2d + W2e (the bench is now the Terrain generator's `kick`), W3, W4, W5, W6, W7. W8 and W9 are built together with the first real map (a hard GS map, then a slalom map) before its hash is frozen. Plan and order: [`../real-maps-plan.md`](../real-maps-plan.md).
 
 ## Open decisions
 - Whether test maps (ladders, labs) stay plain and only real maps get dressed. (Likely yes, given the competition-course focus; not confirmed.)
-- W8 edges: the look is natural (decided 2026-12-10), but the rule is still open. What stops or turns a rider who leaves the course: the existing map bounds, the terrain rising (the "huge mountain walls" idea from 2026-12-07), edge trees that are real obstacles, or a time penalty? Decide in a design talk before W8.
+- W8 edges: **decided 2026-12-14 (user, via the map-1 slalom session):** the orange fence goes and rock or mountain borders replace it, so the course feels cut into a mountain. The rule: terrain rises at the edge and turns the rider back by itself, with no time penalty. Rock bands higher up are the hard limit. Nets appear only where the map marks danger. Details are left to World look and map-building. (Earlier text:) the look is natural (decided 2026-12-10), but the rule is still open. What stops or turns a rider who leaves the course: the existing map bounds, the terrain rising (the "huge mountain walls" idea from 2026-12-07), edge trees that are real obstacles, or a time penalty? Decide in a design talk before W8.

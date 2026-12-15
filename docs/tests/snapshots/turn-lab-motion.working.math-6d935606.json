@@ -9,7 +9,7 @@
   "simCode": "ea458543",
   "recorded": "2026-12-14",
   "run": 16,
-  "approved": "user, 2026-12-14 (\"accept the statuses you proposed\", run 15 triage: new defaults steerRamp 0.5, steerCarveCap 1.25, skidGrip 17; G6 and min-carve rules rewritten, Slalom and Berms inputs re-recorded). TL-overhold-p14-v20-* keep their phase-1y entries: G1b at 20 m/s (skid at 97.9 deg) is still open",
+  "approved": "user, 2026-12-14 (\"accept the statuses you proposed\", run 15 triage: new defaults steerRamp 0.5, steerCarveCap 1.25, skidGrip 17; G6 and min-carve rules rewritten, Slalom and Berms inputs re-recorded). G1b band widened to 95-120 deg (user, 2026-12-14: trial A \"feels fair\", B cap 1.15 \"can't skid at all\"); TL-overhold-p14-v20-* written from run 16 too.",
   "previous": {
     "build": "phase-1y",
     "simCode": "f5018d65",
@@ -349,21 +349,21 @@
       }
     },
     "TL-overhold-p14-v20-right": {
-      "hash": "ab441522",
+      "hash": "fc305d60",
       "record": {
-        "firstSkidTime": 2.2,
-        "mountainAngleAtSkid": 110.4,
-        "speedAtSkid": 18.45,
-        "speedAtSkid+1": 4.35
+        "firstSkidTime": 1.82,
+        "mountainAngleAtSkid": 97.85,
+        "speedAtSkid": 18.31,
+        "speedAtSkid+1": 7.07
       }
     },
     "TL-overhold-p14-v20-left": {
-      "hash": "44de2912",
+      "hash": "f91abd29",
       "record": {
-        "firstSkidTime": 2.2,
-        "mountainAngleAtSkid": -110.4,
-        "speedAtSkid": 18.45,
-        "speedAtSkid+1": 4.35
+        "firstSkidTime": 1.82,
+        "mountainAngleAtSkid": -97.85,
+        "speedAtSkid": 18.31,
+        "speedAtSkid+1": 7.07
       }
     },
     "TL-release-p14-v14-right": {

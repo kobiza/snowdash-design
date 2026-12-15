@@ -215,3 +215,83 @@ Then:
 - sweeps of wall height × gate height × speed, and canyon radius × `gs`, to find the fun range;
 - ride links for the player (Banks Medium, Canyon Medium, Drop Medium, Climax kick, the sampler);
 - use the winners in the first real competition maps.
+
+## Answers to the AI's questions before the build (2026-12-14)
+
+The AI stopped before building and asked about the drop and four assumptions. Our reply, as sent:
+
+1. **Drop: option a.** `land` becomes a cap. At the sweet spot, the landing straight takes the flight angle at `vd` minus ~2°, never steeper than `land`. Then it steepens progressively, as in `kick`. `h` stays the drop height, and every drop lands perfect at `vd`. The report shows the landing angle it gets. A slow rider (12 m/s) must still not crash: report the impact at 12 m/s too.
+2. **Fix 4:** an allowed exception. Big kick and Kick and rolls rides may change. Kick and rolls gets w 50.
+3. **Linked banks:** build the overlap, but change the default `t` from 1.2 to **1.9 s**, so linked default banks give a gate every ~2.6 s (t + e), like the Berms that felt fun. Banks Hard keeps `t=0.9` (~1.6 s). Update `generators()` and the Banks templates to match.
+4. **Timing at the course's `v`:** yes. The report shows the measured gate intervals.
+5. **Long wall ease-out on steep pitches:** fine, as long as the report shows it. If an ease-out makes a `dead` gap over 3 s in a template, say so, and propose the smallest key change.
+
+## Verified by Claude on the published build (2026-12-14)
+Build `phase-2l`, simCode `5d0ac5f0` (was `092530f9`), machine `6d935606`, Claude in Chrome, Built-in defaults. One `swish.v2.report(spec)` per template at its `v`.
+
+**`swish.checks()`: 242 total, 235 pass, 5 fail, 2 skipped.** The 2i.1 determinism check now passes (fix 2 ✓). The failures:
+- *Bot baseline*: known since 2j.
+- *Last run replays exactly*: the logged run is from an older build. Expected.
+- *Scenario (1o)*, *Display (1n) 9*, *Display (1n.1) 8*: they only count the two failures above. v20-r20 `bacd222f` / `0269ee73` hold.
+
+**Nothing else moved ✓:** Full 3 rolls `73428a39`, Rollers row `7c9d653d`, Breakover pair `909d853e`. Big kick's spec hash stays `6de25f54`, and its rides are identical to 2k (see fix 4).
+
+**Templates** (clean = the fastest style that passes every gate without a crash). Notation used below:
+- *hold min–max*: the hold rider's lowest and highest speed;
+- *load*: the peak load, with the biggest 0.2 s change in brackets;
+- *dead*: stretches over 3 s with no event.
+
+| Template | Hash | Clean | Gates (hold) | Gate intervals (s) | hold min–max (m/s) | Load (g) | Dead |
+|---|---|---|---|---|---|---|---|
+| Banks · Easy | `c81a1c64` | hold | 4/4 | 2.33 2.21 2.13 | 21.2–29.1 | 3.27 (2.29) | run-in 3.8, end 5.9 |
+| Banks · Medium | `f2281f89` | hold | 5/5 | 2.46 2.34 2.27 2.21 | 22.3–30.0 | **4.09 (3.11)** | run-in 3.8, end 6.2 |
+| Banks · Hard | `03297359` | **none** | 0/5, 4 over the top | — | **9.2**–26 | **12.7** | — |
+| Canyon · Easy | `afd0534c` | hold | 4/4 | 2.93 2.79 2.70 | 21.2–27.9 | 2.09 (0.66) | run-in 3.8, end 6.8 |
+| Canyon · Medium | `c6ea0909` | hold | 6/6 | 2.60 2.48 2.39 2.32 2.29 | 22.3–28.9 | 2.98 (0.86) | run-in 3.8, end 6.9 |
+| Canyon · Hard | `7fb6f264` | **none** | 7/8 | — | 24.5–**31.0** | 3.97 (2.25) | — |
+| Drop · Easy | `a994a126` | hold | — | — | 21.2–26.5 | 1.85 | run-in 3.8, end 12.3 |
+| Drop · Medium | `bbaaf7f7` | hold | — | — | 22.3–30.5 | 1.98 | end 11.8 |
+| Drop · Hard | `e4a883ca` | hold | — | — | 23.4–**34.0** | 1.97 | end 11.6 |
+| Climax kick | `a5f0e9fa` | hold | — | — | 23.4–**34.5** | 1.92 | end 11.5 |
+| Toolbox sampler | `d9e75b60` | **none** | 7/10, 2 over the top, landings h6.7 h9.5 h5.8 | — | **11.9**–31.8 | **6.65** | — |
+
+- **The hold, pump, absorb and pop styles ride identically on every wall template.** There is no skill difference on walls yet.
+- **`none`** (no keys) stays at `v` with 0.97 g and misses every wall gate. Expected.
+
+**Canyon tempo ✓:**
+
+| r (m) | `gs` auto measured (s) | π·√(r/g) (s) |
+|---|---|---|
+| 10 | 3.23 | 3.17 |
+| 8 | 2.90 | 2.84 |
+
+**Drops ✓** (hold at `vd`; the ±15% fan; kick-pop; 12 m/s standing):
+
+| Template | `vd` (m/s) | Landing angle | Touchdown angle | Hold | ±15% | kick-pop | 12 m/s |
+|---|---|---|---|---|---|---|---|
+| Easy (h 3) | 22.1 | 20.8° | 22.8° | p 0.80 | g 3.4–p 1.3 | g 4.15 | g 4.1 (deck) |
+| Medium (h 6) | 24.1 | 26.7° | 28.7° | p 0.89 | g 3.8–p 1.9 | g 4.63 | g 3.6 (deck) |
+| Hard (h 10, cap 34°) | 25.9 | — | — | p 1.05 | g 3.5–p 2.5 | g 4.36 | — |
+
+Takeoff 0.25–0.33 m before the edge ✓.
+
+**Climax kick ✓ on the fan** (p 2.07 … g 5.05), with full width and no bypass. **kick-pop lands hard at 5.93.**
+
+**Fixes from 2k:**
+1. Kick and rolls builds (w 50) ✓. **But:**
+   - its bypass rider takes off, crashes once and finishes in 61.8 s (kick line: 37.6 s);
+   - hold lands good at 5.14;
+   - the ±15% fan lands **hard** (5.50–5.64).
+2. ✓
+3. Medium kick `1a8547bd` ✓. kick-pop lands hard there too (5.57).
+4. **✗ Not effective.** Big kick kick-pop is still hard, at 5.71, exactly as in 2k. Medium kick 5.57, Climax kick 5.93. The course itself warns: "kick-pop at vk lands hard (6.31 …) by the design".
+
+**Findings:**
+1. **Speed runs away on every template.** `base auto` picks the pitch where a *standing* rider holds `v`. The tucked clean rider then speeds up to 28–31 m/s on walls and to 34 m/s after drops. Walls are timed at `v`, so they're ridden ~35% too fast:
+   - the Hard walls fail;
+   - the sampler fails: after the drop it enters the banks at ~30 m/s;
+   - Banks Medium already peaks at 4.1 g.
+
+   Above 25–30 m/s is also untested for feel.
+2. **The reachable-snow warning flags the wall face itself** (banks 44–46° at the top of the fade). Walls are an exception in rule 3. Canyons show 22–23° at the ease ends, which may be a real (small) fade issue.
+3. **Dead stretches are only at the start (run-in 3.8 s) and in the tail after the last event.** No template has a dead gap in the middle.

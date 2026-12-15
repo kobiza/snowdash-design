@@ -27,6 +27,7 @@ Related: [`feel-probes.md`](feel-probes.md) (profiles, metrics, tools), [`fun-lo
 - **Test (provisional):** the same spawns as G1, holds of 1.5 / 2 / 2.5 s; and the user's ride-2 presses from #49 under each candidate.
 - **Pass (provisional):** a skid starts before the turn passes ~120°, while G1 (clean under 90°) still passes.
 - **Restated (2026-12-05, provisional, tuning log #60):** measure the break by the angle from the fall line, not by degrees turned: the spawns face ~30° across the fall line, so "degrees turned" depends on the direction. **Pass:** a `skidStart` while |`fallAngle`| is 100–120°, with the hiss ≥ 0.3 s before it. G1 then covers holds that stay within ~90–95° of the fall line. Phase 1p adds the rule (`overturnAngle`).
+- **Restated (user, 2026-12-14, phase 2j):** **Pass: skid start at 95–120° from the fall line.** On 2j the break comes at 102.9 / 100.4 / 97.9° at 14 / 17 / 20 m/s: at speed the edge lets go a little before the traverse. The user rode it on a fast GS course and called it fair; cap 1.15 instead made the skid unreachable ("can't skid at all").
 - **Before 1p:** with a carve cap the steer rate follows the grip limit, so the break comes late: cap 1.1 after ~200°, 1.15 after ~155°, 1.2 after ~120–135°. A cap alone can't tie the break to "too much turn"; that may need a build (#49).
 
 ### G2 One press per turn
@@ -80,7 +81,7 @@ Related: [`feel-probes.md`](feel-probes.md) (profiles, metrics, tools), [`fun-lo
 | 2026-12-05 | same | cap 1.05 + ramp 0.15 (candidate) | 9/9 | see `scenarios/` | 3/3 | — | **G1b 0/6**: no skid in a 3 s hold |
 | 2026-12-05 | same | cap 1.2 + ramp 0.15 | 6/7 | — | 3/3 | — | **G1b 6/6** (skid at 96–117°), but the slalom levels get less forgiving (skilled 5/10, weak riders stop); see #57 |
 | 2026-12-05 | phase-1p / `bb3632b3` (`6d935606`) | cap 1.05 + ramp 0.15 + `overturnAngle` 100 + `overturnFade` 15 | 9/9 (unchanged) | 60 level rides unchanged | 3/3 | — | **G1b 6/6**: skid at 109–111° from the fall line, hiss ≥ 0.3 s ahead; skid point ≈ angle + 0.65 × fade (#61) |
-| 2026-12-14 | phase-2j / `ea458543` (`6d935606`) | Built-in defaults (ramp 0.5, cap 1.25, skidGrip 17) | test set: holds 22/22 clean (min carve ≥ 0.80) | one-press planner 5/5 on v20-r20, v17-r14, v20-r14; L2 bots 55/72 (old 63) | taps 18/18 (1.8°) | 22/22 at ≥ 1° (0/22 at the old 3°) | **G1b 4/6**: skid at 102.9° / 100.4° / **97.9°** at 14 / 17 / 20 m/s (v20 open). Tuning log #102–#104 |
+| 2026-12-14 | phase-2j / `ea458543` (`6d935606`) | Built-in defaults (ramp 0.5, cap 1.25, skidGrip 17) | test set: holds 22/22 clean (min carve ≥ 0.80) | one-press planner 5/5 on v20-r20, v17-r14, v20-r14; L2 bots 55/72 (old 63) | taps 18/18 (1.8°) | 22/22 at ≥ 1° (0/22 at the old 3°) | **G1b 6/6** (band 95–120° since 2026-12-14): skid at 102.9° / 100.4° / 97.9° at 14 / 17 / 20 m/s. Tuning log #102–#104 |
 
 G1 counts only holds that turn less than 90°, so the case count differs by config. **G1b by cap (ramp 0.15, catalog 01, 2026-12-05):** 1.1 → 0/6 (skid at 138–183°), 1.15 → 0/6 (112–141°), 1.2 → 6/6 (96–117°), 1.25 → 3/6 (84–100°).
 

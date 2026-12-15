@@ -10,12 +10,12 @@
  "stage": 4,
  "overlay": {},
  "counts": {
-  "pass": 138,
+  "pass": 140,
   "out of scope": 4,
-  "fail": 2,
+  "fail": 0,
   "changed": 15
  },
- "note": "After run 15 triage: G6 rule 1 deg, min carve 0.80, Slalom re-planned, Berms re-recorded. Snapshots written from this run except TL-overhold-p14-v20-* (G1b open).",
+ "note": "After run 15 triage: G6 rule 1 deg, min carve 0.80, Slalom re-planned, Berms re-recorded. Snapshots written from this run except TL-overhold-p14-v20-* (G1b open). G1b v20 re-judged after the band was widened to 95-120 (user): 140 pass / 0 fail.",
  "tests": {
   "TL-straight-p14": {
    "result": "pass",
@@ -532,42 +532,32 @@
    }
   },
   "TL-overhold-p14-v20-right": {
-   "result": "fail",
+   "result": "pass",
    "hash": "fc305d60",
    "configHash": "80be8830",
    "snapshot": "same",
-   "failed": [
-    [
-     "...at 100 to 120 deg from the fall line (on the Slalom ladder in 1p.1: 109.0-110.6)",
-     97.851,
-     ""
-    ]
-   ],
+   "failed": [],
    "record": {
     "firstSkidTime": 1.82,
     "mountainAngleAtSkid": 97.85,
     "speedAtSkid": 18.31,
     "speedAtSkid+1": 7.07
-   }
+   },
+   "note": "re-judged 2026-12-14 against the widened G1b band 95-120 (97.85 deg): pass, no re-ride"
   },
   "TL-overhold-p14-v20-left": {
-   "result": "fail",
+   "result": "pass",
    "hash": "f91abd29",
    "configHash": "80be8830",
    "snapshot": "same",
-   "failed": [
-    [
-     "...at 100 to 120 deg from the fall line (on the Slalom ladder in 1p.1: 109.0-110.6)",
-     97.851,
-     ""
-    ]
-   ],
+   "failed": [],
    "record": {
     "firstSkidTime": 1.82,
     "mountainAngleAtSkid": -97.85,
     "speedAtSkid": 18.31,
     "speedAtSkid+1": 7.07
-   }
+   },
+   "note": "re-judged 2026-12-14 against the widened G1b band 95-120 (97.85 deg): pass, no re-ride"
   },
   "TL-release-p14-v14-right": {
    "result": "pass",

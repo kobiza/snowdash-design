@@ -26,12 +26,18 @@ The lessons below are history: newer lessons win over older ones, and old lesson
 5. **The fun core:** gates on banks at speed, with small airs off the lips that land soft (lesson 50, fun #25). In a canyon, the radius sets the wall-to-wall tempo (lesson 50).
 6. **Walls and banks** follow the Newton-checked shape rules: no flat lane, no ditch, no drop over 20°, the line stays on the hill, room inside the turn (lessons 15–32).
 7. **The jump is the climax:** a steep drop-in (15–20°), then the kicker. A climax kicker is mandatory and full width. An optional kicker only with a genuinely longer bypass. At most 1.5 s of air; landings 30–35°, graded by impact, good within ±15% (lessons 33–37, 47, 48).
-8. **Drops (ledges)** are welcome: no ramp, so no speed loss, landing on a 30–35° slope (lesson 48).
+8. **Drops (ledges)** are welcome: no ramp, so no speed loss (lesson 48). **The landing angle follows the flight, not a fixed number** (2026-12-14, 2l): an edge at the course pitch makes a flat flight. At 20 m/s on 12°, a 6 m drop meets the snow at ~31°, and a 3 m drop at ~24°. So the landing takes the flight angle at `vd` minus ~2°, and a landing can be steeper than the flight only if the drop is high (a 33° landing needs h ≥ ~7.7 m at 20 m/s). 30–35° landings belong to big drops and kicks.
 9. **A mistake costs time, not a crash** (lesson 6).
 10. **Every feature that changes the time must be visible**, and every feature needs a goal the player can see and a reward they can feel. A 0.3 s gain nobody notices doesn't count (lessons 41, 46, fun #24).
 11. **Variety without patterns:** uneven rhythm and figures, mixed so no block repeats in a way the player can learn (fun #22–23).
 12. **Fixed per map, never random per run:** freeze the geometry and its hash (lessons 10, 41).
-13. **Not yet designed:** the soft rolling-hill surface with a slalom on it ("the royal road", lesson 46).
+13. **The rolling-hill surface ("the royal road", lesson 46): first design in prompt 2n (2026-12-14, agreed with the user).**
+    - a 2D field of soft hills under the whole course (`ha` 0–2.5 m, crests `hl` 20–80 m apart), with the mean pitch unchanged;
+    - the course winds (`bend`);
+    - a line is better through backside pumps, over-or-around choices before gates, and turns on a hill's side;
+    - hills ≥ ~1 m where they should matter, so the camera shows them;
+    - they grow through chapter 1: barely felt in level 1, taught in level 3 "Rolling Hills", the base surface later;
+    - the player picks the hill size from three links (`ha` 0.5 / 1.2 / 2.0) before the levels use it.
 
 
 ### Timing and the game's own moments
@@ -353,6 +359,23 @@ Rules 15–19 are confirmed: the game and a Newton point mass on the same snow a
     - The report checks the competition rules on any composition: the clean rider's minimum speed (≥ 19.5 m/s) and gaps of more than 3 s without an event.
     - A map is then a spec string, frozen by its hash (lesson 10), and difficulty comes from the keys, not from new code.
     - **The recipe that worked:** a steep drop-in, then gates on banked terrain at GS tempo, with small airs the rider doesn't have to plan for. Use it as the reference feeling for map 1 and the discipline maps.
+52. **Time features at the speed the rider really has, not at `v` (2026-12-14, phase 2l verification).** `base auto` picks the pitch where a *standing* rider holds `v`. A tucked rider keeps accelerating: to 28–31 m/s on 12–15° walls, and to 34 m/s after a drop. Walls timed at `v` are then ridden ~35% too fast. Banks Hard, Canyon Hard and the sampler had no clean rider (gates missed, rides over the top, 6–13 g), and Banks Medium already peaked at 4.1 g against the Berms' 2.4 g.
+    - **Correction (2026-12-14, phase 2l1):** the 28–31 m/s on walls came from the report's `hold` style, which doesn't ride walls the way a player does. On Valley · Narrow, the L2 bot passes 6/6 but *loses* speed on the sides (21.1 → 18.1 m/s), and the user felt no speed gain. Check speed on walls with an L2 bot ride or a run log, not with the report styles. The runaway after a drop and on a steep pitch with `base=auto` still stands.
+    - Time every wall from the clean rider's measured arrival speed, and re-time after every feature that adds speed (a drop, a steep slope).
+    - Or cap the speed with the pitch: choose the pitch so the *tucked* rider settles near the target (about 22–25 m/s). Above 25–30 m/s is still untested for feel.
+    - The canyon's free swing matches π·√(r/g) within 2% (r 8: 2.90 s, r 10: 3.23 s), so the canyon radius really sets the tempo.
+    - Drops built as "landing follows the flight" (2l, option a) land perfect at `vd`, and good at ±15% and at 12 m/s, on every template.
+53. **In real maps, walls are the mountain's own sides, not built banks (user, 2026-12-14, after riding the 2l canyons).** The user often rode up and over the canyon tops, and pictures that as riding up the side of the mountain, not as a mistake. Canyon and Banks were tests of how turning on a wall soaks up speed, and that works very well.
+    - In competition maps, the terrain beside the course is a natural slope that keeps rising (a valley side, a gully), with no sharp top edge, shelf or fence close by. Riding high costs time, never a crash.
+    - Most gates sit on the open slope. **Some gates are placed where you must use the side** to make them, as a skill choice.
+    - The `bank` / `canyon` tools stay as test blocks.
+    - **The decisions for `valley` (user said yes to the recommendations, prompt 2l1):**
+      - a valley (both sides rise) first; the open sidehill with a falling side comes later, with trees on the falling side;
+      - the sides are uneven at times (`skew`);
+      - the valley narrows and widens slowly, each change over 5–10 s (`vary`). A narrower floor gives a faster tempo, so width is a difficulty key;
+      - side gates come two ways: a single side gate about every 4–6 gates in open stretches, plus one or two "valley sections" per map, 3–5 gates in a row on alternating sides (the berms feeling);
+      - `base=tuck`: the pitch is chosen so the tucked rider settles at `v`.
+    - Supersedes lesson 50's "walls in real maps" sub-block only where it says built walls with a top, a shelf and a fence.
 ---
 
 ## 2. Map catalog (revisit, decided with the user 2026-12-06)

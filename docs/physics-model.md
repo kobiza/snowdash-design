@@ -33,6 +33,14 @@ Related: [`config-layers.md`](config-layers.md) (key meanings and layers; its va
 - **Carve cap** `steerCarveCap` **1.05** (since 1r): the rotation rate is capped at cap × `gripNow` / v, i.e. the rate of a clean carve at the grip limit. So a held key draws an arc whose radius is ~v²/grip, and turns grow with hold time. Below ~9 m/s `steerRate` is the limit, above it grip.
 - **Tuck** steering ×0.45 (`tuckSteerMult`), **air** steering ×0.6 (`airSteerMult`; skis > 45° off the motion at touchdown = crash).
 - **Turn pump** (`pumpImpulse` 1.6): a small boost on an edge switch near the fall line, with anti-spam rules (`pumpMinArc` 20°, `pumpFullArc` 35°, `pumpMinSpeed` 3). Rarely discussed since 1c.
+  - ⚠️ **Measured 2026-12-14 (phase-2l1, Built-in defaults): turn pump makes zigzagging faster than going straight.**
+    - Plain 9.15° slope (the `tuck` pitch for 22 m/s), crouched:
+      - straight: holds 22.0 m/s;
+      - with a turn key every 1 s (27 pump events in 20 s): 25.0 / 27.2 / 29.6 m/s at 6 / 12 / 20 s;
+      - the same zigzag with `pumpImpulse` 0: 21.9 m/s flat.
+    - On a 15° slope: 38.4 m/s crouched, against 27.4 standing.
+    - Energy check: drag + friction (`airDrag`·v², `snowFriction`·g·loadN) match the measured energy within 0.1% on straight rides and on a free swing in a valley. All the extra speed comes from the pump impulses. Walls add nothing by themselves.
+    - So the speed ceiling of a slope is not the straight-tuck terminal speed: a rhythmic turner goes ~35% above it. This is why the 2l/2l1 report styles (`hold`) ran away to 27–38 m/s on walls and valleys. The L2 bot and the user, who stand up to turn, lose speed instead (Valley · Narrow 21.1 → 18.1 m/s).
 
 ### 1.2 Why "hold = arc" (the history in short)
 - Before 1f a held key rotated the skis at 126°/s at every speed; a round R28 arc at 14 m/s needs ~28°/s. Every press became a fast corner on the grip limit, then a straight traverse. At 20 m/s players had to "drum" pulses (~45% duty) to stay in one turn (tuning log #8–#10, #47).
